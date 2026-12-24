@@ -1,3 +1,10 @@
+<div class="situacion">
+  @if (sinConexion()) {
+    <p>{{ textos.sinConexion }}</p>
+  }
+  <p>{{ estadoSala() }}</p>
+</div>
+
 <div class="encabezado">
   <div>
     <h2>{{ fila().piloto }}</h2>
@@ -38,7 +45,7 @@
   } @else {
     <p class="sin-vueltas">{{ textos.panel.sinVueltas }}</p>
   }
-} @else if (servicio.fallo()) {
+} @else if (servicio.fallo() && !sinConexion()) {
   <p class="aviso">{{ textos.sinConexion }}</p>
 } @else {
   <p class="cargando">{{ textos.cargando }}</p>

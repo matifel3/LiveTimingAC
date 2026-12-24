@@ -78,7 +78,14 @@
         <app-descarga [codigo]="sala.codigo" />
       </div>
       @if (filaAbierta(); as fila) {
-        <app-panel-piloto [codigo]="sala.codigo" [fila]="fila" [filas]="filas()" (cerrar)="cerrar()" />
+        <app-panel-piloto
+          [codigo]="sala.codigo"
+          [fila]="fila"
+          [filas]="filas()"
+          [estadoSala]="estadoDeLaSala(sala)"
+          [sinConexion]="servicio.problema() === 'sin_conexion'"
+          (cerrar)="cerrar()"
+        />
       }
     </div>
   }

@@ -13,6 +13,24 @@
     top: 0;
     max-height: 100vh;
   }
+
+  /* Acá la tabla queda a la vista, con su cabecera y su aviso. */
+  .situacion {
+    display: none;
+  }
+}
+
+/* Queda a la vista al bajar por las vueltas. */
+.situacion {
+  position: sticky;
+  top: -0.5rem;
+  margin-top: -0.5rem;
+  padding: 0.5rem 0;
+  background: #fff;
+}
+
+.situacion p {
+  margin: 0;
 }
 
 /* Con menos lugar, a pantalla completa. */

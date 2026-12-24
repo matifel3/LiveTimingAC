@@ -153,6 +153,26 @@ describe('panel-piloto', () => {
     expect(series()).toEqual(['Ana']);
   });
 
+  it('no quita la comparación por una copia vieja de vueltas, de antes de elegir', async () => {
+    const { tocar, responder, stomp, actualizar, dom, texto } = await abrir(tres);
+    tocar('tbody tr:nth-child(1)');
+    responder(respuesta(historial(), beto));
+    stomp.clientes[0].conectar();
+    // En el auto de Beto entra Dani: se borra el historial, pero nadie lo pidió todavía.
+    stomp.clientes[0].mandar(
+      sala({ autos: [tres[0], { ...tres[1], piloto: 'Dani', versionVueltas: 2 }, tres[2]] }),
+    );
+    actualizar();
+
+    const select = dom.querySelector('select')!;
+    select.value = '1';
+    select.dispatchEvent(new Event('change'));
+    actualizar();
+    responder(respuesta(historial()));
+
+    expect(texto('app-grafico-ritmo .leyenda li')).toEqual(['Ana', 'Dani']);
+  });
+
   it('compara con un piloto sin vueltas sin quitarlo', async () => {
     const { elegir, series } = await comparando();
 
@@ -287,6 +307,18 @@ describe('panel-piloto', () => {
 
     expect(texto('app-panel-piloto h2')).toEqual(['Ana']);
     expect(texto('app-panel-piloto .vuelta').length).toBe(3);
+  });
+
+  it('el panel dice cómo está la sala y si se cortó, porque a pantalla completa los tapa', async () => {
+    const { cliente, llega, texto, actualizar } = await abiertoEnAna();
+    expect(texto('app-panel-piloto .situacion p')).toEqual([TEXTOS.activa]);
+
+    llega(sala({ autos: dos, estado: 'sin_datos', sinDatosMs: 4200 }));
+    expect(texto('app-panel-piloto .situacion p')).toEqual([TEXTOS.sinDatos(4)]);
+
+    cliente.cortar();
+    actualizar();
+    expect(texto('app-panel-piloto .situacion p')).toEqual([TEXTOS.sinConexion, TEXTOS.sinDatos(4)]);
   });
 
   it('sigue abierto si el piloto se desconecta', async () => {

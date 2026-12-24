@@ -20,6 +20,9 @@ export class PanelPiloto {
   readonly fila = input.required<AutoEstado>();
   /** Todas las filas de la tabla, para elegir con quién comparar. */
   readonly filas = input.required<AutoEstado[]>();
+  /** El estado de la sala y el corte: a pantalla completa, el panel tapa los de la tabla. */
+  readonly estadoSala = input.required<string>();
+  readonly sinConexion = input.required<boolean>();
   readonly cerrar = output<void>();
 
   protected readonly servicio = inject(ServicioVueltas);
@@ -69,12 +72,14 @@ export class PanelPiloto {
     });
     // Una comparación que dejó de valer no vuelve sola.
     effect(() => {
-      const hayVueltas = !!this.historialComparado()?.vueltas.length;
+      const historial = this.historialComparado();
+      const hayVueltas = !!historial?.vueltas.length;
       const borrado = this.conVueltas && this.servicio.datos() !== null && !hayVueltas;
       if (this.elegido() && (!this.comparada() || borrado)) {
         this.quitar();
       } else {
-        this.conVueltas ||= hayVueltas;
+        // Solo cuenta la copia al día: una vieja puede tener vueltas que ya se borraron.
+        this.conVueltas ||= hayVueltas && historial!.version === this.comparada()?.versionVueltas;
       }
     });
   }
