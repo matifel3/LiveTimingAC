@@ -81,7 +81,6 @@ El MVP cubre la tabla en vivo de una sala; el mapa, el detalle por piloto y las 
 - Emisor de respaldo y filtro por clase.
 - Seguir a un piloto con `?piloto=7`: resalta su fila y muestra si se acerca o se aleja del de adelante y del de atrás.
 - Feed de eventos: nueva mejor vuelta, entradas a boxes, cambios de posición y desconexiones.
-- Aviso sonoro, solo para los eventos del piloto que se sigue.
 - Exportar CSV o JSON antes de que cierre la sala.
 - Modo pantalla completa o compacto, tema oscuro, QR y ES/EN.
 - Entrada por la ruta principal sin link: sala recordada, coincidencia por IP, botón “Copiar link”, pantalla de inicio con la sección “Soy piloto” y campo de PIN.
