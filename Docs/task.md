@@ -32,13 +32,8 @@ La rama 11 se hace última, después de las ramas de V2, aunque conserva su núm
 
 | # | Rama | Nombre git | Qué entra | Toca |
 | --- | --- | --- | --- | --- |
-<<<<<<< ours
 | 12 | Vueltas y ritmo | `feature/vueltas-y-ritmo` | Detalle por piloto, gráfico de ritmo, columna de ritmo y exportar CSV/JSON | backend, frontend |
-| 13 | Seguir a un piloto | `feature/seguir-piloto` | `?piloto=7`, tendencia, feed de eventos y aviso sonoro | frontend |
-=======
-| 12 | [Vueltas y ritmo](ramas/12-vueltas-y-ritmo/) | `feature/vueltas-y-ritmo` | Detalle por piloto, gráfico de ritmo, columna de ritmo y exportar CSV/JSON | backend, frontend |
 | 13 | Seguir a un piloto | `feature/seguir-piloto` | `?piloto=7`, tendencia y feed de eventos | frontend |
->>>>>>> theirs
 | 14 | Datos de carrera | `feature/datos-carrera` | Posiciones ganadas y perdidas, paradas, velocidad máxima, posible incidente y barra de posición en pista | backend, frontend |
 | 15 | Fin de sesión | `feature/fin-de-sesion` | Tiempo restante, vueltas totales, bandera a cuadros, resultado final y sesión anterior | app, protocolo, backend, frontend |
 | 16 | Entrada sin link | `feature/entrada-sin-link` | PIN, sala recordada, coincidencia por IP y pantalla de inicio | app, backend, frontend |
