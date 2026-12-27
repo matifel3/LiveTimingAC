@@ -87,10 +87,11 @@ class HistorialVueltas {
 			// Las intermedias de un salto van sin tiempo. Solo las que entran en el tope, para que un salto
 			// enorme no trabe al hilo escritor.
 			for (int intermedia = Math.max(vueltasContadas + 1, numero - MAXIMO + 1); intermedia < numero; intermedia++) {
-				agregar(new Vuelta(intermedia, null, ts, false));
+				// Los boxes vistos son de la primera salteada, la que se estaba recorriendo (RF-7).
+				agregar(new Vuelta(intermedia, null, ts, intermedia == vueltasContadas + 1 && boxesDeLaQueCierra));
 			}
+			pendiente = new Vuelta(numero, null, ts, numero == vueltasContadas + 1 && boxesDeLaQueCierra);
 			vueltasContadas = numero;
-			pendiente = new Vuelta(numero, null, ts, boxesDeLaQueCierra);
 			pendienteDesde = ahora;
 		}
 		if (pendiente != null && ultimaNueva != null) {

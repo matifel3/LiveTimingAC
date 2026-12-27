@@ -42,6 +42,13 @@ h1,
   container-type: inline-size;
 }
 
+/* A pantalla completa el panel la tapa: oculta, tampoco se llega a sus filas con el teclado. */
+@media (width < 1000px) {
+  .sala:has(+ app-panel-piloto) {
+    visibility: hidden;
+  }
+}
+
 table {
   width: 100%;
   border-collapse: collapse;

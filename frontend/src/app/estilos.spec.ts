@@ -18,6 +18,7 @@ describe('pantalla-sala: estilos', () => {
 
   it('los rangos de ancho no dejan huecos para anchos fraccionarios', () => {
     expect(css.match(/@(media|container)[^{]*/g)!.map((m) => m.trim())).toEqual([
+      '@media (width < 1000px)',
       celular,
       intermedio,
     ]);
@@ -25,6 +26,12 @@ describe('pantalla-sala: estilos', () => {
 
   it('la tabla se adapta al ancho de su contenedor y no al de la ventana', () => {
     expect(base).toContain('.sala { container-type: inline-size; }');
+  });
+
+  it('a pantalla completa, la tabla tapada no recibe el teclado', () => {
+    expect(base).toContain(
+      '@media (width < 1000px) { .sala:has(+ app-panel-piloto) { visibility: hidden; } }',
+    );
   });
 
   it('con sin conexión las filas viejas y desconectadas se siguen distinguiendo', () => {

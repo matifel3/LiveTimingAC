@@ -312,6 +312,17 @@ class HistorialVueltasTest {
 	}
 
 	@Test
+	void conVueltasSalteadasLaMarcaEsDeLaQueSeRecorria() {
+		timing(1, 95_000);
+		timing(2, 95_000);
+		timingEnBoxes(2, 95_000);
+		timing(5, 94_000);
+
+		assertThat(auto.vueltas()).extracting(Vuelta::numero, Vuelta::boxes)
+				.containsExactly(tuple(2, false), tuple(3, true), tuple(4, false), tuple(5, false));
+	}
+
+	@Test
 	void boxesSinDatoNoMarca() {
 		timing(1, 95_000);
 		aplicar(++ts, 1, 95_000, null);
