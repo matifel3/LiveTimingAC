@@ -18,6 +18,9 @@ Memoria de trabajo del proyecto: qué se hizo, qué falta y cómo trabajar. Lo q
 ## Pendientes
 
 - [ ] **Siguiente paso:** rama 12, vueltas y ritmo, en `feature/vueltas-y-ritmo`: falta la T-131, la prueba del usuario en una sesión real de AC (T-114 a T-130 hechas). Después, `/sdd-validate 12-vueltas-y-ritmo` y el PR a `developer`. Las ramas de V2 (12 a 19) están en `Docs/task.md`; el emisor de respaldo y el filtro por clase quedaron fuera (aprobado por el usuario el 2026-12-24). La rama 11, despliegue en el VPS, se hace al final de V2 (decidido por el usuario el 2026-12-24): hasta entonces el caso de dos PCs en redes distintas queda sin probar.
+- [ ] Rama 13: spec, plan y tareas en `docs/rama-13-seguir-piloto` (sale de `developer`).
+- [ ] Code review de la rama 12 (2026-12-24, `high`): arreglados los dos importantes (el panel muestra el corte y el estado de la sala; la comparación no se quita por una copia vieja), 191 tests de frontend en verde; el panel se miró a 360 px con Chrome sin ventana y el simulador. Quedan 7 menores sin arreglar.
+- [ ] Validación de la rama 12 (2026-12-24): RF-6 y RF-7 arreglados el 2026-12-27 (363 tests de backend y 192 de frontend en verde; Tab probado en Chrome sin ventana a 360, 999 y 1000 px). Faltan T-131 en AC, `/sdd-validate` y el PR. RB-22 todavía dice que las vueltas salteadas van sin marca (también el plan de la rama): ahora la primera la lleva si hubo boxes.
 - [ ] T-113, sin rama asignada: que `tests/listener.py` devuelva un código distinto de 0 si recibió paquetes inválidos (C12).
 - [ ] RB-18: que una conexión muerta libere su lugar en 40 s como máximo no tiene test (el broker usa la hora real, C11). Se midió a mano en la rama 08.
 - [ ] Frontend sin verificar en Firefox ni en Safari (decisión del usuario al cerrar la rama 09). Probarlo antes del despliegue si aparece un equipo.
