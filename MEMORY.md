@@ -17,6 +17,7 @@ Memoria de trabajo del proyecto: qué se hizo, qué falta y cómo trabajar. Lo q
 
 ## Pendientes
 
+- [ ] Rama 13, seguir a un piloto: spec aprobada (2026-12-24) en `Docs/ramas/13-seguir-piloto/spec.md`; el aviso sonoro salió por decisión del usuario. Plan (solo frontend) y tareas T-132 a T-141 escritos; las tareas, sin aprobar. Se empieza con `/sdd-implements 13-seguir-piloto T-132`, en `feature/seguir-piloto` desde `developer`, con la rama 12 ya integrada. Los documentos están en `docs/rama-13-seguir-piloto`: no mezclar con el PR de la rama 12.
 - [ ] **Siguiente paso:** spec de la rama 12, vueltas y ritmo (`/sdd-spec`). Las ramas de V2 (12 a 19) están en `Docs/task.md`; el emisor de respaldo y el filtro por clase quedaron fuera (aprobado por el usuario el 2026-12-24). La rama 11, despliegue en el VPS, se hace al final de V2 (decidido por el usuario el 2026-12-24): hasta entonces el caso de dos PCs en redes distintas queda sin probar.
 - [ ] T-113, sin rama asignada: que `tests/listener.py` devuelva un código distinto de 0 si recibió paquetes inválidos (C12).
 - [ ] RB-18: que una conexión muerta libere su lugar en 40 s como máximo no tiene test (el broker usa la hora real, C11). Se midió a mano en la rama 08.
