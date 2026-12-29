@@ -254,6 +254,51 @@ describe('servicio-seguimiento', () => {
     });
   });
 
+  describe('sala que pudo borrarse sin que la página se entere', () => {
+    const DIEZ_MINUTOS = 600_000;
+    const conEventos = (cambios: Partial<EstadoSala> = {}) => {
+      servicio.seguir(1);
+      llega([ana(), beto()]);
+      llega([ana(), beto({ estado: 'boxes' })], cambios);
+    };
+
+    // Al despertar la notebook, la foto puede llegar antes que el aviso del corte.
+    it.each([true, false])('10 minutos sin fotos: suelta y vacía (con corte: %j)', (corte) => {
+      conEventos();
+      if (corte) {
+        mensajes.next('corte');
+      }
+      avanzar(DIEZ_MINUTOS);
+
+      llega([ana({ estado: 'boxes' }), beto()]);
+
+      expect(servicio.seguido()).toBeNull();
+      expect(servicio.eventos()).toEqual([]);
+    });
+
+    it('cuenta el silencio que la sala ya tenía', () => {
+      conEventos({ estado: 'finalizada', sinDatosMs: 240_000 });
+      mensajes.next('corte');
+      avanzar(DIEZ_MINUTOS - 240_000);
+
+      llega([ana(), beto()]);
+
+      expect(servicio.seguido()).toBeNull();
+      expect(servicio.eventos()).toEqual([]);
+    });
+
+    it('un corte más corto conserva todo', () => {
+      conEventos();
+      mensajes.next('corte');
+      avanzar(DIEZ_MINUTOS - 1);
+
+      llega([ana(), beto()]);
+
+      expect(servicio.seguido()).toBe(1);
+      expect(tipos()).toEqual(['boxes Beto']);
+    });
+  });
+
   describe('muestras', () => {
     beforeEach(() => servicio.seguir(1));
 

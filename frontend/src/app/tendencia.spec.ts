@@ -68,6 +68,13 @@ describe('tendencia', () => {
     expect(deAdelante([9_999, 2000], [0, 1000])).toBeNull();
   });
 
+  it('una referencia de hace más de 12 s no sirve: las fotos se frenaron', () => {
+    expect(deAdelante([12_000, 2000], [0, 1000])?.cambio).toBe(-1000);
+    expect(deAdelante([12_001, 2000], [0, 1000])).toBeNull();
+    // Las que se frenaron llegan todas juntas.
+    expect(deAdelante([15_000, 2000], [0, 1500], [0, 1000])).toBeNull();
+  });
+
   it('si el vecino cambió en el medio no hay tendencia, aunque haya vuelto', () => {
     expect(deAdelante([10_000, 2000, 'Beto'], [0, 1000])).toBeNull();
     expect(deAdelante([10_000, 2000], [5000, 1500, 'Beto'], [0, 1000])).toBeNull();
@@ -86,8 +93,8 @@ describe('tendencia', () => {
   it('si dejan de llegar fotos se apaga sola', () => {
     const viejas = muestras([10_000, 2000], [0, 1000]);
 
-    expect(tendencia(viejas, 'adelante', HOY + 9_999)).not.toBeNull();
-    expect(tendencia(viejas, 'adelante', HOY + 10_000)).toBeNull();
+    expect(tendencia(viejas, 'adelante', HOY + 2000)).not.toBeNull();
+    expect(tendencia(viejas, 'adelante', HOY + 2001)).toBeNull();
   });
 
   it('sin la diferencia actual o la de hace 10 s no hay tendencia', () => {

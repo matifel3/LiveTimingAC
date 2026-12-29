@@ -8,6 +8,8 @@ import { MensajeSala, ServicioSala } from './servicio-sala';
 import { Muestra, VENTANA_MS, vecinos } from './tendencia';
 
 const MAXIMO_EVENTOS = 50;
+/** El backend borra una sala después de este tiempo sin paquetes (RB-17). */
+const VIDA_SIN_DATOS_MS = 600_000;
 /** La sala admite 64 autos, del 0 al 63. */
 const MAXIMO_AUTO = 63;
 
@@ -23,6 +25,8 @@ export class ServicioSeguimiento {
   private readonly router = inject(Router);
   /** La última foto de la sala; null si todavía no se mostró. */
   private anterior: EstadoSala | null = null;
+  /** Cuándo llegó `anterior`. */
+  private instanteAnterior = 0;
   /** Si hubo un corte después de `anterior`: con la siguiente foto no se compara (RF-22). */
   private cortada = false;
 
@@ -96,7 +100,8 @@ export class ServicioSeguimiento {
   }
 
   private recibirFoto(foto: EstadoSala): void {
-    if (this.anterior && foto.reinicios !== this.anterior.reinicios) {
+    const hoy = new Date();
+    if (this.anterior && this.esOtraSala(this.anterior, foto, hoy.getTime())) {
       this.empezarDeNuevo();
     }
     const nombre = this.nombreEn(foto);
@@ -105,7 +110,6 @@ export class ServicioSeguimiento {
     } else if (nombre) {
       this.nombre.set(nombre);
     }
-    const hoy = new Date();
     if (this.anterior && !this.cortada) {
       const nuevos = detectarEventos(this.anterior, foto, this.seguido(), hoy);
       if (nuevos.length) {
@@ -113,8 +117,18 @@ export class ServicioSeguimiento {
       }
     }
     this.anterior = foto;
+    this.instanteAnterior = hoy.getTime();
     this.cortada = false;
     this.muestrear(foto, hoy.getTime());
+  }
+
+  /**
+   * Si se reinició, o si pasó tanto tiempo que pudo borrarse y crearse otra con el mismo código, que
+   * también arranca con `reinicios` en 0. No depende del corte: al despertar, la foto puede ganarle.
+   */
+  private esOtraSala(anterior: EstadoSala, foto: EstadoSala, hoy: number): boolean {
+    const sinDatos = (anterior.sinDatosMs ?? 0) + hoy - this.instanteAnterior;
+    return foto.reinicios !== anterior.reinicios || sinDatos >= VIDA_SIN_DATOS_MS;
   }
 
   private empezarDeNuevo(): void {

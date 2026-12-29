@@ -117,7 +117,7 @@ describe('franja-seguido', () => {
   it('pasa a — sola si dejan de llegar fotos', () => {
     const { fixture, texto } = mostrar();
 
-    vi.advanceTimersByTime(9000);
+    vi.advanceTimersByTime(2000);
     fixture.detectChanges();
     expect(texto('.lado')[0]).toBe('Adelante: se acerca 0.4 s');
     vi.advanceTimersByTime(1000);

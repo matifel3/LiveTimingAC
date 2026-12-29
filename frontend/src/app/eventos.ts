@@ -17,7 +17,7 @@ export interface Evento {
 
 /**
  * Lo que cambió de una foto a la siguiente. Solo cuentan los autos que están en las dos con el mismo
- * piloto; `seguido` es el `i` del auto que se sigue, que tiene además eventos propios.
+ * piloto y ya tenían datos en la primera; `seguido` es el `i` del auto que se sigue, que tiene además eventos propios.
  */
 export function detectarEventos(
   antes: EstadoSala,
@@ -29,7 +29,8 @@ export function detectarEventos(
     .sort((a, b) => a.posicion - b.posicion)
     .flatMap((nuevo) => {
       const viejo = antes.autos.find((a) => a.i === nuevo.i && a.piloto === nuevo.piloto);
-      return viejo ? [{ viejo, nuevo }] : [];
+      // Sin `vueltas` todavía no tuvo ningún timing: su estado y su posición no son reales (RF-22).
+      return viejo && viejo.vueltas !== null ? [{ viejo, nuevo }] : [];
     });
   const mejorDeAntes = Math.min(...antes.autos.map((a) => a.mejor ?? Infinity));
   const eventos: Evento[] = [];

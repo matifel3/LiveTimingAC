@@ -2,6 +2,8 @@ import { AutoEstado } from './estado-sala';
 
 /** La tendencia compara la diferencia actual con la de este tiempo antes. */
 export const VENTANA_MS = 10_000;
+/** Cuánto más vieja puede ser la muestra de comparación: si las fotos se frenaron, ya no son 10 s. */
+const MARGEN_MS = 2_000;
 /** Un cambio menor es «estable». */
 const UMBRAL_MS = 200;
 
@@ -46,7 +48,7 @@ export function vecinos(filas: AutoEstado[], i: number): Vecinos {
 export function tendencia(muestras: Muestra[], lado: Lado, hoy: number): Tendencia | null {
   // Vienen en orden: es la última de hace 10 s o más.
   const referencia = muestras.filter((m) => m.instante <= hoy - VENTANA_MS).length - 1;
-  if (referencia < 0) {
+  if (referencia < 0 || muestras[referencia].instante < hoy - VENTANA_MS - MARGEN_MS) {
     return null;
   }
   const ventana = muestras.slice(referencia).map((m) => m[lado]);

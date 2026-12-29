@@ -169,6 +169,27 @@ describe('eventos', () => {
     expect(entre(antes, otroPiloto, 1)).toEqual([]);
   });
 
+  describe('un auto que todavía no tuvo ningún timing', () => {
+    const sinTiming = { vueltas: null, ultima: null, mejor: null };
+
+    it('no genera eventos con su primer dato', () => {
+      const antes = carrera(ana(sinTiming), beto(sinTiming));
+      const ahora = carrera(
+        beto({ posicion: 1, mejorGlobal: true, estado: 'boxes' }),
+        ana({ posicion: 2, mejor: 84000, estado: 'boxes' }),
+      );
+
+      expect(entre(antes, ahora, 0)).toEqual([]);
+    });
+
+    it('no cambia el puesto de los demás', () => {
+      const antes = carrera(ana(sinTiming), beto(), carla());
+      const ahora = carrera(beto({ posicion: 1 }), carla({ posicion: 2 }), ana({ posicion: 3 }));
+
+      expect(entre(antes, ahora, 1)).toEqual([]);
+    });
+  });
+
   it('no depende del orden en que vienen los autos', () => {
     const antes = carrera(carla(), ana(), beto());
     const ahora = carrera(
