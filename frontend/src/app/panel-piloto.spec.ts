@@ -259,6 +259,15 @@ describe('panel-piloto', () => {
     expect(texto('tr.seguido .piloto')).toEqual(['★ Beto']);
   });
 
+  it('la franja del seguido está sobre la tabla y se repite en el panel, que la tapa', async () => {
+    const { texto, tocar } = await abrir(dos, '?piloto=1');
+    expect(texto('.sala app-franja-seguido .quien')).toEqual(['★ Beto · 2.º']);
+
+    tocar('tbody tr:nth-child(1)');
+
+    expect(texto('app-panel-piloto .situacion app-franja-seguido .quien')).toEqual(['★ Beto · 2.º']);
+  });
+
   it('sin vueltas lo dice y deja el panel abierto', async () => {
     const { texto, tocar, responder } = await abrir();
     tocar('tbody tr:nth-child(1)');

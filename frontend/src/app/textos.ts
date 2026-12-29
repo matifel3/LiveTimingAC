@@ -41,6 +41,14 @@ export const TEXTOS = {
     comparar: 'Comparar con',
     nadie: 'nadie',
   },
+  seguido: {
+    puesto: (posicion: number) => `${posicion}.º`,
+    esperando: (i: number) => `auto ${i}, esperando`,
+    lados: { adelante: 'Adelante', atras: 'Atrás' },
+    acerca: (segundos: string) => `se acerca ${segundos} s`,
+    aleja: (segundos: string) => `se aleja ${segundos} s`,
+    estable: () => 'estable',
+  },
   grafico: {
     titulo: 'Gráfico de ritmo',
     sinVueltas: 'sin vueltas para graficar',

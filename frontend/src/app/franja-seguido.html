@@ -1,0 +1,8 @@
+@if (quien(); as quien) {
+  <div class="franja">
+    <strong class="quien">{{ textos.marcaSeguido }} {{ quien }}</strong>
+    @for (lado of lados(); track $index) {
+      <span class="lado">{{ lado }}</span>
+    }
+  </div>
+}

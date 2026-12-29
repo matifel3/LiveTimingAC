@@ -42,6 +42,13 @@ h1,
   container-type: inline-size;
 }
 
+/* Queda a la vista aunque la fila del seguido no lo esté (RF-8). */
+.sala > app-franja-seguido {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
 /* A pantalla completa el panel la tapa: oculta, tampoco se llega a sus filas con el teclado. */
 @media (width < 1000px) {
   .sala:has(+ app-panel-piloto) {

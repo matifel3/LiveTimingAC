@@ -1,7 +1,8 @@
 import { Component, computed, effect, inject, input, output, signal, untracked } from '@angular/core';
 
-import { AutoEstado } from './estado-sala';
+import { AutoEstado, EstadoSala } from './estado-sala';
 import { formatearTiempo } from './formatos';
+import { FranjaSeguido } from './franja-seguido';
 import { GraficoRitmo } from './grafico-ritmo';
 import { ServicioSeguimiento } from './servicio-seguimiento';
 import { ServicioVueltas } from './servicio-vueltas';
@@ -10,7 +11,7 @@ import { TEXTOS } from './textos';
 /** El detalle de un piloto: su mediana de referencia y sus vueltas, de la más nueva a la más vieja. */
 @Component({
   selector: 'app-panel-piloto',
-  imports: [GraficoRitmo],
+  imports: [FranjaSeguido, GraficoRitmo],
   providers: [ServicioVueltas],
   templateUrl: './panel-piloto.html',
   styleUrl: './panel-piloto.css',
@@ -21,6 +22,8 @@ export class PanelPiloto {
   readonly fila = input.required<AutoEstado>();
   /** Todas las filas de la tabla, para elegir con quién comparar. */
   readonly filas = input.required<AutoEstado[]>();
+  /** Para repetir la franja del seguido, que a pantalla completa queda tapada. */
+  readonly sala = input.required<EstadoSala>();
   /** El estado de la sala y el corte: a pantalla completa, el panel tapa los de la tabla. */
   readonly estadoSala = input.required<string>();
   readonly sinConexion = input.required<boolean>();
