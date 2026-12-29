@@ -32,7 +32,7 @@ Cada tarea es de menos de 30 minutos. Se tilda cuando se cumple su línea «Hech
 
 - [x] **T-139** Volcar lo nuevo en la spec general (`?piloto=N`, franja, tendencia y feed) y en el plan maestro.
   *Cubre:* C3. *Hecho cuando:* cada módulo nuevo del plan tiene su fila en «Frontend Angular».
-- [ ] **T-140** Prueba de punta a punta con el simulador.
+- [x] **T-140** Prueba de punta a punta con el simulador.
   *Cubre:* RNF-1, RNF-2, RNF-6. *Hecho cuando:* en Chrome se ven seguimiento, tendencia y feed; un evento aparece en menos de 1 s; y a 360, 600, 1000 y 1280 px no hay scroll horizontal, con el panel abierto y cerrado. Lo que el simulador no genere queda anotado.
 - [ ] **T-141** Prueba en una carrera real de AC (la hace el usuario).
   *Cubre:* RF-9, RF-10, RF-17 a RF-20. *Hecho cuando:* la tendencia y los eventos coinciden con lo que pasó en pista.
