@@ -18,3 +18,8 @@ export function formatearGap(ms: number | null, vueltasDoblado: number | null = 
   // Se redondea en décimas enteras: (1250 / 1000).toFixed(1) daría 1.3, pero 1150 daría 1.1.
   return ms === null ? TEXTOS.sinDato : `+${(Math.round(ms / 100) / 10).toFixed(1)}`;
 }
+
+/** Cuánto cambió una diferencia, en segundos con un decimal y sin signo: el sentido lo dice el texto. */
+export function formatearCambio(ms: number): string {
+  return (Math.round(Math.abs(ms) / 100) / 10).toFixed(1);
+}

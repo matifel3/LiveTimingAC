@@ -12,7 +12,7 @@ Cada tarea es de menos de 30 minutos. Se tilda cuando se cumple su línea «Hech
 
 - [x] **T-132** `eventos.ts`: comparar dos fotos y devolver los eventos.
   *Cubre:* RF-15 a RF-21. *Hecho cuando:* pasa `eventos.spec.ts` con un caso por regla, más empate de mejor vuelta, desconexión ajena sin eventos de posición, auto o piloto nuevo sin eventos y práctica sin posiciones.
-- [ ] **T-133** `tendencia.ts` (vecinos y tendencia) y `formatearCambio`.
+- [x] **T-133** `tendencia.ts` (vecinos y tendencia) y `formatearCambio`.
   *Cubre:* RF-9, RF-10, RF-11. *Hecho cuando:* pasa `tendencia.spec.ts` con 199 y 200 ms en los dos sentidos, menos de 10 s de muestras, vecino cambiado, diferencia quieta, `null` y sin vecino.
 - [ ] **T-134** `ServicioSala` emite cada foto recibida y cada corte.
   *Cubre:* RF-22. *Hecho cuando:* los tests de `servicio-sala.spec.ts` ven una emisión por cada foto de REST y de STOMP, un corte al perder la conexión y ninguna foto de una sala existente con «sala llena».
