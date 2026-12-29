@@ -10,7 +10,7 @@ Memoria de trabajo del proyecto: qué se hizo, qué falta y cómo trabajar. Lo q
 
 ## Cómo trabajar
 
-- **Skills SDD.** Toman las rutas y el comando de tests de este repo (`CLAUDE.md` y esta sección). Uso: `/sdd-implements 05-vueltas T-51`.
+- **Skills SDD.** Están versionados en `.claude/skills/`: `/sdd-spec`, `/sdd-plan`, `/sdd-tasks`, `/sdd-implements` y `/sdd-validate`, en ese orden. Toman las rutas y el comando de tests de este repo (`CLAUDE.md` y esta sección). Uso: `/sdd-implements 05-vueltas T-51`.
 - **Validar el backend.** Donde los skills dicen `node --test`, acá se usa `cd backend && ./mvnw test`. Los «Hecho cuando» que piden «falla al agregar temporalmente…» se comprueban metiendo la violación en el proyecto real, corriendo los tests y revirtiendo. Al terminar, `git status` tiene que quedar limpio. Chrome DevTools, con la vista de 375 px, recién se usa en la rama 09 (frontend).
 - **Ramas y PRs (C15).** Cada rama sale de `developer` y vuelve a `developer`. El PR se abre siempre con `gh pr create --base developer`, porque `gh` usa `main` por defecto. `main` solo recibe PRs desde `developer`.
 - **Una tarea por vez.** Se tilda en el `tasks.md` de la rama recién cuando se cumple su «Hecho cuando» y los tests pasan. Al terminar cada tarea se hace un commit en la rama (`T-NN: descripción`), sin esperar a que lo pidan.
@@ -153,3 +153,4 @@ Memoria de trabajo del proyecto: qué se hizo, qué falta y cómo trabajar. Lo q
 - **Rama 12, T-128** (2026-12-24). Funciones puras `armarCsv`, `armarJson`, `nombreArchivo` y `celda` (`exportar.ts`); en el CSV, boxes y cuenta van como sí/no. `armarGrafico` pasó a llamarse `armarSeries`, como dice el plan. `ng test --watch=false`: 177 tests en verde.
 - **Rama 12, T-129** (2026-12-24). `app-descarga` bajo la tabla: pide `/vueltas` al tocar, falla a los 10 s y se reintenta con el mismo botón. `.aviso` ya es el de la pantalla: la nota usa `.nota`. `ng test --watch=false`: 188 tests en verde.
 - **Rama 12, T-130** (2026-12-24). Chrome sin ventana con 20 autos: ritmo, panel, comparación y descarga andan; una vuelta llega al panel unos 10 ms después que a la tabla; sin scroll horizontal a 360, 600, 1000 y 1280 px; Excel (es-ES) abre el CSV sin fórmulas y con los acentos bien. Para descargar por CDP, `downloadPath` va con barras de Windows. Se corrigió de paso el punto señalado con dos pilotos del mismo nombre. Backend 362 tests y frontend 189, en verde.
+- **Skills SDD recreados** (2026-12-29). Los originales estaban en `~/.claude/skills` y se perdieron, junto con su copia en `~/.claude/backups`. Se rearmaron a partir de los documentos, no son copias, y ahora viven en el repo. Todavía no se usó ninguno.
