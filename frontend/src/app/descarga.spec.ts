@@ -63,7 +63,7 @@ describe('descarga', () => {
   });
 
   it.each([
-    ['sin datos', sala({ sinDatosMs: 30000 })],
+    ['sin datos', sala({ estado: 'sin_datos', sinDatosMs: 30000 })],
     ['finalizada', sala({ estado: 'finalizada' })],
     ['sin pilotos', sala({ autos: [] })],
   ])('se ofrece con la sala %s', async (_, foto) => {

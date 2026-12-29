@@ -59,7 +59,7 @@ Ninguna depende de la hora: el ritmo sale solo del historial, así que no recibe
 enBoxes = false                      // lo visto en la vuelta que se recorre
 en cada timing aplicado (después de la regla de bajas; el ignorado no cuenta):
     si vueltas sube:
-        la vuelta que se abre toma enBoxes; las salteadas van con boxes = false
+        la primera vuelta que se cierra toma enBoxes; si hubo un salto, las demás van con boxes = false
         enBoxes = (boxes == true)    // este timing ya es de la vuelta siguiente
     si no:
         enBoxes = enBoxes o (boxes == true)
