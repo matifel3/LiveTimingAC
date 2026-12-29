@@ -99,6 +99,11 @@ tbody tr {
   background: #eef3ff;
 }
 
+/* La barra va por fuera de la fila: no le saca lugar ni se confunde con el fondo de la abierta. */
+.seguido {
+  box-shadow: -4px 0 0 #1a4fd8;
+}
+
 /* El nombre es un botón que se ve como texto. */
 .piloto button {
   all: unset;

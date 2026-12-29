@@ -3,6 +3,7 @@ import { Component, computed, effect, inject, input, output, signal, untracked }
 import { AutoEstado } from './estado-sala';
 import { formatearTiempo } from './formatos';
 import { GraficoRitmo } from './grafico-ritmo';
+import { ServicioSeguimiento } from './servicio-seguimiento';
 import { ServicioVueltas } from './servicio-vueltas';
 import { TEXTOS } from './textos';
 
@@ -26,6 +27,8 @@ export class PanelPiloto {
   readonly cerrar = output<void>();
 
   protected readonly servicio = inject(ServicioVueltas);
+  private readonly seguimiento = inject(ServicioSeguimiento);
+  protected readonly seguido = computed(() => this.seguimiento.seguido() === this.fila().i);
   protected readonly textos = TEXTOS;
   protected readonly tiempo = formatearTiempo;
 
@@ -82,6 +85,14 @@ export class PanelPiloto {
         this.conVueltas ||= hayVueltas && historial!.version === this.comparada()?.versionVueltas;
       }
     });
+  }
+
+  protected alternarSeguir(): void {
+    if (this.seguido()) {
+      this.seguimiento.soltar();
+    } else {
+      this.seguimiento.seguir(this.fila().i);
+    }
   }
 
   protected comparar(valor: string): void {

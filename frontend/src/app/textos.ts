@@ -1,6 +1,8 @@
 /** Todos los textos de la interfaz (RF-9, C13). */
 export const TEXTOS = {
   sinDato: '—',
+  /** El piloto que se sigue. */
+  marcaSeguido: '★',
 
   linkInvalido: 'link inválido',
   cargando: 'cargando',
@@ -29,6 +31,8 @@ export const TEXTOS = {
   },
   panel: {
     cerrar: 'Cerrar',
+    seguir: 'Seguir',
+    dejarDeSeguir: 'Dejar de seguir',
     mediana: 'Mediana',
     boxes: 'Boxes',
     marcaBoxes: 'B',
