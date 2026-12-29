@@ -1,0 +1,16 @@
+<h2>{{ textos.feed.titulo }}</h2>
+@if (lineas().length) {
+  <ol>
+    @for (linea of lineas(); track linea.evento) {
+      <li [class.del-seguido]="linea.delSeguido">
+        {{ linea.hora }} ·
+        @if (linea.delSeguido) {
+          {{ textos.marcaSeguido }}
+        }
+        <span class="piloto">{{ linea.evento.piloto }}</span> · {{ linea.que }}
+      </li>
+    }
+  </ol>
+} @else {
+  <p class="sin-eventos">{{ textos.feed.vacio }}</p>
+}

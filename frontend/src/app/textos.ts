@@ -49,6 +49,16 @@ export const TEXTOS = {
     aleja: (segundos: string) => `se aleja ${segundos} s`,
     estable: () => 'estable',
   },
+  feed: {
+    titulo: 'Eventos',
+    vacio: 'sin eventos todavía',
+    mejor_sala: (tiempo: string) => `mejor vuelta de la sala ${tiempo}`,
+    mejor_personal: (tiempo: string) => `mejoró su vuelta ${tiempo}`,
+    boxes: 'entra a boxes',
+    desconexion: 'se desconectó',
+    gana: (posicion: number) => `pasa al ${posicion}.º`,
+    pierde: (posicion: number) => `cae al ${posicion}.º`,
+  },
   grafico: {
     titulo: 'Gráfico de ritmo',
     sinVueltas: 'sin vueltas para graficar',

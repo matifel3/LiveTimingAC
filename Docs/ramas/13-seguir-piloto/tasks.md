@@ -25,7 +25,7 @@ Cada tarea es de menos de 30 minutos. Se tilda cuando se cumple su línea «Hech
   *Cubre:* RF-1 a RF-4, RF-7. *Hecho cuando:* los tests pulsan el botón y la dirección suma y quita `?piloto=N` sin un pedido nuevo; `?piloto=3` resalta esa fila con `★`; y `?piloto=abc` o `64` muestra la página normal.
 - [x] **T-137** `franja-seguido`: nombre, posición y tendencias, fija arriba y repetida en el panel a pantalla completa.
   *Cubre:* RF-8 a RF-12. *Hecho cuando:* pasa `franja-seguido.spec.ts` con «esperando», fila ausente, carrera y práctica, sala no activa, sin conexión y el paso a `—` por el reloj de 1 s.
-- [ ] **T-138** `feed` y `formatearHora`.
+- [x] **T-138** `feed` y `formatearHora`.
   *Cubre:* RF-13, RF-14, RF-24, RNF-5. *Hecho cuando:* pasa `feed.spec.ts` (del más nuevo al más viejo, hora, seguido resaltado, «sin eventos todavía») y `textos.spec.ts`.
 
 ## Documentos y comprobación

@@ -1,0 +1,34 @@
+:host {
+  display: block;
+  margin-top: 1rem;
+}
+
+h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+}
+
+/* Con muchos eventos se desplaza solo, sin alejar la descarga. */
+ol {
+  list-style: none;
+  max-height: 20rem;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+li {
+  padding: 0.2rem 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.del-seguido {
+  font-weight: 600;
+}
+
+.sin-eventos {
+  margin: 0;
+}

@@ -268,6 +268,21 @@ describe('panel-piloto', () => {
     expect(texto('app-panel-piloto .situacion app-franja-seguido .quien')).toEqual(['★ Beto · 2.º']);
   });
 
+  it('el feed va entre la tabla y la descarga y suma lo que pasa', async () => {
+    const { dom, texto, stomp, actualizar } = await abrir();
+    expect([...dom.querySelector('.sala')!.children].slice(-3).map((e) => e.localName)).toEqual([
+      'table',
+      'app-feed',
+      'app-descarga',
+    ]);
+    stomp.clientes[0].conectar();
+
+    stomp.clientes[0].mandar(sala({ autos: [dos[0], { ...dos[1], estado: 'boxes' }] }));
+    actualizar();
+
+    expect(texto('app-feed li').map((t) => t.slice(8))).toEqual([' · Beto · entra a boxes']);
+  });
+
   it('sin vueltas lo dice y deja el panel abierto', async () => {
     const { texto, tocar, responder } = await abrir();
     tocar('tbody tr:nth-child(1)');
