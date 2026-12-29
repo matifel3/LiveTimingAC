@@ -1,6 +1,7 @@
 import { AutoEstado, EstadoSala } from './estado-sala';
 
-const CARRERA = 2;
+/** El `tipo` de una sesión de carrera. */
+export const CARRERA = 2;
 
 /** Algo que le pasó a un piloto entre dos fotos seguidas. */
 export interface Evento {
