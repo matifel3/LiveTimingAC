@@ -1,11 +1,14 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { DestroyRef, Injectable, InjectionToken, inject, signal } from '@angular/core';
 import { Client, StompConfig, TickerStrategy } from '@stomp/stompjs';
-import { Subscription, timeout } from 'rxjs';
+import { Subject, Subscription, timeout } from 'rxjs';
 
 import { RespuestaSala } from './estado-sala';
 
 export type Problema = 'link_invalido' | 'sin_conexion' | 'sala_llena';
+
+/** Una foto que se puede mostrar, o que se perdió la continuidad con las anteriores. */
+export type MensajeSala = RespuestaSala | 'corte';
 
 type ClienteStomp = Pick<Client, 'activate' | 'deactivate' | 'subscribe'>;
 
@@ -51,6 +54,10 @@ export class ServicioSala {
 
   readonly foto = signal<RespuestaSala | null>(null);
   readonly problema = signal<Problema | null>(null);
+
+  private readonly emisor = new Subject<MensajeSala>();
+  /** Todo lo que llega, en el momento: una señal podría saltearse fotos. */
+  readonly mensajes = this.emisor.asObservable();
 
   constructor() {
     const alCambiarLaVisibilidad = () => {
@@ -118,6 +125,7 @@ export class ServicioSala {
         if (this.cliente === cliente && trama.headers['message'] === 'sala_llena') {
           this.desconectar();
           this.problema.set('sala_llena');
+          this.emisor.next('corte');
           this.programarReintento();
         }
       },
@@ -162,6 +170,9 @@ export class ServicioSala {
 
   private recibir(foto: RespuestaSala): void {
     this.foto.set(foto);
+    if (foto.estado === 'inactiva' || this.problema() !== 'sala_llena') {
+      this.emisor.next(foto);
+    }
     if (foto.estado === 'inactiva') {
       this.desconectar();
       // Con la sala llena el minuto rápido no corre: empieza al entrar en sala inactiva.
@@ -201,6 +212,7 @@ export class ServicioSala {
 
   /** Mientras se reintenta con la sala llena, el mensaje no cambia por un fallo de la conexión. */
   private sinConexion(): void {
+    this.emisor.next('corte');
     if (this.problema() !== 'sala_llena') {
       this.problema.set('sin_conexion');
     }

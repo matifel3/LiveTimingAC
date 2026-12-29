@@ -14,7 +14,7 @@ Cada tarea es de menos de 30 minutos. Se tilda cuando se cumple su línea «Hech
   *Cubre:* RF-15 a RF-21. *Hecho cuando:* pasa `eventos.spec.ts` con un caso por regla, más empate de mejor vuelta, desconexión ajena sin eventos de posición, auto o piloto nuevo sin eventos y práctica sin posiciones.
 - [x] **T-133** `tendencia.ts` (vecinos y tendencia) y `formatearCambio`.
   *Cubre:* RF-9, RF-10, RF-11. *Hecho cuando:* pasa `tendencia.spec.ts` con 199 y 200 ms en los dos sentidos, menos de 10 s de muestras, vecino cambiado, diferencia quieta, `null` y sin vecino.
-- [ ] **T-134** `ServicioSala` emite cada foto recibida y cada corte.
+- [x] **T-134** `ServicioSala` emite cada foto recibida y cada corte.
   *Cubre:* RF-22. *Hecho cuando:* los tests de `servicio-sala.spec.ts` ven una emisión por cada foto de REST y de STOMP, un corte al perder la conexión y ninguna foto de una sala existente con «sala llena».
 - [ ] **T-135** `servicio-seguimiento`: `leerPiloto`, seguir y soltar con la dirección, feed de hasta 50 y muestras.
   *Cubre:* RF-2 a RF-6, RF-13, RF-22, RF-23, RNF-3, RNF-4. *Hecho cuando:* los tests sueltan por cambio de piloto, reinicio e inactiva; conservan el seguido con la primera sala inactiva, un desconectado o una fila ausente; no hay eventos tras un corte; y `localStorage` y `sessionStorage` quedan vacíos.
