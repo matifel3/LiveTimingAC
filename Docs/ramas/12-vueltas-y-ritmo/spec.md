@@ -56,7 +56,7 @@ El objetivo es que quien abre el link compare ritmos, revise las vueltas de un p
 - RF-13: CUANDO el usuario elige otro piloto de la tabla, cualquiera salvo el abierto, EL SISTEMA lo grafica sobre el primero, por número de vuelta.
 - RF-14: EL SISTEMA distingue las dos series por algo más que el color y muestra el nombre de cada una.
 - RF-15: CUANDO el usuario toca el gráfico o pasa el mouse, EL SISTEMA muestra el número y el tiempo del punto más cercano.
-- RF-16: SI no hay ninguna vuelta que cuente, ENTONCES EL SISTEMA muestra «sin vueltas para graficar». Con una sola, muestra el punto.
+- RF-16: SI hay vueltas pero ninguna cuenta, ENTONCES EL SISTEMA muestra «sin vueltas para graficar». Con una sola que cuente, muestra el punto. Sin ninguna vuelta y sin comparación, alcanza el mensaje de RF-9.
 - RF-17: EL SISTEMA muestra las vueltas de un historial completo (200) comprimidas en el ancho disponible, sin scroll.
 - RF-18: SI el piloto comparado deja de estar en la tabla, cambia en su auto o se borra su historial, ENTONCES EL SISTEMA quita la comparación.
 

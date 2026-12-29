@@ -35,6 +35,8 @@ const respuesta = (...autos: VueltasAuto[]): VueltasSala => ({
 const dos = [auto(), auto({ i: 1, posicion: 2, piloto: 'Beto', auto: 'gt3' })];
 
 describe('panel-piloto', () => {
+  afterEach(() => vi.useRealTimers());
+
   async function abrir(autos = dos) {
     const pantalla = await mostrar(sala({ autos }));
     const rest = TestBed.inject(HttpTestingController);
@@ -296,6 +298,22 @@ describe('panel-piloto', () => {
     cliente.rechazar('sala_llena');
     actualizar();
 
+    expect(hayPanel()).toBe(false);
+  });
+
+  it('cerrado por la sala llena, no se vuelve a abrir cuando hay lugar', async () => {
+    const { cliente, hayPanel, actualizar, rest, stomp, texto } = await abiertoEnAna();
+    vi.useFakeTimers();
+    cliente.rechazar('sala_llena');
+    actualizar();
+
+    vi.advanceTimersByTime(10_000);
+    rest.expectOne(`/api/salas/${CODIGO}/estado`).flush(sala({ autos: dos }));
+    stomp.clientes[1].conectar();
+    stomp.clientes[1].mandar(sala({ autos: dos }));
+    actualizar();
+
+    expect(texto('tbody .piloto')).toEqual(['Ana', 'Beto']);
     expect(hayPanel()).toBe(false);
   });
 

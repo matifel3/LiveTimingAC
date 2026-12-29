@@ -323,6 +323,17 @@ class HistorialVueltasTest {
 	}
 
 	@Test
+	void bajaConfirmadaBorraLosBoxesVistos() {
+		timing(4, 95_000);
+		timingEnBoxes(4, 95_000);
+		timing(0, 0);
+		timing(0, 0);
+		timing(1, 94_000);
+
+		assertThat(auto.vueltas()).extracting(Vuelta::numero, Vuelta::boxes).containsExactly(tuple(1, false));
+	}
+
+	@Test
 	void boxesSinDatoNoMarca() {
 		timing(1, 95_000);
 		aplicar(++ts, 1, 95_000, null);
