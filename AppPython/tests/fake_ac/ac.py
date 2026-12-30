@@ -13,6 +13,11 @@ from acsys import CS
 
 LARGO_PISTA = 5793.0  # metros
 
+# Con carrera=True, en segundos simulados.
+PARRILLA = 8.0
+PARADA = 10.0
+INCIDENTE = 15.0
+
 _PILOTOS = ['Lucia Ferraro', 'Tomas Ibarra', 'Marco Bellini', 'Ana Duarte', 'Kenji Mori',
             'Sofia Castro', 'Lars Holm', 'Diego Paredes', 'Elena Rusu', 'Joao Pires',
             'Martina Sosa', 'Felix Brandt', 'Nora Lindqvist', 'Iker Etxeberria', 'Hugo Lemaire',
@@ -29,18 +34,22 @@ _sim = {
     'servidor': 'Servidor de prueba',
     'reloj': 0.0,
     'silencioso': False,
+    'carrera': False,
 }
 _ui = {'siguiente': 1, 'textos': {}, 'mostrar_ui': True}
 
 
 def configurar(n_autos=20, pista='ks_monza', layout='', servidor='Servidor de prueba',
-               desconectados=0, semilla=1, silencioso=False, mostrar_ui=False):
+               desconectados=0, semilla=1, silencioso=False, mostrar_ui=False, carrera=False):
+    """carrera: parrilla detenida; el auto 0 para en boxes al terminar la primera vuelta, el 1 pasa sin
+    detenerse y el ultimo queda detenido un rato a mitad de esa vuelta."""
     rnd = random.Random(semilla)
     _sim['pista'] = pista
     _sim['layout'] = layout
     _sim['servidor'] = servidor
     _sim['reloj'] = 0.0
     _sim['silencioso'] = silencioso
+    _sim['carrera'] = carrera
     _ui['mostrar_ui'] = mostrar_ui
     autos = []
     for i in range(n_autos):
@@ -58,8 +67,15 @@ def configurar(n_autos=20, pista='ks_monza', layout='', servidor='Servidor de pr
             'vel': 0.0,
             'pit_vuelta': rnd.randint(3, 8),
             'pit_hecho': False,
+            'detenciones': [],                     # (metros, segundos) pendientes
             'rnd': random.Random(semilla * 100 + i),
         })
+    if carrera:
+        for a in autos[:2]:
+            a['pit_vuelta'] = 1  # cruzar la linea al largar ya suma una
+        autos[0]['detenciones'] = [[LARGO_PISTA * 0.98, PARADA]]
+        if n_autos > 2:
+            autos[-1]['detenciones'] = [[LARGO_PISTA * 0.5, INCIDENTE]]
     _sim['autos'] = autos
 
 
@@ -69,6 +85,8 @@ def _spline(a):
 
 def _en_pitlane(a):
     s = _spline(a)
+    if _sim['carrera'] and a['dist'] < LARGO_PISTA / 2:
+        return False  # la parrilla, detras de la linea, no son los boxes
     return a['vueltas'] == a['pit_vuelta'] and not a['pit_hecho'] and (s > 0.96 or s < 0.04)
 
 
@@ -83,9 +101,17 @@ def _vel_objetivo(a):
 
 def avanzar(dt):
     _sim['reloj'] += dt
+    if _sim['carrera'] and _sim['reloj'] < PARRILLA:
+        return
     for a in _sim['autos']:
         if not a['conectado']:
             a['vel'] = 0.0
+            continue
+        if a['detenciones'] and a['dist'] >= a['detenciones'][0][0]:
+            a['vel'] = 0.0
+            a['detenciones'][0][1] -= dt
+            if a['detenciones'][0][1] <= 0:
+                a['detenciones'].pop(0)
             continue
         objetivo = _vel_objetivo(a) * (0.98 + a['rnd'].random() * 0.04)
         a['vel'] += (objetivo - a['vel']) * min(1.0, dt * 2.0)

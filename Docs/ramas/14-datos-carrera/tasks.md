@@ -49,7 +49,7 @@ Cada tarea es de menos de 30 minutos. Se tilda cuando se cumple su línea «Hech
 
 ## Simulador
 
-- [ ] **T-157** Opción `--carrera` en `correr_app.py` y `fake_ac/ac.py`.
+- [x] **T-157** Opción `--carrera` en `correr_app.py` y `fake_ac/ac.py`.
   *Cubre:* C12, plan D46. *Hecho cuando:* un test comprueba que el simulador da parrilla detenida 8 s, una parada con detención, un drive-through y un auto detenido en pista; sin la opción se comporta igual que antes; y `listener.py` con `correr_app.py --carrera` termina sin paquetes inválidos.
 
 ## Documentos y comprobación
