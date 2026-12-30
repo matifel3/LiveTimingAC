@@ -61,6 +61,7 @@ export const TEXTOS = {
     mejor_personal: (tiempo: string) => `mejoró su vuelta ${tiempo}`,
     boxes: 'entra a boxes',
     desconexion: 'se desconectó',
+    incidente: 'posible incidente',
     gana: (posicion: number) => `pasa al ${posicion}.º`,
     pierde: (posicion: number) => `cae al ${posicion}.º`,
   },
