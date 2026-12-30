@@ -48,7 +48,7 @@ El objetivo es que el ingeniero entienda la carrera sin haberla mirado entera y 
 - RF-7: CUANDO un auto sale de boxes, EL SISTEMA suma una parada si ese paso por boxes lo fue. Un paso sin detenerse no suma.
 - RF-8: SI el sistema no vio la largada y tampoco vio ninguna parada del auto, ENTONCES EL SISTEMA muestra `—` en vez de 0.
 - RF-9: MIENTRAS la sesión es de carrera, EL SISTEMA muestra en el panel del piloto el tiempo en boxes de su última parada, en segundos con un decimal: desde que entró a la calle de boxes hasta que salió, no solo el tiempo detenido.
-- RF-10: SI durante esa parada el auto pasó más de 5 s sin datos, ENTONCES EL SISTEMA cuenta la parada y muestra su tiempo como `—`.
+- RF-10: SI durante esa parada el auto pasó más de 5 s sin datos, o no se vio cuándo entró a boxes, ENTONCES EL SISTEMA cuenta la parada y muestra su tiempo como `—`.
 - RF-11: MIENTRAS la sesión es de carrera, EL SISTEMA muestra en el panel las vueltas completadas desde la salida de la última parada. En la vuelta de salida son 0.
 - RF-12: SI el piloto no tiene paradas, ENTONCES EL SISTEMA muestra `—` en el tiempo y en las vueltas desde la última.
 

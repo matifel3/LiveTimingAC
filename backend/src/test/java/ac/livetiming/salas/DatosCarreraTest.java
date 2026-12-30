@@ -222,6 +222,40 @@ class DatosCarreraTest {
 		assertThat(ganadas(2)).containsExactly(-1, 1);
 	}
 
+	@Test
+	void elQueSeFueAntesDeLaUltimaParrillaNoTienePuesto() {
+		sesion(CARRERA, "Ana", "Beto");
+		parrilla(2);
+		timing(auto(0).vel(0.0), auto(1).vel(0.0).desconectado());
+		timing(auto(0), auto(1).vel(0.0).desconectado());
+
+		timing(auto(0), auto(1));
+
+		assertThat(ganadas(2)).containsExactly(0, null);
+	}
+
+	@Test
+	void unDesconectadoNoImpideLaParrilla() {
+		sesion(CARRERA, "Ana", "Beto");
+		timing(auto(0).vel(0.0), auto(1).vel(null).desconectado());
+
+		timing(auto(0), auto(1).vel(null).desconectado());
+
+		assertThat(ganadas(2)).containsExactly(0, null);
+	}
+
+	@Test
+	void trasReiniciarLaSalaNoQuedaLaLargadaVista() {
+		largar();
+		assertThat(foto(0).paradas()).isZero();
+
+		sesion(PRACTICA, "Ana");
+		sesion(CARRERA, "Ana");
+		timing(auto(0).vueltas(2));
+
+		assertThat(foto(0).paradas()).isNull();
+	}
+
 	// ---------- paradas (RB-25) ----------
 
 	@Test
@@ -381,7 +415,34 @@ class DatosCarreraTest {
 		assertThat(foto(0).vueltasDesdeParada()).isEqualTo(2);
 	}
 
+	@Test
+	void lasVueltasSonDesdeLaUltimaParada() {
+		largar();
+		for (int vuelta : new int[] { 2, 6 }) {
+			timing(auto(0).vueltas(vuelta));
+			timing(auto(0).vueltas(vuelta).boxes(true).vel(0.0));
+			timing(auto(0).vueltas(vuelta));
+		}
+
+		timing(auto(0).vueltas(7));
+
+		assertThat(foto(0).paradas()).isEqualTo(2);
+		assertThat(foto(0).vueltasDesdeParada()).isEqualTo(1);
+	}
+
 	// ---------- posible incidente (RB-26) ----------
+
+	@Test
+	void enLaParrillaNoHayIncidenteAunqueAntesSeMoviera() {
+		sesion(CARRERA, "Ana", "Beto");
+		timing(auto(0), auto(1));
+
+		for (int medios = 0; medios < 12; medios++) {
+			parrilla(2);
+		}
+
+		assertThat(foto(0).incidente()).isFalse();
+	}
 
 	@Test
 	void avisaALos5SegundosExactos() {
