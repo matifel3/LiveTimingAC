@@ -1,6 +1,6 @@
 # Spec 20 — Rediseño «Torre de tiempos»
 
-Estado: borrador
+Estado: aprobada
 
 Rama nueva de la V2, pedida por el usuario el 2026-12-30. Se apoya en la [rama 19](../19-presentacion/spec.md). Maqueta elegida: opción A de [esta maqueta](https://claude.ai/artifact/295bPZdUd38WE3pDajfSWs).
 
