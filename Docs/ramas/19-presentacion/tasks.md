@@ -14,7 +14,7 @@ Cada tarea es de menos de 30 minutos. Se tilda cuando se cumple su línea «Hech
   *Cubre:* RF-1, RF-15, RF-19. *Hecho cuando:* `preferencias.spec.ts` prueba JSON roto, un valor desconocido que no arrastra a los demás, sin elección según dispositivo y navegador, y la elección que manda sobre ambos.
 - [x] **T-162** El servicio de preferencias: guarda lo elegido, sigue al dispositivo, pone `data-tema` y `lang` en `<html>` y se aplica en `main.ts`.
   *Cubre:* RF-1, RF-3, RF-5, RF-19, RNF-4, C4. *Hecho cuando:* `preferencias.spec.ts` prueba que un cambio del dispositivo cambia `data-tema` solo sin elección, que nada se guarda sin elegir y que un almacenamiento que falla no rompe nada.
-- [ ] **T-163** Colores como variables en `styles.css`, con el tema oscuro, y usadas en todos los `.css` y en `marcas-vuelta.ts`.
+- [x] **T-163** Colores como variables en `styles.css`, con el tema oscuro, y usadas en todos los `.css` y en `marcas-vuelta.ts`.
   *Cubre:* RF-1, RNF-1. *Hecho cuando:* `estilos.spec.ts` comprueba 4,5:1 o más en cada par de texto y fondo de los dos temas y que ningún `.css` de componente tiene un color fijo.
 - [ ] **T-164** `barra-opciones` en la pantalla, con el botón de tema.
   *Cubre:* RF-2, RF-3, RNF-7. *Hecho cuando:* `barra-opciones.spec.ts` prueba que el botón cambia `data-tema`, su `aria-pressed` y que está también con link inválido y sala llena.

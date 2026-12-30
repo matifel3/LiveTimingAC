@@ -37,7 +37,7 @@ describe('pantalla-sala: estilos', () => {
 
   it('con sin conexión las filas viejas y desconectadas se siguen distinguiendo', () => {
     expect(base).toContain('.atenuada .viejo, .atenuada .desconectado { color: inherit; }');
-    expect(base).toContain('.atenuada .desconectado { background: #f5f5f5; }');
+    expect(base).toContain('.atenuada .desconectado { background: var(--fondo-apagado); }');
   });
 
   it('la franja del seguido queda a la vista al bajar', () => {
@@ -64,5 +64,56 @@ describe('pantalla-sala: estilos', () => {
   it('entre 600 y 999 px los nombres se cortan antes', () => {
     expect(enIntermedio).toContain('.piloto { max-width: 16cqw; }');
     expect(enIntermedio).toContain('.auto { max-width: 8cqw; }');
+  });
+});
+
+/** Contraste WCAG entre dos colores `#rgb` o `#rrggbb`. */
+function contraste(uno: string, otro: string): number {
+  const luz = (color: string) => {
+    const hex = color.length === 4 ? [...color.slice(1)].map((c) => c + c) : color.slice(1).match(/../g)!;
+    const [r, g, b] = hex.map((v) => {
+      const c = parseInt(v, 16) / 255;
+      return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const [clara, oscura] = [luz(uno), luz(otro)].sort((a, b) => b - a);
+  return (clara + 0.05) / (oscura + 0.05);
+}
+
+describe('temas', () => {
+  const css: string = fs.readFileSync('src/styles.css', 'utf-8');
+  const variables = (selector: string): Record<string, string> => {
+    const bloque = css.slice(css.indexOf(`${selector} {`)).split('}')[0];
+    return Object.fromEntries(
+      [...bloque.matchAll(/--([\w-]+): (#[0-9a-f]+);/g)].map((m) => [m[1], m[2]]),
+    );
+  };
+  const textos = [
+    'texto', 'tenue', 'viejo', 'apagado', 'acento', 'mal', 'bien', 'global', 'personal', 'serie-2',
+  ];
+  const fondos = ['fondo', 'fondo-apagado', 'abierta'];
+
+  it.each([':root', ":root[data-tema='oscuro']"])('%s contrasta 4,5:1 o más', (selector) => {
+    const color = variables(selector);
+    for (const texto of textos) {
+      for (const fondo of fondos) {
+        expect(contraste(color[texto], color[fondo]), `${texto} sobre ${fondo}`).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+
+  it('los dos temas definen las mismas variables', () => {
+    expect(Object.keys(variables(":root[data-tema='oscuro']"))).toEqual(Object.keys(variables(':root')));
+  });
+
+  it('ningún componente tiene un color fijo', () => {
+    const archivos: string[] = fs.readdirSync('src/app');
+    const conEstilo = archivos.filter((a) => a.endsWith('.css') || (a.endsWith('.ts') && !a.endsWith('.spec.ts')));
+    expect(conEstilo).toContain('pantalla-sala.css');
+    for (const archivo of conEstilo) {
+      const contenido: string = fs.readFileSync(`src/app/${archivo}`, 'utf-8');
+      expect(contenido.match(/#[0-9a-fA-F]{3,8}\b|rgba?\(/g), archivo).toBeNull();
+    }
   });
 });
