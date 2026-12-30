@@ -381,6 +381,101 @@ class DatosCarreraTest {
 		assertThat(foto(0).vueltasDesdeParada()).isEqualTo(2);
 	}
 
+	// ---------- posible incidente (RB-26) ----------
+
+	@Test
+	void avisaALos5SegundosExactos() {
+		largar();
+		timing(auto(0).vel(9.9));
+		detenido(9);
+		avanzar(499);
+		llega(auto(0).vel(0.0));
+		assertThat(foto(0).incidente()).as("4999 ms").isFalse();
+
+		avanzar(1);
+		llega(auto(0).vel(0.0));
+
+		assertThat(foto(0).incidente()).isTrue();
+		assertThat(foto(1).incidente()).isFalse();
+	}
+
+	@Test
+	void sinLargadaVistaExigeHaberseMovido() {
+		sesion(CARRERA, "Ana");
+		timing(auto(0).vueltas(3).vel(0.0));
+		for (int medios = 0; medios < 12; medios++) {
+			timing(auto(0).vueltas(3).vel(0.0));
+		}
+		assertThat(foto(0).incidente()).isFalse();
+
+		timing(auto(0).vueltas(3));
+		for (int medios = 0; medios < 11; medios++) {
+			timing(auto(0).vueltas(3).vel(0.0));
+		}
+
+		assertThat(foto(0).incidente()).isTrue();
+	}
+
+	@Test
+	void avisaDelQueNoLargo() {
+		sesion(CARRERA, "Ana", "Beto");
+		for (int medios = 0; medios < 20; medios++) {
+			parrilla(2);
+		}
+		timing(auto(0).vel(0.0), auto(1));
+		assertThat(foto(0).incidente()).as("en la parrilla no cuenta").isFalse();
+		detenido(9);
+		assertThat(foto(0).incidente()).as("4,5 s después de la largada").isFalse();
+
+		detenido(1);
+
+		assertThat(foto(0).incidente()).isTrue();
+	}
+
+	@Test
+	void seQuitaAlMoverseEntrarABoxesODesconectarse() {
+		for (Datos cambio : List.of(auto(0).vel(10.0), auto(0).vel(0.0).boxes(true), auto(0).vel(0.0).desconectado(),
+				auto(0).vel(null))) {
+			largar();
+			detenido(11);
+			assertThat(foto(0).incidente()).isTrue();
+
+			timing(cambio);
+			assertThat(foto(0).incidente()).isFalse();
+			detenido(1);
+
+			assertThat(foto(0).incidente()).as("empieza de cero").isFalse();
+			timing(auto(0));
+		}
+	}
+
+	@Test
+	void masDe1500MsSinDatosEmpiezaDeCero() {
+		largar();
+		detenido(11);
+		avanzar(1000);
+		detenido(1);
+		assertThat(foto(0).incidente()).as("1500 ms exactos").isTrue();
+
+		avanzar(1501);
+		assertThat(foto(0).viejo()).isTrue();
+		assertThat(foto(0).incidente()).as("dato viejo").isFalse();
+		detenido(10);
+		assertThat(foto(0).incidente()).isFalse();
+		detenido(1);
+
+		assertThat(foto(0).incidente()).isTrue();
+	}
+
+	@Test
+	void enPracticaNoAvisa() {
+		sesion(PRACTICA, "Ana");
+		timing(auto(0));
+		detenido(20);
+
+		assertThat(foto(0).incidente()).isFalse();
+	}
+
 	// ---------- borrado ----------
 
 	@Test
@@ -444,6 +539,13 @@ class DatosCarreraTest {
 		timing(auto(0));
 	}
 
+	/** Ana detenida en pista, durante esa cantidad de timing. */
+	private void detenido(int veces) {
+		for (int n = 0; n < veces; n++) {
+			timing(auto(0).vel(0.0));
+		}
+	}
+
 	/** De los autos 0 a n - 1, en ese orden. */
 	private List<Integer> ganadas(int n) {
 		return IntStream.range(0, n).mapToObj(i -> foto(i).ganadas()).toList();
@@ -472,6 +574,11 @@ class DatosCarreraTest {
 	/** Llega medio segundo después que el anterior. */
 	private void timing(Datos... autos) {
 		avanzar(500);
+		llega(autos);
+	}
+
+	/** Llega ahora. */
+	private void llega(Datos... autos) {
 		registro.aplicar(new PaqueteRecibido(new PaqueteTiming(CLAVE, emisor, ++seq, null, null, ts,
 				List.of(autos).stream().map(Datos::armar).toList()), ORIGEN));
 	}

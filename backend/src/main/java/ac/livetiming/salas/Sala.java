@@ -175,7 +175,8 @@ public class Sala {
 				fila.estado(), viejo, mejor != null && mejor.equals(mejorGlobal), ultima != null && ultima.equals(mejor),
 				auto.historial().ritmo().promedio(), auto.historial().version(), auto.carrera().velMaxima(),
 				ganadas(fila), paradas(auto),
-				auto.carrera().tiempoParada(), auto.carrera().vueltasDesdeParada(auto.historial().vueltasContadas()));
+				auto.carrera().tiempoParada(), auto.carrera().vueltasDesdeParada(auto.historial().vueltasContadas()),
+				!viejo && auto.carrera().incidente());
 	}
 
 	private static Integer mejor(Auto auto) {
@@ -254,11 +255,11 @@ public class Sala {
 			}
 			auto.actualizar(datos, timing.ts(), ahora);
 			auto.carrera().aplicar(datos, auto.historial().vueltasContadas(), timing.ts(), ahora,
-					tipoConfirmado() == CARRERA);
+					tipoConfirmado() == CARRERA, largadaVista);
 			aplicado = true;
 		}
 		if (aplicado && tipoConfirmado() == CARRERA) {
-			evaluarLargada();
+			evaluarLargada(ahora);
 		}
 		return aplicado;
 	}
@@ -267,7 +268,7 @@ public class Sala {
 	 * Guarda los puestos mientras la parrilla está formada: todos los conectados con datos, sin vueltas y
 	 * detenidos. Larga cuando uno se mueve (RB-24).
 	 */
-	private void evaluarLargada() {
+	private void evaluarLargada(Instant ahora) {
 		List<Fila> conectados = Clasificador.clasificar(this).stream()
 				.filter(fila -> fila.estado() != EstadoAuto.DESCONECTADO).toList();
 		boolean formada = !conectados.isEmpty() && conectados.stream().map(fila -> fila.auto().ultimoTiming())
@@ -287,7 +288,7 @@ public class Sala {
 				.anyMatch(datos -> datos != null && DatosCarrera.enMovimiento(datos))) {
 			largadaVista = true;
 			hayParrilla = false;
-			plantel.values().forEach(auto -> auto.carrera().largar());
+			plantel.values().forEach(auto -> auto.carrera().largar(ahora));
 		}
 	}
 

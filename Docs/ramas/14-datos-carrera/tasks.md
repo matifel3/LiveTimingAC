@@ -25,7 +25,7 @@ Cada tarea es de menos de 30 minutos. Se tilda cuando se cumple su línea «Hech
   *Cubre:* RF-6, RF-7, RF-8, RF-31. *Hecho cuando:* pasan `cuentaLaParadaAlSalir`, `unDriveThroughNoCuenta`, `boxesSinDatoNoTerminaElPaso`, `salirDeBoxesEnLaLargadaNoCuenta`, `desconectarseEnBoxesDescartaElPaso`, `sinLargadaNiParadasEsSinDato` y `laBajaDeVueltasBorraParadasYMaxima`.
 - [x] **T-147** Tiempo de la última parada y vueltas desde entonces, con `tiempoParada` y `vueltasDesdeParada`.
   *Cubre:* RF-9 a RF-12. *Hecho cuando:* pasan `mideDesdeLaEntradaHastaLaSalida`, `masDe5SegundosSinDatosDejaElTiempoSinDato`, `sinVerLaEntradaNoHayTiempo` y `cuentaVueltasDesdeLaSalida`.
-- [ ] **T-148** Posible incidente, con el campo `incidente`.
+- [x] **T-148** Posible incidente, con el campo `incidente`.
   *Cubre:* RF-15 a RF-19. *Hecho cuando:* pasan `avisaALos5SegundosExactos`, `sinLargadaVistaExigeHaberseMovido`, `avisaDelQueNoLargo`, `seQuitaAlMoverseEntrarABoxesODesconectarse`, `masDe1500MsSinDatosEmpiezaDeCero`, `enPracticaNoAvisa` y uno de que un auto `viejo` no lleva aviso.
 - [ ] **T-149** `spline` en la foto y contrato completo.
   *Cubre:* RF-22, RNF-4, RNF-5, C5, C8. *Hecho cuando:* `FotoTest.llevaLosDatosDeCarrera` comprueba los siete campos y `EstadoSalaTest`, el JSON con sus nombres y sin la clave.

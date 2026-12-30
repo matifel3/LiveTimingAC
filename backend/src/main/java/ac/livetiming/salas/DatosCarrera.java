@@ -19,6 +19,11 @@ class DatosCarrera {
 	/** Con más que esto sin datos no se sabe cuánto duró la parada. */
 	private static final Duration HUECO = Duration.ofSeconds(5);
 
+	/** Detenido en pista desde hace esto o más, es un posible incidente (RB-26). */
+	private static final Duration POSIBLE_INCIDENTE = Duration.ofSeconds(5);
+	/** Con más que esto entre dos timing, la cuenta empieza de nuevo. */
+	private static final Duration CORTE = Duration.ofMillis(1500);
+
 	/** Un paso por boxes en curso. */
 	private static final class Paso {
 		/** El {@code ts} en que entró. */
@@ -42,14 +47,25 @@ class DatosCarrera {
 	private Integer vueltasAlSalir;
 	/** Último {@code boxes} con dato; null si no hubo. */
 	private Boolean ultimoBoxes;
+	/** Se lo vio en movimiento en esta carrera. */
+	private boolean seMovio;
+	/** El último timing lo dio conectado, fuera de boxes y detenido. */
+	private boolean paradoEnPista;
+	/** Desde cuándo se cuenta para el posible incidente; null si no corre. */
+	private Instant paradoDesde;
+	private boolean incidente;
 	/** Cuándo llegó el timing anterior del auto. */
 	private Instant anteriorEn;
 
 	/** Procesa un timing ya aplicado al auto. {@code vueltas} son las contadas por su historial. */
-	void aplicar(AutoTiming datos, Integer vueltas, long ts, Instant ahora, boolean enCarrera) {
+	void aplicar(AutoTiming datos, Integer vueltas, long ts, Instant ahora, boolean enCarrera, boolean largadaVista) {
 		if (enCarrera) {
-			boolean hueco = anteriorEn != null && Duration.between(anteriorEn, ahora).compareTo(HUECO) > 0;
-			contarParadas(datos, vueltas, ts, hueco);
+			Duration sinDatos = anteriorEn == null ? Duration.ZERO : Duration.between(anteriorEn, ahora);
+			contarParadas(datos, vueltas, ts, sinDatos.compareTo(HUECO) > 0);
+			if (sinDatos.compareTo(CORTE) > 0) {
+				paradoDesde = null;
+			}
+			vigilar(datos, ahora, largadaVista);
 		}
 		if (datos.boxes() != null) {
 			ultimoBoxes = datos.boxes();
@@ -83,8 +99,23 @@ class DatosCarrera {
 		}
 	}
 
+	/** Sin haber visto la largada solo cuenta uno que antes se movió: si no, puede estar esperando largar. */
+	private void vigilar(AutoTiming datos, Instant ahora, boolean largadaVista) {
+		seMovio |= enMovimiento(datos);
+		paradoEnPista = !Boolean.FALSE.equals(datos.conectado()) && !Boolean.TRUE.equals(datos.boxes()) && detenido(datos);
+		if (!paradoEnPista || !largadaVista && !seMovio) {
+			paradoDesde = null;
+		} else if (paradoDesde == null) {
+			paradoDesde = ahora;
+		}
+		incidente = paradoDesde != null && Duration.between(paradoDesde, ahora).compareTo(POSIBLE_INCIDENTE) >= 0;
+	}
+
 	/** Alguien se movió después de la parrilla. */
-	void largar() {
+	void largar(Instant ahora) {
+		if (paradoEnPista) {
+			paradoDesde = ahora;
+		}
 		if (paso != null) {
 			paso.anulado = true;
 		}
@@ -102,12 +133,21 @@ class DatosCarrera {
 	/** Con la parrilla formada; null para el que no está en ella. */
 	void enParrilla(Integer posicion) {
 		puesto = posicion;
+		dejarDeVigilar();
+	}
+
+	private void dejarDeVigilar() {
+		seMovio = false;
+		paradoDesde = null;
+		incidente = false;
 	}
 
 	/** Deja todo como en un auto nuevo. */
 	void borrar() {
 		puesto = null;
 		ultimoBoxes = null;
+		dejarDeVigilar();
+		paradoEnPista = false;
 		anteriorEn = null;
 		borrarParadasYMaxima();
 	}
@@ -122,6 +162,11 @@ class DatosCarrera {
 
 	int paradas() {
 		return paradas;
+	}
+
+	/** Según el último timing: si es viejo, ya no vale. */
+	boolean incidente() {
+		return incidente;
 	}
 
 	Long tiempoParada() {
