@@ -1,4 +1,4 @@
-import { formatearGap, formatearTiempo } from './formatos';
+import { formatearGap, formatearHora, formatearTiempo } from './formatos';
 import { TEXTOS } from './textos';
 
 describe('formateaTiempos', () => {
@@ -15,6 +15,11 @@ describe('formateaTiempos', () => {
   it.each([null, 0])('%s es sin dato', (ms) => {
     expect(formatearTiempo(ms)).toBe(TEXTOS.sinDato);
   });
+});
+
+it('formateaLaHora con dos cifras y en 24 horas', () => {
+  expect(formatearHora(new Date(2026, 11, 24, 0, 5, 9))).toBe('00:05:09');
+  expect(formatearHora(new Date(2026, 11, 24, 14, 13, 22))).toBe('14:13:22');
 });
 
 describe('formateaGaps', () => {

@@ -1,11 +1,14 @@
-import { Component, computed, effect, inject, input, signal } from '@angular/core';
+import { Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
 
 import { AutoEstado, EstadoSala } from './estado-sala';
 import { formatearGap, formatearTiempo } from './formatos';
+import { Feed } from './feed';
+import { FranjaSeguido } from './franja-seguido';
 import { MarcaVuelta } from './marcas-vuelta';
 import { Descarga } from './descarga';
 import { PanelPiloto } from './panel-piloto';
 import { ServicioSala } from './servicio-sala';
+import { ServicioSeguimiento } from './servicio-seguimiento';
 import { TEXTOS } from './textos';
 
 const CODIGO = /^[0-9a-f]{16}$/;
@@ -13,15 +16,18 @@ const CODIGO = /^[0-9a-f]{16}$/;
 /** La única pantalla: la sala de `/s/{código}`. Cualquier otra URL llega sin un código válido. */
 @Component({
   selector: 'app-pantalla-sala',
-  imports: [Descarga, MarcaVuelta, PanelPiloto],
-  providers: [ServicioSala],
+  imports: [Descarga, Feed, FranjaSeguido, MarcaVuelta, PanelPiloto],
+  providers: [ServicioSala, ServicioSeguimiento],
   templateUrl: './pantalla-sala.html',
   styleUrl: './pantalla-sala.css',
 })
 export class PantallaSala {
   readonly codigo = input<string>();
+  /** De `?piloto=N`: el auto que se sigue. */
+  readonly piloto = input<unknown>();
   protected readonly codigoValido = computed(() => CODIGO.test(this.codigo() ?? ''));
   protected readonly servicio = inject(ServicioSala);
+  protected readonly seguimiento = inject(ServicioSeguimiento);
   protected readonly textos = TEXTOS;
   protected readonly tiempo = formatearTiempo;
   protected readonly gap = formatearGap;
@@ -56,6 +62,11 @@ export class PantallaSala {
       if (!this.filaAbierta()) {
         this.abierto.set(null);
       }
+    });
+    effect(() => {
+      const piloto = this.piloto();
+      // Solo manda un cambio de la dirección: al tocar «Seguir», la vieja no tiene que deshacerlo.
+      untracked(() => this.seguimiento.fijar(piloto));
     });
     effect(() => {
       if (this.codigoValido()) {

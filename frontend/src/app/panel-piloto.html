@@ -3,6 +3,7 @@
     <p>{{ textos.sinConexion }}</p>
   }
   <p>{{ estadoSala() }}</p>
+  <app-franja-seguido [sala]="sala()" [sinConexion]="sinConexion()" />
 </div>
 
 <div class="encabezado">
@@ -10,7 +11,12 @@
     <h2>{{ fila().piloto }}</h2>
     <div class="del-auto">{{ fila().auto || textos.sinDato }}</div>
   </div>
-  <button type="button" class="cerrar" (click)="cerrar.emit()">{{ textos.panel.cerrar }}</button>
+  <div class="acciones">
+    <button type="button" class="seguir" (click)="alternarSeguir()">
+      {{ seguido() ? textos.panel.dejarDeSeguir : textos.panel.seguir }}
+    </button>
+    <button type="button" class="cerrar" (click)="cerrar.emit()">{{ textos.panel.cerrar }}</button>
+  </div>
 </div>
 
 @if (servicio.datos()) {

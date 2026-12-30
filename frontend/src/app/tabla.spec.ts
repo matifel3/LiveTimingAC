@@ -83,6 +83,20 @@ describe('pantalla-sala: tabla', () => {
     expect(texto('tbody .ritmo')).toEqual(['1:31.500', '—']);
   });
 
+  it.each([
+    ['?piloto=1', ['Ana', '★ Beto', 'Carla']],
+    ['?piloto=5', ['Ana', 'Beto', 'Carla']],
+    ['?piloto=64', ['Ana', 'Beto', 'Carla']],
+    ['?piloto=abc', ['Ana', 'Beto', 'Carla']],
+    ['', ['Ana', 'Beto', 'Carla']],
+  ])('con «%s» en la dirección los pilotos son %j', async (consulta, nombres) => {
+    const { texto, dom } = await mostrar(sala({ autos: tres }), consulta);
+
+    expect(texto('tbody .piloto')).toEqual(nombres);
+    expect(texto('tbody tr.seguido .piloto')).toEqual(nombres.filter((n) => n.startsWith('★')));
+    expect(dom.querySelector('header')).not.toBeNull();
+  });
+
   it('cero vueltas se muestra como 0', async () => {
     const { texto } = await mostrar(sala({ autos: [auto({ vueltas: 0 })] }));
 
