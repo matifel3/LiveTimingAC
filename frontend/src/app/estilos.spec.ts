@@ -39,6 +39,10 @@ describe('pantalla-sala: estilos', () => {
     expect(base).toContain('.atenuada .desconectado { background: #f5f5f5; }');
   });
 
+  it('la franja del seguido queda a la vista al bajar', () => {
+    expect(base).toContain('.sala > app-franja-seguido { position: sticky; top: 0;');
+  });
+
   it('un layout largo se parte', () => {
     expect(base).toContain('h1, .layout { overflow-wrap: anywhere; }');
   });

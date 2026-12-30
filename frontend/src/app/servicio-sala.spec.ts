@@ -7,7 +7,7 @@ import { TestBed } from '@angular/core/testing';
 import { TickerStrategy } from '@stomp/stompjs';
 
 import { EstadoSala } from './estado-sala';
-import { ServicioSala } from './servicio-sala';
+import { MensajeSala, ServicioSala } from './servicio-sala';
 import { stompFalso } from './stomp-falso';
 
 const CODIGO = '0123456789abcdef';
@@ -89,6 +89,100 @@ describe('servicio-sala: foto inicial', () => {
     expect(anterior.cancelled).toBe(true);
     expect(servicio.foto()).toBeNull();
     rest.expectOne('/api/salas/fedcba9876543210/estado');
+  });
+
+  describe('mensajes', () => {
+    let mensajes: MensajeSala[];
+    beforeEach(() => {
+      vi.useFakeTimers();
+      mensajes = [];
+      servicio.mensajes.subscribe((mensaje) => mensajes.push(mensaje));
+    });
+    afterEach(() => vi.useRealTimers());
+
+    it('emite cada foto de REST y de STOMP, aunque no cambie nada', () => {
+      rest.expectOne(URL).flush(SALA);
+      stomp.clientes[0].conectar();
+      stomp.clientes[0].mandar(SALA);
+      stomp.clientes[0].mandar({ ...SALA, pista: 'spa' });
+      vi.advanceTimersByTime(10_000);
+      rest.expectOne(URL).flush(SALA);
+
+      expect(mensajes).toEqual([SALA, SALA, { ...SALA, pista: 'spa' }, SALA]);
+    });
+
+    it('emite también que la sala está inactiva', () => {
+      rest.expectOne(URL).flush({ estado: 'inactiva' });
+
+      expect(mensajes).toEqual([{ estado: 'inactiva' }]);
+    });
+
+    it('no emite una respuesta REST más vieja que lo que ya mandó STOMP', () => {
+      rest.expectOne(URL).flush(SALA);
+      stomp.clientes[0].conectar();
+      vi.advanceTimersByTime(10_000);
+      stomp.clientes[0].mandar(SALA);
+      rest.expectOne(URL).flush({ ...SALA, pista: 'vieja' });
+
+      expect(mensajes).toEqual([SALA, SALA]);
+    });
+
+    it('avisa el corte del WebSocket antes de la foto con la que se recupera', () => {
+      rest.expectOne(URL).flush(SALA);
+      stomp.clientes[0].conectar();
+      stomp.clientes[0].cortar();
+      expect(mensajes).toEqual([SALA, 'corte']);
+
+      vi.advanceTimersByTime(3000);
+      rest.expectOne(URL).flush(SALA);
+      expect(mensajes).toEqual([SALA, 'corte', SALA]);
+    });
+
+    it('si se vuelve a cortar antes de recuperarse, también lo avisa', () => {
+      rest.expectOne(URL).flush(SALA);
+      stomp.clientes[0].cortar();
+      vi.advanceTimersByTime(3000);
+      rest.expectOne(URL).flush(SALA);
+      stomp.clientes[1].cortar();
+
+      expect(mensajes).toEqual([SALA, 'corte', SALA, 'corte']);
+    });
+
+    it('un pedido que falla es un corte; un 429, no', () => {
+      rest.expectOne(URL).flush(SALA);
+      vi.advanceTimersByTime(10_000);
+      fallar(429);
+      expect(mensajes).toEqual([SALA]);
+
+      vi.advanceTimersByTime(10_000);
+      fallar(500);
+      expect(mensajes).toEqual([SALA, 'corte']);
+    });
+
+    it('con la sala llena corta y no emite fotos hasta volver a entrar', () => {
+      rest.expectOne(URL).flush(SALA);
+      stomp.clientes[0].conectar();
+      stomp.clientes[0].rechazar('sala_llena');
+      expect(mensajes).toEqual([SALA, 'corte']);
+
+      vi.advanceTimersByTime(10_000);
+      rest.expectOne(URL).flush(SALA);
+      expect(mensajes).toEqual([SALA, 'corte']);
+
+      stomp.clientes[1].conectar();
+      stomp.clientes[1].mandar(SALA);
+      expect(mensajes).toEqual([SALA, 'corte', SALA]);
+    });
+
+    it('con la sala llena sí avisa que pasó a inactiva', () => {
+      rest.expectOne(URL).flush(SALA);
+      stomp.clientes[0].conectar();
+      stomp.clientes[0].rechazar('sala_llena');
+      vi.advanceTimersByTime(10_000);
+      rest.expectOne(URL).flush({ estado: 'inactiva' });
+
+      expect(mensajes).toEqual([SALA, 'corte', { estado: 'inactiva' }]);
+    });
   });
 
   describe('suscripción', () => {

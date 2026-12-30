@@ -1,5 +1,6 @@
 import { HttpTestingController } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
+import { Router } from '@angular/router';
 
 import { EstadoSala, RespuestaSala } from './estado-sala';
 import { auto, CODIGO, mostrar, sala } from './pantalla-falsa';
@@ -37,8 +38,8 @@ const dos = [auto(), auto({ i: 1, posicion: 2, piloto: 'Beto', auto: 'gt3' })];
 describe('panel-piloto', () => {
   afterEach(() => vi.useRealTimers());
 
-  async function abrir(autos = dos) {
-    const pantalla = await mostrar(sala({ autos }));
+  async function abrir(autos = dos, consulta = '') {
+    const pantalla = await mostrar(sala({ autos }), consulta);
     const rest = TestBed.inject(HttpTestingController);
     const tocar = (selector: string) => {
       pantalla.dom.querySelector<HTMLElement>(selector)!.click();
@@ -221,6 +222,65 @@ describe('panel-piloto', () => {
 
     expect(dom.querySelector('app-panel-piloto')).toBeNull();
     expect(dom.querySelector('tr.abierta')).toBeNull();
+  });
+
+  it('seguir y dejar de seguir cambia la dirección y la fila, sin pedir nada nuevo', async () => {
+    const { dom, texto, tocar, responder, rest, actualizar } = await abrir();
+    const router = TestBed.inject(Router);
+    const navegado = async () => {
+      await new Promise((listo) => setTimeout(listo));
+      actualizar();
+    };
+    tocar('tbody tr:nth-child(2)');
+    responder(respuesta(historial()));
+    expect(texto('.seguir')).toEqual([TEXTOS.panel.seguir]);
+
+    tocar('.seguir');
+    await navegado();
+    expect(router.url).toBe(`/s/${CODIGO}?piloto=1`);
+    expect(texto('tr.seguido .piloto')).toEqual(['★ Beto']);
+    expect(texto('.seguir')).toEqual([TEXTOS.panel.dejarDeSeguir]);
+
+    tocar('.seguir');
+    await navegado();
+    expect(router.url).toBe(`/s/${CODIGO}`);
+    expect(dom.querySelector('tr.seguido')).toBeNull();
+    expect(dom.querySelector('app-panel-piloto')).not.toBeNull();
+    rest.verify();
+  });
+
+  it('con otro piloto seguido, el botón pasa a seguir al del panel', async () => {
+    const { texto, tocar } = await abrir(dos, '?piloto=0');
+    tocar('tbody tr:nth-child(2)');
+
+    expect(texto('.seguir')).toEqual([TEXTOS.panel.seguir]);
+    tocar('.seguir');
+
+    expect(texto('tr.seguido .piloto')).toEqual(['★ Beto']);
+  });
+
+  it('la franja del seguido está sobre la tabla y se repite en el panel, que la tapa', async () => {
+    const { texto, tocar } = await abrir(dos, '?piloto=1');
+    expect(texto('.sala app-franja-seguido .quien')).toEqual(['★ Beto · 2.º']);
+
+    tocar('tbody tr:nth-child(1)');
+
+    expect(texto('app-panel-piloto .situacion app-franja-seguido .quien')).toEqual(['★ Beto · 2.º']);
+  });
+
+  it('el feed va entre la tabla y la descarga y suma lo que pasa', async () => {
+    const { dom, texto, stomp, actualizar } = await abrir();
+    expect([...dom.querySelector('.sala')!.children].slice(-3).map((e) => e.localName)).toEqual([
+      'table',
+      'app-feed',
+      'app-descarga',
+    ]);
+    stomp.clientes[0].conectar();
+
+    stomp.clientes[0].mandar(sala({ autos: [dos[0], { ...dos[1], estado: 'boxes' }] }));
+    actualizar();
+
+    expect(texto('app-feed li').map((t) => t.slice(8))).toEqual([' · Beto · entra a boxes']);
   });
 
   it('sin vueltas lo dice y deja el panel abierto', async () => {

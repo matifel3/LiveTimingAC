@@ -1,6 +1,8 @@
 /** Todos los textos de la interfaz (RF-9, C13). */
 export const TEXTOS = {
   sinDato: '—',
+  /** El piloto que se sigue. */
+  marcaSeguido: '★',
 
   linkInvalido: 'link inválido',
   cargando: 'cargando',
@@ -29,6 +31,8 @@ export const TEXTOS = {
   },
   panel: {
     cerrar: 'Cerrar',
+    seguir: 'Seguir',
+    dejarDeSeguir: 'Dejar de seguir',
     mediana: 'Mediana',
     boxes: 'Boxes',
     marcaBoxes: 'B',
@@ -36,6 +40,24 @@ export const TEXTOS = {
     sinVueltas: 'sin vueltas todavía',
     comparar: 'Comparar con',
     nadie: 'nadie',
+  },
+  seguido: {
+    puesto: (posicion: number) => `${posicion}.º`,
+    esperando: (i: number) => `auto ${i}, esperando`,
+    lados: { adelante: 'Adelante', atras: 'Atrás' },
+    acerca: (segundos: string) => `se acerca ${segundos} s`,
+    aleja: (segundos: string) => `se aleja ${segundos} s`,
+    estable: () => 'estable',
+  },
+  feed: {
+    titulo: 'Eventos',
+    vacio: 'sin eventos todavía',
+    mejor_sala: (tiempo: string) => `mejor vuelta de la sala ${tiempo}`,
+    mejor_personal: (tiempo: string) => `mejoró su vuelta ${tiempo}`,
+    boxes: 'entra a boxes',
+    desconexion: 'se desconectó',
+    gana: (posicion: number) => `pasa al ${posicion}.º`,
+    pierde: (posicion: number) => `cae al ${posicion}.º`,
   },
   grafico: {
     titulo: 'Gráfico de ritmo',

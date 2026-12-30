@@ -49,7 +49,8 @@ El instante entra siempre como parámetro (`hoy`); ninguna lee el reloj.
 ### Eventos (`detectarEventos`) — RF-15 a RF-21
 
 ```
-comunes = autos presentes en las dos fotos con el mismo i y el mismo piloto
+comunes = autos presentes en las dos fotos con el mismo i y el mismo piloto,
+          y con vueltas != null en la de antes                         // RF-22: ya tuvo timing
 mejorDeAntes = menor mejor de antes (null si no hay)
 
 para cada auto de comunes, en orden de posición:
@@ -79,7 +80,8 @@ si es un corte:           base = null; muestras = []; fin
 si la foto es inactiva:
     si ya se había mostrado la sala: soltar(); feed = []
     base = null; muestras = []; reinicios = null; mostrada = false; fin
-si reinicios != null y foto.reinicios != reinicios:
+sinDatos = (sinDatosMs de la foto anterior, o 0) + tiempo desde que llegó
+si había foto anterior y (foto.reinicios != reinicios o sinDatos >= 10 min):   // pudo borrarse la sala
     soltar(); feed = []; base = null; muestras = []
 mostrada = true; reinicios = foto.reinicios
 
@@ -103,7 +105,7 @@ Una muestra es `{ instante, adelante: {quien, diferencia}, atras: {quien, difere
 referencia = última muestra con instante <= hoy - 10 000
 ventana    = referencia y todas las posteriores
 devolver null si:
-    no hay referencia
+    no hay referencia, o es de hace más de 12 s
     o la diferencia actual o la de la referencia es null
     o alguna muestra de la ventana tiene otro quien
     o todas las de la ventana tienen la misma diferencia      // no se actualizó

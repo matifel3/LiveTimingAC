@@ -62,13 +62,18 @@ Notas de la tabla:
 
 | Módulo | Contenido | Cubre |
 | --- | --- | --- |
-| `servicio-sala` | Una sola clase con *signals* y RxJS: pide REST, se suscribe a STOMP si la sala existe, refresca por REST cada 10 s y, con la sala inactiva o sin conexión, reintenta cada 3 s y luego cada 10 s (después de un minuto). Mapea el rechazo de la cuarta suscripción a «sala llena». | RF-5, RF-8, RC, RB-18 |
+| `servicio-sala` | Emite además cada foto y cada corte, en el momento (rama 13: RF-22). Una sola clase con *signals* y RxJS: pide REST, se suscribe a STOMP si la sala existe, refresca por REST cada 10 s y, con la sala inactiva o sin conexión, reintenta cada 3 s y luego cada 10 s (después de un minuto). Mapea el rechazo de la cuarta suscripción a «sala llena». | RF-5, RF-8, RC, RB-18 |
 | `pantalla-sala` | Cabecera (pista, layout, tipo, estado de la sala y «sin datos hace N s») y tabla. Los desconectados van atenuados al final. | RF-3, RF-4, RF-5, RF-6 |
 | `servicio-vueltas` (V2) | Pide `/vueltas`, vuelve a pedir cuando cambia la versión y reintenta. | Rama 12: RF-8, RF-11 |
-| `panel-piloto` (V2) | Panel de un piloto: mediana, lista de vueltas y comparación. | Rama 12: RF-4 a RF-10, RF-13, RF-18 |
+| `panel-piloto` (V2) | Panel de un piloto: mediana, lista de vueltas, comparación y botón «Seguir». | Rama 12: RF-4 a RF-10, RF-13, RF-18; rama 13: RF-1 |
 | `grafico-ritmo` y `grafico` (V2) | Gráfico en SVG y sus funciones puras. | Rama 12: RF-12 a RF-17 |
 | `descarga` y `exportar` (V2) | Botones de descarga y funciones puras que arman CSV y JSON. | Rama 12: RF-19 a RF-26 |
-| `formatos` | Funciones puras: tiempo `m:ss.mmm`, gap con un decimal, `—` para `null`, `+N vueltas`. | RF-9 |
+| `servicio-seguimiento` (V2) | El seguido (`?piloto=N`), el feed y las muestras para la tendencia: cuándo soltar, vaciar y tomar punto de partida. | Rama 13: RF-2 a RF-6, RF-13, RF-22, RF-23 |
+| `eventos` (V2) | Función pura que compara dos fotos y devuelve los eventos. | Rama 13: RF-15 a RF-21 |
+| `tendencia` (V2) | Funciones puras: vecinos del seguido y tendencia de la diferencia. | Rama 13: RF-9 a RF-11 |
+| `franja-seguido` (V2) | Nombre, posición y tendencias del seguido, siempre a la vista. | Rama 13: RF-8 a RF-12 |
+| `feed` (V2) | Lista de eventos, con los del seguido resaltados. | Rama 13: RF-13, RF-14, RF-24 |
+| `formatos` | Funciones puras: tiempo `m:ss.mmm`, gap con un decimal, hora y cambio de una diferencia, `—` para `null`, `+N vueltas`. | RF-9 |
 | `marcas-vuelta` | Violeta (`mejorGlobal`) y verde (`mejorPersonal`) con un marcador además del color. | RF-7 |
 | `textos` | Todos los textos de la interfaz en un solo archivo, en español. | RF-9, C13 |
 

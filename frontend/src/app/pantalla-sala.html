@@ -22,6 +22,10 @@
           <span class="tipo">{{ textos.tipos[sala.tipo] }}</span>
           <span class="estado">{{ estadoDeLaSala(sala) }}</span>
         </header>
+        <app-franja-seguido
+          [sala]="sala"
+          [sinConexion]="servicio.problema() === 'sin_conexion'"
+        />
 
         @if (!sala.autos.length) {
           <p class="sin-pilotos">{{ textos.sinPilotos }}</p>
@@ -46,13 +50,19 @@
                 <tr
                   (click)="abrir(fila)"
                   [class.abierta]="fila.i === filaAbierta()?.i"
+                  [class.seguido]="fila.i === seguimiento.seguido()"
                   [class.desconectado]="fila.estado === 'desconectado'"
                   [class.viejo]="fila.viejo && sala.estado === 'activa'"
                 >
                   <td class="posicion">{{ fila.posicion }}</td>
                   <td class="piloto">
                     <!-- Sin manejador propio: el clic sube a la fila, y así anda con el teclado. -->
-                    <button type="button">{{ fila.piloto }}</button>
+                    <button type="button">
+                      @if (fila.i === seguimiento.seguido()) {
+                        {{ textos.marcaSeguido }}
+                      }
+                      {{ fila.piloto }}
+                    </button>
                   </td>
                   <td class="auto">{{ fila.auto || textos.sinDato }}</td>
                   <td class="vueltas">{{ fila.vueltas ?? textos.sinDato }}</td>
@@ -75,6 +85,7 @@
             </tbody>
           </table>
         }
+        <app-feed />
         <app-descarga [codigo]="sala.codigo" />
       </div>
       @if (filaAbierta(); as fila) {
@@ -82,6 +93,7 @@
           [codigo]="sala.codigo"
           [fila]="fila"
           [filas]="filas()"
+          [sala]="sala"
           [estadoSala]="estadoDeLaSala(sala)"
           [sinConexion]="servicio.problema() === 'sin_conexion'"
           (cerrar)="cerrar()"
