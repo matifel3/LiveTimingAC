@@ -1,5 +1,6 @@
 import { auto, mostrar, sala } from './pantalla-falsa';
 import { TEXTOS } from './textos';
+import { CLAVE } from './preferencias';
 
 describe('pantalla-sala: tabla', () => {
   const tres = [
@@ -172,5 +173,30 @@ describe('pantalla-sala: tabla', () => {
     const { texto } = await mostrar(sala({ autos: [auto({ vueltas: 0 })] }));
 
     expect(texto('tbody td')[3]).toBe('0');
+  });
+});
+
+describe('pantalla-sala: vista compacta', () => {
+  const autos = [auto({ i: 0, posicion: 1 }), auto({ i: 1, posicion: 2, piloto: 'Beto' })];
+
+  it('el botón achica solo la tabla y se recuerda', async () => {
+    const { dom, actualizar } = await mostrar(sala({ autos }));
+    const boton = dom.querySelector<HTMLButtonElement>('button.vista')!;
+    const resto = () => [...dom.querySelectorAll('header, app-feed, app-descarga')].map((e) => e.innerHTML);
+    const antes = resto();
+
+    boton.click();
+    actualizar();
+
+    expect(dom.querySelector('table')!.classList).toContain('compacta');
+    expect(boton.getAttribute('aria-pressed')).toBe('true');
+    expect(localStorage.getItem(CLAVE)).toContain('compacta');
+    expect(resto()).toEqual(antes);
+    dom.querySelector<HTMLElement>('tbody tr')!.click();
+    actualizar();
+    expect(dom.querySelector('app-panel-piloto')).not.toBeNull();
+    boton.click();
+    actualizar();
+    expect(dom.querySelector('table')!.classList).not.toContain('compacta');
   });
 });

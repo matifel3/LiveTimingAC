@@ -6,4 +6,14 @@
 >
   {{ textos.opciones.oscuro }}
 </button>
+@if (haySala()) {
+  <button
+    type="button"
+    class="vista"
+    [attr.aria-pressed]="preferencias.vista() === 'compacta'"
+    (click)="alternarVista()"
+  >
+    {{ textos.opciones.compacta }}
+  </button>
+}
 <button type="button" class="idioma" (click)="alternarIdioma()">{{ textos.opciones.idioma }}</button>

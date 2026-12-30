@@ -22,6 +22,7 @@ const ES = {
 
   opciones: {
     oscuro: 'Oscuro',
+    compacta: 'Compacta',
     /** El otro idioma, escrito en ese idioma. */
     idioma: 'English',
   },
@@ -132,6 +133,7 @@ const EN: Textos = {
 
   opciones: {
     oscuro: 'Dark',
+    compacta: 'Compact',
     idioma: 'Español',
   },
 

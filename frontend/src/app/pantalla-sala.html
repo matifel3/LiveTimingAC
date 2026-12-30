@@ -1,4 +1,4 @@
-<app-barra-opciones />
+<app-barra-opciones [haySala]="haySala()" />
 @if (!codigoValido() || servicio.problema() === 'link_invalido') {
   <p>{{ textos.linkInvalido }}</p>
 } @else if (servicio.problema() === 'sala_llena') {
@@ -32,7 +32,7 @@
         @if (!sala.autos.length) {
           <p class="sin-pilotos">{{ textos.sinPilotos }}</p>
         } @else {
-          <table [class.con-paradas]="enCarrera()">
+          <table [class.con-paradas]="enCarrera()" [class.compacta]="compacta()">
             <thead>
               <tr>
                 <th scope="col">{{ textos.columnas.posicion }}</th>

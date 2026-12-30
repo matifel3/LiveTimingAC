@@ -118,3 +118,15 @@ describe('temas', () => {
     }
   });
 });
+
+describe('pantalla-sala: vista compacta', () => {
+  const css: string = fs.readFileSync('src/app/pantalla-compacta.css', 'utf-8').replace(/\s+/g, ' ');
+
+  it('deja posición, piloto, última, mejor y gap', () => {
+    expect(css).toContain('.compacta tr > :is(:nth-child(3), :nth-child(4), :nth-child(7), :nth-child(9), :nth-child(10), :nth-child(11)), .compacta .ganadas { display: none; }');
+  });
+
+  it('en celular cada auto ocupa una línea', () => {
+    expect(css).toContain("@container (width < 600px) { .compacta tr { grid-template-areas: 'posicion piloto ultima mejor gap';");
+  });
+});

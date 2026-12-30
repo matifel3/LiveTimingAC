@@ -10,6 +10,7 @@ import { FranjaSeguido } from './franja-seguido';
 import { MarcaVuelta } from './marcas-vuelta';
 import { Descarga } from './descarga';
 import { PanelPiloto } from './panel-piloto';
+import { ServicioPreferencias } from './preferencias';
 import { ServicioSala } from './servicio-sala';
 import { ServicioSeguimiento } from './servicio-seguimiento';
 import { textos } from './textos';
@@ -22,7 +23,7 @@ const CODIGO = /^[0-9a-f]{16}$/;
   imports: [BarraOpciones, BarraPista, Descarga, Feed, FranjaSeguido, MarcaVuelta, PanelPiloto],
   providers: [ServicioSala, ServicioSeguimiento],
   templateUrl: './pantalla-sala.html',
-  styleUrl: './pantalla-sala.css',
+  styleUrls: ['./pantalla-sala.css', './pantalla-compacta.css'],
 })
 export class PantallaSala {
   readonly codigo = input<string>();
@@ -34,11 +35,19 @@ export class PantallaSala {
   protected get textos() {
     return textos();
   }
+  private readonly preferencias = inject(ServicioPreferencias);
   protected readonly tiempo = formatearTiempo;
   protected readonly gap = formatearGap;
   protected readonly ganadas = formatearGanadas;
 
   /** La foto de una sala que existe; null mientras carga o con la sala inactiva. */
+  /** El link tiene un código que puede ser de una sala. */
+  protected readonly haySala = computed(
+    () => this.codigoValido() && this.servicio.problema() !== 'link_invalido',
+  );
+
+  protected readonly compacta = computed(() => this.preferencias.vista() === 'compacta');
+
   protected readonly abierta = computed<EstadoSala | null>(() => {
     const foto = this.servicio.foto();
     return foto && foto.estado !== 'inactiva' ? foto : null;

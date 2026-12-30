@@ -30,7 +30,7 @@ Cada tarea es de menos de 30 minutos. Se tilda cuando se cumple su línea «Hech
 
 ## Vista compacta y pantalla completa
 
-- [ ] **T-168** Botón de vista y `pantalla-compacta.css`: columnas ocultas, filas más bajas y una línea por auto en celular.
+- [x] **T-168** Botón de vista y `pantalla-compacta.css`: columnas ocultas, filas más bajas y una línea por auto en celular.
   *Cubre:* RF-4, RF-5, RF-7, RNF-3. *Hecho cuando:* `tabla.spec.ts` prueba la clase `.compacta`, que el panel se abre desde una fila y que el resto de la página no cambia; `estilos.spec.ts`, que las reglas están escritas; y el botón no está con link inválido.
 - [ ] **T-169** Marcas junto al nombre en compacta: `⚠` incidente, `B` boxes y `✕` desconectado.
   *Cubre:* RF-6, RNF-7. *Hecho cuando:* `tabla.spec.ts` prueba cada marca con su texto para lectores de pantalla en los dos idiomas, que el incidente no se muestra sin conexión y que en la vista normal no aparecen.

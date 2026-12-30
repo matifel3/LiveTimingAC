@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 
 import { ServicioPreferencias } from './preferencias';
 import { textos } from './textos';
@@ -10,6 +10,8 @@ import { textos } from './textos';
   styleUrl: './barra-opciones.css',
 })
 export class BarraOpciones {
+  /** Con un link inválido no hay sala que ver ni que compartir. */
+  readonly haySala = input.required<boolean>();
   protected readonly preferencias = inject(ServicioPreferencias);
   protected get textos() {
     return textos();
@@ -17,6 +19,10 @@ export class BarraOpciones {
 
   protected alternarIdioma(): void {
     this.preferencias.elegir('idioma', this.preferencias.idioma() === 'es' ? 'en' : 'es');
+  }
+
+  protected alternarVista(): void {
+    this.preferencias.elegir('vista', this.preferencias.vista() === 'normal' ? 'compacta' : 'normal');
   }
 
   protected alternarTema(): void {
