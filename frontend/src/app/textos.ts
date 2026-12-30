@@ -1,5 +1,8 @@
-/** Todos los textos de la interfaz (RF-9, C13). */
-export const TEXTOS = {
+import { signal } from '@angular/core';
+
+import type { Idioma } from './preferencias';
+
+const ES = {
   sinDato: '—',
   /** El piloto que se sigue. */
   marcaSeguido: '★',
@@ -19,6 +22,8 @@ export const TEXTOS = {
 
   opciones: {
     oscuro: 'Oscuro',
+    /** El otro idioma, escrito en ese idioma. */
+    idioma: 'English',
   },
 
   tipos: { [-1]: '—', 0: 'Práctica', 1: 'Qualy', 2: 'Carrera' } as Record<number, string>,
@@ -105,3 +110,110 @@ export const TEXTOS = {
   estadosAuto: { en_pista: 'En pista', boxes: 'Boxes', desconectado: 'Desconectado' },
   vueltasDoblado: (vueltas: number) => `+${vueltas} ${vueltas === 1 ? 'vuelta' : 'vueltas'}`,
 };
+
+export type Textos = typeof ES;
+
+/** Sin un texto traducido, no compila. */
+const EN: Textos = {
+  sinDato: ES.sinDato,
+  marcaSeguido: ES.marcaSeguido,
+  ganadas: ES.ganadas,
+
+  linkInvalido: 'invalid link',
+  cargando: 'loading',
+  sinConexion: 'no connection, retrying',
+  salaLlena: 'room is full',
+  salaInactiva: 'room not active, waiting for data',
+  sinPilotos: 'no drivers yet',
+
+  activa: 'Live',
+  finalizada: 'Finished',
+  sinDatos: (segundos: number) => `no data for ${segundos} s`,
+
+  opciones: {
+    oscuro: 'Dark',
+    idioma: 'Español',
+  },
+
+  tipos: { [-1]: '—', 0: 'Practice', 1: 'Qualifying', 2: 'Race' },
+
+  columnas: {
+    posicion: 'Pos',
+    piloto: 'Driver',
+    auto: 'Car',
+    vueltas: 'Laps',
+    ultima: 'Last',
+    mejor: 'Best',
+    ritmo: 'Pace',
+    gapLider: 'Gap',
+    intervalo: 'Interval',
+    estado: 'Status',
+    paradas: 'Stops',
+  },
+  marcaVueltas: 'L',
+  marcaParadas: 'S',
+  panel: {
+    cerrar: 'Close',
+    seguir: 'Follow',
+    dejarDeSeguir: 'Unfollow',
+    mediana: 'Median',
+    boxes: 'Pits',
+    marcaBoxes: 'P',
+    noCuenta: 'not counted',
+    sinVueltas: 'no laps yet',
+    comparar: 'Compare with',
+    nadie: 'nobody',
+    velMaxima: 'Top speed',
+    kmh: ES.panel.kmh,
+    ultimaParada: 'Last stop',
+    segundos: ES.panel.segundos,
+    vueltasDesdeParada: 'Laps since stop',
+  },
+  seguido: {
+    puesto: (posicion: number) => `P${posicion}`,
+    esperando: (i: number) => `car ${i}, waiting`,
+    lados: { adelante: 'Ahead', atras: 'Behind' },
+    acerca: (segundos: string) => `closing ${segundos} s`,
+    aleja: (segundos: string) => `pulling away ${segundos} s`,
+    estable: () => 'steady',
+  },
+  feed: {
+    titulo: 'Events',
+    vacio: 'no events yet',
+    mejor_sala: (tiempo: string) => `fastest lap ${tiempo}`,
+    mejor_personal: (tiempo: string) => `improved lap ${tiempo}`,
+    boxes: 'enters the pits',
+    desconexion: 'disconnected',
+    incidente: 'possible incident',
+    gana: (posicion: number) => `moves up to P${posicion}`,
+    pierde: (posicion: number) => `drops to P${posicion}`,
+  },
+  grafico: {
+    titulo: 'Pace chart',
+    sinVueltas: 'no laps to chart',
+    punto: (piloto: string, vuelta: number, tiempo: string) => `${piloto}, lap ${vuelta}: ${tiempo}`,
+  },
+  descarga: {
+    csv: 'Download CSV',
+    json: 'Download JSON',
+    seBorran: 'Laps are erased when the session changes',
+    fallo: 'download failed, try again',
+  },
+  /** Los archivos se descargan en español: `exportar` usa `TEXTOS`. */
+  archivo: ES.archivo,
+  marcaIncidente: ES.marcaIncidente,
+  incidente: 'Possible incident',
+  estadosAuto: { en_pista: 'On track', boxes: 'Pits', desconectado: 'Disconnected' },
+  vueltasDoblado: (vueltas: number) => `+${vueltas} ${vueltas === 1 ? 'lap' : 'laps'}`,
+};
+
+/** En español, sin importar el idioma elegido: para los archivos y los tests (RF-9, C13). */
+export const TEXTOS = ES;
+
+/** El idioma de la interfaz; lo cambia `ServicioPreferencias`. */
+export const idioma = signal<Idioma>('es');
+
+/** Los textos en el idioma vigente. Quien los lee al dibujar se redibuja si cambia (RF-17). */
+export function textos(): Textos {
+  return idioma() === 'en' ? EN : ES;
+}

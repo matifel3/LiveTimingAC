@@ -21,7 +21,7 @@ Cada tarea es de menos de 30 minutos. Se tilda cuando se cumple su línea «Hech
 
 ## Idioma
 
-- [ ] **T-165** `textos.ts` con español, inglés (`P3` para el puesto) y la señal del idioma; `exportar.ts` sigue en español.
+- [x] **T-165** `textos.ts` con español, inglés (`P3` para el puesto) y la señal del idioma; `exportar.ts` sigue en español.
   *Cubre:* RF-15, RF-17, C13. *Hecho cuando:* compila con `EN: typeof ES`, `textos.spec.ts` prueba `textos()` en los dos idiomas y `exportar.spec.ts` da lo mismo con la interfaz en inglés.
 - [ ] **T-166** Todos los componentes y `formatos.ts` leen el idioma vigente.
   *Cubre:* RF-17, RF-18. *Hecho cuando:* `idioma.spec.ts` cambia a inglés con la pantalla, el panel y el feed cargados y no queda ningún texto en español, los nombres de pilotos, autos y pista no cambian, y no queda ningún `TEXTOS.` fuera de `textos.ts`, `exportar.ts` y los tests.
