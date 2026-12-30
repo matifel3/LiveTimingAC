@@ -28,6 +28,7 @@ describe('barra de opciones: tema', () => {
 
     expect(harness.routeNativeElement!.querySelector('button.tema')).not.toBeNull();
     expect(harness.routeNativeElement!.querySelector('button.vista')).toBeNull();
+    expect(harness.routeNativeElement!.querySelector('button.compartir')).toBeNull();
   });
 
   it('está también con la sala inactiva', async () => {

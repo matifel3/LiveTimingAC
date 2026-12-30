@@ -27,8 +27,16 @@ const ES = {
     oscuro: 'Oscuro',
     compacta: 'Compacta',
     pantallaCompleta: 'Pantalla completa',
+    compartir: 'Compartir',
     /** El otro idioma, escrito en ese idioma. */
     idioma: 'English',
+  },
+
+  compartir: {
+    qr: 'Código QR del link',
+    copiar: 'Copiar',
+    copiado: 'link copiado',
+    sinCopiar: 'no se pudo copiar, copialo a mano',
   },
 
   tipos: { [-1]: '—', 0: 'Práctica', 1: 'Qualy', 2: 'Carrera' } as Record<number, string>,
@@ -140,7 +148,15 @@ const EN: Textos = {
     oscuro: 'Dark',
     compacta: 'Compact',
     pantallaCompleta: 'Full screen',
+    compartir: 'Share',
     idioma: 'Español',
+  },
+
+  compartir: {
+    qr: 'QR code of the link',
+    copiar: 'Copy',
+    copiado: 'link copied',
+    sinCopiar: 'could not copy, copy it by hand',
   },
 
   tipos: { [-1]: '—', 0: 'Practice', 1: 'Qualifying', 2: 'Race' },

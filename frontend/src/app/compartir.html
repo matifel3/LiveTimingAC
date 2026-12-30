@@ -1,0 +1,16 @@
+<dialog #dialogo [attr.aria-label]="textos.opciones.compartir" (close)="cerrar.emit()">
+  <svg
+    [attr.viewBox]="'0 0 ' + qr().lado + ' ' + qr().lado"
+    role="img"
+    [attr.aria-label]="textos.compartir.qr"
+    shape-rendering="crispEdges"
+  >
+    <path [attr.d]="qr().trazo" />
+  </svg>
+  <p class="link">{{ link() }}</p>
+  <div class="acciones">
+    <button type="button" class="copiar" (click)="copiar()">{{ textos.compartir.copiar }}</button>
+    <button type="button" class="cerrar" (click)="pedirCierre()">{{ textos.panel.cerrar }}</button>
+  </div>
+  <p class="resultado" role="status">{{ resultado() }}</p>
+</dialog>

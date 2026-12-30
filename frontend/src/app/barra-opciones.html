@@ -27,3 +27,12 @@
   </button>
 }
 <button type="button" class="idioma" (click)="alternarIdioma()">{{ textos.opciones.idioma }}</button>
+
+@if (haySala()) {
+  <button type="button" class="compartir" (click)="compartiendo.set(true)">
+    {{ textos.opciones.compartir }}
+  </button>
+  @if (compartiendo()) {
+    <app-compartir [codigo]="codigo()!" (cerrar)="compartiendo.set(false)" />
+  }
+}

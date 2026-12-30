@@ -41,7 +41,7 @@ Cada tarea es de menos de 30 minutos. Se tilda cuando se cumple su línea «Hech
 
 - [x] **T-171** `qr.ts`: `linkDeLaVista` y `dibujarQr`.
   *Cubre:* RF-10, RF-11, RNF-5, C1. *Hecho cuando:* `qr.spec.ts` prueba el link con y sin seguido, los 4 módulos de margen, los tres cuadros de las esquinas y que dibujar no hace pedidos.
-- [ ] **T-172** Diálogo `compartir` con el QR, el link, copiar y cerrar, abierto desde la barra.
+- [x] **T-172** Diálogo `compartir` con el QR, el link, copiar y cerrar, abierto desde la barra.
   *Cubre:* RF-10 a RF-14, RNF-7. *Hecho cuando:* `compartir.spec.ts` prueba el link que cambia al seguir con el diálogo abierto, copiar bien, falla y sin portapapeles, cerrar con el botón y con Escape, y que con link inválido no hay botón.
 
 ## Documentos y comprobación

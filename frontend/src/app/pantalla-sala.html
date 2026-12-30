@@ -1,4 +1,4 @@
-<app-barra-opciones [haySala]="haySala()" />
+<app-barra-opciones [haySala]="haySala()" [codigo]="codigo()" />
 @if (!codigoValido() || servicio.problema() === 'link_invalido') {
   <p>{{ textos.linkInvalido }}</p>
 } @else if (servicio.problema() === 'sala_llena') {

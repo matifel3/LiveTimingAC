@@ -1,17 +1,22 @@
 import { Component, DestroyRef, inject, input, signal } from '@angular/core';
 
+import { Compartir } from './compartir';
 import { ServicioPreferencias, VENTANA } from './preferencias';
 import { textos } from './textos';
 
 /** Cómo se ve la página y cómo pasarla a otro dispositivo. */
 @Component({
   selector: 'app-barra-opciones',
+  imports: [Compartir],
   templateUrl: './barra-opciones.html',
   styleUrl: './barra-opciones.css',
 })
 export class BarraOpciones {
   /** Con un link inválido no hay sala que ver ni que compartir. */
   readonly haySala = input.required<boolean>();
+  /** El de la dirección; solo se usa para compartir. */
+  readonly codigo = input<string>();
+  protected readonly compartiendo = signal(false);
   protected readonly preferencias = inject(ServicioPreferencias);
   protected get textos() {
     return textos();
