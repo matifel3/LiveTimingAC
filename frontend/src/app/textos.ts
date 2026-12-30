@@ -26,6 +26,7 @@ const ES = {
   opciones: {
     oscuro: 'Oscuro',
     compacta: 'Compacta',
+    pantallaCompleta: 'Pantalla completa',
     /** El otro idioma, escrito en ese idioma. */
     idioma: 'English',
   },
@@ -138,6 +139,7 @@ const EN: Textos = {
   opciones: {
     oscuro: 'Dark',
     compacta: 'Compact',
+    pantallaCompleta: 'Full screen',
     idioma: 'Español',
   },
 

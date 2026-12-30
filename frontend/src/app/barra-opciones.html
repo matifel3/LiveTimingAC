@@ -16,4 +16,14 @@
     {{ textos.opciones.compacta }}
   </button>
 }
+@if (hayPantallaCompleta) {
+  <button
+    type="button"
+    class="completa"
+    [attr.aria-pressed]="enPantallaCompleta()"
+    (click)="alternarPantallaCompleta()"
+  >
+    {{ textos.opciones.pantallaCompleta }}
+  </button>
+}
 <button type="button" class="idioma" (click)="alternarIdioma()">{{ textos.opciones.idioma }}</button>

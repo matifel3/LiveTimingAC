@@ -34,7 +34,7 @@ Cada tarea es de menos de 30 minutos. Se tilda cuando se cumple su línea «Hech
   *Cubre:* RF-4, RF-5, RF-7, RNF-3. *Hecho cuando:* `tabla.spec.ts` prueba la clase `.compacta`, que el panel se abre desde una fila y que el resto de la página no cambia; `estilos.spec.ts`, que las reglas están escritas; y el botón no está con link inválido.
 - [x] **T-169** Marcas junto al nombre en compacta: `⚠` incidente, `B` boxes y `✕` desconectado.
   *Cubre:* RF-6, RNF-7. *Hecho cuando:* `tabla.spec.ts` prueba cada marca con su texto para lectores de pantalla en los dos idiomas, que el incidente no se muestra sin conexión y que en la vista normal no aparecen.
-- [ ] **T-170** Botón de pantalla completa en la barra.
+- [x] **T-170** Botón de pantalla completa en la barra.
   *Cubre:* RF-8, RF-9. *Hecho cuando:* `barra-opciones.spec.ts` prueba entrar, salir, el evento de salida por fuera del botón, un rechazo del navegador y que sin soporte no hay botón.
 
 ## Compartir
