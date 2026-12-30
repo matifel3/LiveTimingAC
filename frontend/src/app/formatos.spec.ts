@@ -1,4 +1,4 @@
-import { formatearGap, formatearHora, formatearTiempo } from './formatos';
+import { formatearGanadas, formatearGap, formatearHora, formatearTiempo } from './formatos';
 import { TEXTOS } from './textos';
 
 describe('formateaTiempos', () => {
@@ -42,4 +42,13 @@ describe('formateaGaps', () => {
   ])('doblado %i es %s, en lugar del tiempo', (vueltas, texto) => {
     expect(formatearGap(null, vueltas)).toBe(texto);
   });
+});
+
+it.each([
+  [2, '▲2'],
+  [-1, '▼1'],
+  [0, '='],
+  [null, '—'],
+])('con %s posiciones ganadas dice «%s»', (ganadas, texto) => {
+  expect(formatearGanadas(ganadas)).toBe(texto);
 });

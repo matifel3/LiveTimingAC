@@ -26,23 +26,34 @@
           [sala]="sala"
           [sinConexion]="servicio.problema() === 'sin_conexion'"
         />
+        <app-barra-pista [filas]="filas()" [enVivo]="enVivo()" (abrir)="abrir($event)" />
 
         @if (!sala.autos.length) {
           <p class="sin-pilotos">{{ textos.sinPilotos }}</p>
         } @else {
-          <table>
+          <table [class.con-paradas]="enCarrera()">
             <thead>
               <tr>
                 <th scope="col">{{ textos.columnas.posicion }}</th>
                 <th scope="col">{{ textos.columnas.piloto }}</th>
                 <th scope="col">{{ textos.columnas.auto }}</th>
-                <th scope="col">{{ textos.columnas.vueltas }}</th>
+                <th scope="col">
+                  <span class="larga">{{ textos.columnas.vueltas }}</span
+                  ><span class="corta">{{ textos.marcaVueltas }}</span>
+                </th>
                 <th scope="col">{{ textos.columnas.ultima }}</th>
                 <th scope="col">{{ textos.columnas.mejor }}</th>
                 <th scope="col">{{ textos.columnas.ritmo }}</th>
                 <th scope="col">{{ textos.columnas.gapLider }}</th>
                 <th scope="col">{{ textos.columnas.intervalo }}</th>
                 <th scope="col">{{ textos.columnas.estado }}</th>
+                @if (enCarrera()) {
+                  <!-- Última: la disposición de celular ubica las celdas por su número. -->
+                  <th scope="col" class="paradas">
+                    <span class="larga">{{ textos.columnas.paradas }}</span
+                    ><span class="corta">{{ textos.marcaParadas }}</span>
+                  </th>
+                }
               </tr>
             </thead>
             <tbody>
@@ -54,7 +65,17 @@
                   [class.desconectado]="fila.estado === 'desconectado'"
                   [class.viejo]="fila.viejo && sala.estado === 'activa'"
                 >
-                  <td class="posicion">{{ fila.posicion }}</td>
+                  <td class="posicion">
+                    {{ fila.posicion }}
+                    @if (enCarrera()) {
+                      <span
+                        class="ganadas"
+                        [class.gano]="(fila.ganadas ?? 0) > 0"
+                        [class.perdio]="(fila.ganadas ?? 0) < 0"
+                        >{{ ganadas(fila.ganadas) }}</span
+                      >
+                    }
+                  </td>
                   <td class="piloto">
                     <!-- Sin manejador propio: el clic sube a la fila, y así anda con el teclado. -->
                     <button type="button">
@@ -79,7 +100,21 @@
                   <td class="ritmo">{{ tiempo(fila.ritmo) }}</td>
                   <td class="gap">{{ gap(fila.gapLider, fila.vueltasDoblado) }}</td>
                   <td class="intervalo">{{ gap(fila.intervalo) }}</td>
-                  <td class="estado-auto">{{ textos.estadosAuto[fila.estado] }}</td>
+                  <td class="estado-auto">
+                    @if (fila.incidente && enVivo()) {
+                      <strong class="incidente"
+                        >{{ textos.marcaIncidente }} {{ textos.incidente }}</strong
+                      >
+                    } @else {
+                      {{ textos.estadosAuto[fila.estado] }}
+                    }
+                  </td>
+                  @if (enCarrera()) {
+                    <td class="paradas">
+                      {{ fila.paradas ?? textos.sinDato
+                      }}<span class="corta">{{ fila.paradas === null ? '' : textos.marcaParadas }}</span>
+                    </td>
+                  }
                 </tr>
               }
             </tbody>

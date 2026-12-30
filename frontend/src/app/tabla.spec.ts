@@ -11,17 +11,24 @@ describe('pantalla-sala: tabla', () => {
       gapLider: null,
       vueltasDoblado: 1,
       intervalo: null,
+      ganadas: -2,
+      paradas: null,
     }),
-    auto({ i: 0, posicion: 1, piloto: 'Ana' }),
+    auto({ i: 0, posicion: 1, piloto: 'Ana', ganadas: 2, paradas: 2 }),
     auto({ i: 1, posicion: 2, piloto: 'Beto', estado: 'boxes', gapLider: 1234, intervalo: 1234 }),
   ];
 
   it('tiene las columnas de RF-3 y las filas en el orden de posicion', async () => {
     const { texto } = await mostrar(sala({ autos: tres }));
 
-    expect(texto('thead th')).toEqual(Object.values(TEXTOS.columnas));
+    expect(texto('thead th')).toEqual([
+      // Donde hay título largo y corto, en pantalla se ve uno, según el ancho.
+      ...Object.values(TEXTOS.columnas).map(
+        (t) => ({ Vueltas: 'VueltasV', Paradas: 'ParadasP' })[t] ?? t,
+      ),
+    ]);
     expect(texto('tbody tr:nth-child(1) td')).toEqual([
-      '1',
+      '1 ▲2',
       'Ana',
       'tcr',
       '3',
@@ -31,9 +38,10 @@ describe('pantalla-sala: tabla', () => {
       '—',
       '—',
       'En pista',
+      '2P',
     ]);
     expect(texto('tbody tr:nth-child(2) td')).toEqual([
-      '2',
+      '2 =',
       'Beto',
       'tcr',
       '3',
@@ -43,9 +51,10 @@ describe('pantalla-sala: tabla', () => {
       '+1.2',
       '+1.2',
       'Boxes',
+      '0P',
     ]);
     expect(texto('tbody tr:nth-child(3) td')).toEqual([
-      '3',
+      '3 ▼2',
       'Carla',
       '—',
       '3',
@@ -55,7 +64,69 @@ describe('pantalla-sala: tabla', () => {
       '+1 vuelta',
       '—',
       'En pista',
+      '—',
     ]);
+  });
+
+  it('las posiciones ganadas se ven solo en carrera, y — si no se conocen', async () => {
+    const autos = [auto({ ganadas: null })];
+    const { texto, stomp, actualizar } = await mostrar(sala({ autos }));
+    expect(texto('tbody .posicion')).toEqual(['1 —']);
+
+    stomp.clientes[0].conectar();
+    stomp.clientes[0].mandar(sala({ autos, tipo: 0 }));
+    actualizar();
+
+    expect(texto('tbody .posicion')).toEqual(['1']);
+  });
+
+  it('un posible incidente reemplaza al estado y se va con la foto siguiente', async () => {
+    const { texto, stomp, actualizar } = await mostrar(
+      sala({ autos: [auto({ incidente: true }), auto({ i: 1, posicion: 2, piloto: 'Beto' })] }),
+    );
+    expect(texto('tbody .estado-auto')).toEqual(['⚠\uFE0E Posible incidente', 'En pista']);
+
+    stomp.clientes[0].conectar();
+    stomp.clientes[0].mandar(sala());
+    actualizar();
+
+    expect(texto('tbody .estado-auto')).toEqual(['En pista']);
+  });
+
+  it('la barra de pista está en toda sesión y se atenúa sin conexión', async () => {
+    const { dom, stomp, actualizar } = await mostrar(sala({ tipo: 0 }));
+    expect(dom.querySelectorAll('app-barra-pista button')).toHaveLength(1);
+    expect(dom.querySelector('.apagada')).toBeNull();
+    stomp.clientes[0].conectar();
+
+    stomp.clientes[0].cortar();
+    actualizar();
+
+    expect(dom.querySelectorAll('.apagada button')).toHaveLength(1);
+  });
+
+  it('sin conexión o con la sala sin datos no hay posible incidente', async () => {
+    const autos = [auto({ incidente: true })];
+    const { texto, stomp, actualizar } = await mostrar(
+      sala({ autos, estado: 'sin_datos', sinDatosMs: 3000 }),
+    );
+    expect(texto('tbody .estado-auto')).toEqual(['En pista']);
+    stomp.clientes[0].conectar();
+    stomp.clientes[0].mandar(sala({ autos }));
+    actualizar();
+    expect(texto('tbody .incidente')).toHaveLength(1);
+
+    stomp.clientes[0].cortar();
+    actualizar();
+
+    expect(texto('tbody .estado-auto')).toEqual(['En pista']);
+  });
+
+  it('la columna de paradas existe solo en carrera', async () => {
+    const { texto } = await mostrar(sala({ tipo: 0 }));
+
+    expect(texto('.paradas')).toEqual([]);
+    expect(texto('thead th')).toHaveLength(10);
   });
 
   it('sin autos avisa que todavía no hay pilotos', async () => {

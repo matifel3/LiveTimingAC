@@ -36,6 +36,18 @@ describe('eventos', () => {
     expect(eventos).toEqual([{ tipo: 'boxes', i: 1, piloto: 'Beto', hora: HOY }]);
   });
 
+  it('un posible incidente es un evento al empezar, y no mientras sigue ni al terminar', () => {
+    const parado = carrera(ana(), beto({ incidente: true }));
+
+    expect(entre(carrera(ana(), beto()), parado)).toEqual(['incidente Beto']);
+    expect(entre(parado, parado)).toEqual([]);
+    expect(entre(parado, carrera(ana(), beto()))).toEqual([]);
+  });
+
+  it('uno que recién aparece ya detenido no genera evento', () => {
+    expect(entre(carrera(ana()), carrera(ana(), beto({ incidente: true })))).toEqual([]);
+  });
+
   describe('mejor vuelta', () => {
     it('la mejor de la sala es de cualquiera y lleva su tiempo', () => {
       const ahora = practica(ana(), beto({ mejor: 81000, mejorGlobal: true }));

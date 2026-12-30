@@ -5,7 +5,7 @@ export const CARRERA = 2;
 
 /** Algo que le pasó a un piloto entre dos fotos seguidas. */
 export interface Evento {
-  tipo: 'mejor_sala' | 'mejor_personal' | 'boxes' | 'desconexion' | 'gana' | 'pierde';
+  tipo: 'mejor_sala' | 'mejor_personal' | 'boxes' | 'desconexion' | 'incidente' | 'gana' | 'pierde';
   i: number;
   piloto: string;
   hora: Date;
@@ -55,6 +55,9 @@ export function detectarEventos(
     }
     if (viejo.estado !== 'desconectado' && nuevo.estado === 'desconectado') {
       agregar(nuevo, 'desconexion');
+    }
+    if (!viejo.incidente && nuevo.incidente) {
+      agregar(nuevo, 'incidente');
     }
   }
 

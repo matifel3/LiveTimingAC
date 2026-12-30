@@ -1,0 +1,22 @@
+<div class="pista" [class.apagada]="!enVivo()">
+  @for (fila of autos(); track fila.i) {
+    <!-- Fuera del orden del teclado: con él se llega a cada piloto por la tabla. -->
+    <button
+      type="button"
+      tabindex="-1"
+      [title]="fila.piloto"
+      [class.seguido]="fila.i === seguimiento.seguido()"
+      [class.incidente]="fila.incidente && enVivo()"
+      [style.--recorrido]="fila.spline"
+      (click)="abrir.emit(fila)"
+    >
+      @if (fila.i === seguimiento.seguido()) {
+        {{ textos.marcaSeguido }}
+      }
+      {{ fila.posicion }}
+      @if (fila.incidente && enVivo()) {
+        {{ textos.marcaIncidente }}
+      }
+    </button>
+  }
+</div>

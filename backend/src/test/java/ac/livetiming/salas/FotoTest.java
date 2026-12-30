@@ -238,6 +238,38 @@ class FotoTest {
 		assertThat(foto().reinicios()).isEqualTo(1);
 	}
 
+	// ---------- T-149 ----------
+
+	@Test
+	void llevaLosDatosDeCarrera() {
+		sesion("Ana", "Beto");
+		timing(500, enCarrera(0, 1, 0, 0.99, 0.0, false), enCarrera(1, 2, 0, 0.98, 0.0, false));
+		timing(1000, enCarrera(0, 1, 0, 0.99, 50.0, false), enCarrera(1, 2, 0, 0.98, 60.0, false));
+		timing(1500, enCarrera(0, 2, 1, 0.01, 0.0, true), enCarrera(1, 1, 1, 0.1, 247.4, false));
+		timing(3000, enCarrera(0, 2, 1, 0.02, 80.0, false));
+		timing(3500, enCarrera(0, 2, 3, 0.25, 90.0, false), enCarrera(1, 1, 3, 0.5, 0.0, false));
+		for (int n = 0; n < 5; n++) {
+			avanzar(1000);
+			timing(4500 + n * 1000, enCarrera(0, 2, 3, 0.25, 90.0, false), enCarrera(1, 1, 3, 0.5, 0.0, false));
+		}
+
+		assertThat(foto().autos())
+				.extracting(AutoEstado::piloto, AutoEstado::ganadas, AutoEstado::paradas, AutoEstado::tiempoParada,
+						AutoEstado::vueltasDesdeParada, AutoEstado::velMaxima, AutoEstado::incidente, AutoEstado::spline)
+				.containsExactly(tuple("Beto", 1, 0, null, null, 247, true, 0.5),
+						tuple("Ana", -1, 1, 1500L, 2, 90, false, 0.25));
+	}
+
+	@Test
+	void sinTimingLosDatosDeCarreraVanSinDato() {
+		sesion("Ana");
+
+		assertThat(foto().autos()).singleElement()
+				.extracting(AutoEstado::ganadas, AutoEstado::paradas, AutoEstado::tiempoParada,
+						AutoEstado::vueltasDesdeParada, AutoEstado::velMaxima, AutoEstado::incidente, AutoEstado::spline)
+				.containsExactly(null, null, null, null, null, false, null);
+	}
+
 	// ---------- ayudas ----------
 
 	private EstadoSala.Estado estado() {
@@ -272,6 +304,10 @@ class FotoTest {
 
 	private boolean timing(long ts, AutoTiming... autos) {
 		return aplicar(new PaqueteTiming(CLAVE, "aaaaaaaa", ++seq, null, null, ts, List.of(autos)));
+	}
+
+	private static AutoTiming enCarrera(int i, int puesto, int vueltas, double spline, double vel, boolean boxes) {
+		return new AutoTiming(i, puesto, puesto, vueltas, spline, 0.0, 0.0, vel, 1000, 0, 0, boxes, true);
 	}
 
 	private static AutoTiming auto(int i, int vueltas, double spline, int ultima, int mejor) {

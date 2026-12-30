@@ -46,6 +46,7 @@ describe('feed', () => {
     [{ tipo: 'mejor_personal', tiempo: 84000 }, 'mejoró su vuelta 1:24.000'],
     [{ tipo: 'boxes' }, 'entra a boxes'],
     [{ tipo: 'desconexion' }, 'se desconectó'],
+    [{ tipo: 'incidente' }, 'posible incidente'],
     [{ tipo: 'gana', posicion: 3 }, 'pasa al 3.º'],
     [{ tipo: 'pierde', posicion: 4 }, 'cae al 4.º'],
   ])('%j dice la hora, el piloto y «%s»', (cambios, que) => {

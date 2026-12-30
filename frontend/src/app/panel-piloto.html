@@ -19,6 +19,15 @@
   </div>
 </div>
 
+<dl class="datos">
+  @for (dato of datos(); track $index) {
+    <div>
+      <dt>{{ dato[0] }}</dt>{{ ' ' }}
+      <dd>{{ dato[1] }}</dd>
+    </div>
+  }
+</dl>
+
 @if (servicio.datos()) {
   <p class="mediana">{{ textos.panel.mediana }} {{ tiempo(mediana()) }}</p>
   <label class="comparar">
