@@ -32,7 +32,8 @@ export const TEXTOS = {
     estado: 'Estado',
     paradas: 'Paradas',
   },
-  /** Las paradas en celular: el título y, pegada al número, la unidad. */
+  /** Con poco lugar: los títulos y, pegada al número de paradas, la unidad. */
+  marcaVueltas: 'V',
   marcaParadas: 'P',
   panel: {
     cerrar: 'Cerrar',

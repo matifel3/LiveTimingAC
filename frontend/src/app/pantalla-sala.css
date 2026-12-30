@@ -158,6 +158,17 @@ tbody tr {
   white-space: nowrap;
 }
 
+/* Con poco lugar, títulos de una letra. */
+@container (width < 1000px) {
+  .corta {
+    display: inline;
+  }
+
+  .larga {
+    display: none;
+  }
+}
+
 /* Celular: cada auto ocupa dos líneas, y el encabezado usa la misma disposición (RF-9). */
 @container (width < 600px) {
   table,
@@ -216,14 +227,6 @@ tbody tr {
 
   .con-paradas tr > :nth-child(4) { margin-right: 2.2rem; }
 
-  .corta {
-    display: inline;
-  }
-
-  .larga {
-    display: none;
-  }
-
   tr > :nth-child(5) { grid-area: ultima; }
   tr > :nth-child(6) { grid-area: mejor; }
   tr > :nth-child(7) { grid-area: ritmo; }
@@ -254,5 +257,12 @@ tbody tr {
 
   .auto {
     max-width: 8cqw;
+  }
+
+  /* Once columnas al costado del panel, a 1000 px. */
+  .con-paradas th,
+  .con-paradas td {
+    padding-inline: 0.15rem;
+    font-size: 0.8rem;
   }
 }

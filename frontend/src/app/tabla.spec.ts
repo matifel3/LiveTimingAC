@@ -22,9 +22,10 @@ describe('pantalla-sala: tabla', () => {
     const { texto } = await mostrar(sala({ autos: tres }));
 
     expect(texto('thead th')).toEqual([
-      ...Object.values(TEXTOS.columnas).slice(0, -1),
-      // En pantalla se ve uno de los dos, según el ancho.
-      TEXTOS.columnas.paradas + TEXTOS.marcaParadas,
+      // Donde hay título largo y corto, en pantalla se ve uno, según el ancho.
+      ...Object.values(TEXTOS.columnas).map(
+        (t) => ({ Vueltas: 'VueltasV', Paradas: 'ParadasP' })[t] ?? t,
+      ),
     ]);
     expect(texto('tbody tr:nth-child(1) td')).toEqual([
       '1 ▲2',

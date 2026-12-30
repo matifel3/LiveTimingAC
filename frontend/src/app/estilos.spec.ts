@@ -19,6 +19,7 @@ describe('pantalla-sala: estilos', () => {
   it('los rangos de ancho no dejan huecos para anchos fraccionarios', () => {
     expect(css.match(/@(media|container)[^{]*/g)!.map((m) => m.trim())).toEqual([
       '@media (width < 1000px)',
+      '@container (width < 1000px)',
       celular,
       intermedio,
     ]);

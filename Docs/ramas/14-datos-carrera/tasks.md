@@ -56,7 +56,7 @@ Cada tarea es de menos de 30 minutos. Se tilda cuando se cumple su línea «Hech
 
 - [x] **T-158** Volcar los campos en el contrato de la spec general, las piezas en el plan maestro (RB-24 a RB-26, `DatosCarrera`, `barra-pista` y modelo de datos) y `--carrera` en `CLAUDE.md`.
   *Cubre:* C3. *Hecho cuando:* los siete campos están en «Contrato hacia el navegador» y cada pieza nueva tiene su fila.
-- [ ] **T-159** Prueba de punta a punta con el simulador y `--carrera`.
+- [x] **T-159** Prueba de punta a punta con el simulador y `--carrera`.
   *Cubre:* RNF-1, RNF-2, RNF-7. *Hecho cuando:* en Chrome se ven las posiciones ganadas, las paradas, el incidente, su evento y la barra, en menos de 1 s; a 360, 600, 1000 y 1280 px no hay scroll horizontal con 20 autos y el panel abierto y cerrado; y `pom.xml` y `package.json` no suman dependencias.
 - [ ] **T-160** Prueba en una carrera real de AC, desde la parrilla (la hace el usuario).
   *Cubre:* RF-1, RF-7, RF-9, RF-13, RF-15, RF-21, RNF-3. *Hecho cuando:* los puestos de largada, una parada, un drive-through, un auto detenido y la barra coinciden con lo que pasó en pista, y el tiempo en boxes difiere 1 s como máximo.
