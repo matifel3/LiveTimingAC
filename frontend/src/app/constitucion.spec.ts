@@ -2,10 +2,10 @@ import paquete from '../../package.json';
 
 /** C1: stack cerrado. */
 describe('Constitución', () => {
-  it('dependencies solo tiene Angular, RxJS, el cliente STOMP y lo que genera ng new', () => {
+  it('dependencies solo tiene Angular, RxJS, el cliente STOMP, el QR y lo que genera ng new', () => {
     const ajenas = Object.keys(paquete.dependencies).filter(
       (nombre) =>
-        !nombre.startsWith('@angular/') && !['rxjs', 'tslib', '@stomp/stompjs'].includes(nombre),
+        !nombre.startsWith('@angular/') && !['rxjs', 'tslib', '@stomp/stompjs', 'qrcode-generator'].includes(nombre),
     );
     expect(ajenas).toEqual([]);
     expect(Object.keys(paquete.dependencies)).toContain('@stomp/stompjs');

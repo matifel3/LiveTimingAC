@@ -1,0 +1,25 @@
+dialog {
+  max-width: min(20rem, calc(100vw - 2rem));
+  border: 1px solid var(--borde);
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+/* Oscuro sobre claro en los dos temas, para que la cámara lo lea. */
+svg {
+  display: block;
+  width: 100%;
+  background: white;
+  fill: black;
+}
+
+.link {
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.acciones {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}

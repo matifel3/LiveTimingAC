@@ -1,4 +1,5 @@
 import { armarCsv, armarJson, celda, nombreArchivo } from './exportar';
+import { idioma } from './textos';
 import { VueltasAuto, VueltasSala } from './vueltas-sala';
 
 const corredor = (cambios: Partial<VueltasAuto> = {}): VueltasAuto => ({
@@ -30,6 +31,16 @@ function fecha(desfase = 180): Date {
 const lineas = (csv: string) => csv.slice(1).split('\r\n');
 
 describe('exportar', () => {
+  it('los archivos salen en español aunque la interfaz esté en inglés', () => {
+    const hoy = new Date(2026, 0, 1, 12);
+    const enEspanol = [armarCsv(sala(), hoy), nombreArchivo(sala(), hoy, 'csv')];
+
+    idioma.set('en');
+
+    expect([armarCsv(sala(), hoy), nombreArchivo(sala(), hoy, 'csv')]).toEqual(enEspanol);
+    idioma.set('es');
+  });
+
   it('el CSV empieza con BOM, separa con punto y coma y termina las líneas con CRLF', () => {
     const csv = armarCsv(sala(), fecha());
 

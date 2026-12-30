@@ -63,7 +63,7 @@ El MVP cubre la tabla en vivo de una sala; el mapa, el detalle por piloto y las 
 6. Orden por posición en vivo en carrera y por mejor vuelta en práctica y qualy.
 7. Colores: violeta para la mejor vuelta global de la sala y verde para la mejor personal (la `ultima` de un piloto cuando coincide con su `mejor`). Además del color, la celda lleva un marcador, para no depender solo del color.
 8. Con la sala inactiva, la página muestra “sala no activa, esperando datos”, reintenta sola y se llena cuando el piloto entra a una sesión.
-9. Formatos: tiempos `m:ss.mmm`, gaps con un decimal (`+1.2`), dato no disponible `—`. Interfaz en español, con diseño que se adapta al celular. Navegadores: las dos últimas versiones de Chrome, Edge, Firefox y Safari.
+9. Formatos: tiempos `m:ss.mmm`, gaps con un decimal (`+1.2`), dato no disponible `—`. Interfaz en español (y en inglés desde la V2), con diseño que se adapta al celular. Navegadores: las dos últimas versiones de Chrome, Edge, Firefox y Safari.
 
 **V2**
 
@@ -82,7 +82,13 @@ El MVP cubre la tabla en vivo de una sala; el mapa, el detalle por piloto y las 
 - Seguir a un piloto con `?piloto=7`: resalta su fila y muestra si se acerca o se aleja del de adelante y del de atrás.
 - Feed de eventos: nueva mejor vuelta, entradas a boxes, cambios de posición y desconexiones.
 - Exportar CSV o JSON antes de que cierre la sala.
-- Modo pantalla completa o compacto, tema oscuro, QR y ES/EN.
+- Presentación (rama 19, ver su [spec](Docs/ramas/19-presentacion/spec.md)):
+  - Tema claro u oscuro: sigue al dispositivo mientras no se elija con el botón.
+  - Vista compacta: posición, piloto, última, mejor y gap, con las marcas de incidente, boxes y desconectado junto al nombre.
+  - Pantalla completa, donde el navegador lo permite.
+  - «Compartir»: QR y link de la sala, con el piloto seguido si lo hay.
+  - Español o inglés: según el navegador mientras no se elija. Los archivos exportados quedan en español.
+  - El navegador recuerda tema, idioma y vista.
 - Entrada por la ruta principal sin link: sala recordada, coincidencia por IP, botón “Copiar link”, pantalla de inicio con la sección “Soy piloto” y campo de PIN.
 
 ## App de Python dentro de AC

@@ -1,0 +1,38 @@
+<button
+  type="button"
+  class="tema"
+  [attr.aria-pressed]="preferencias.tema() === 'oscuro'"
+  (click)="alternarTema()"
+>
+  {{ textos.opciones.oscuro }}
+</button>
+@if (haySala()) {
+  <button
+    type="button"
+    class="vista"
+    [attr.aria-pressed]="preferencias.vista() === 'compacta'"
+    (click)="alternarVista()"
+  >
+    {{ textos.opciones.compacta }}
+  </button>
+}
+@if (hayPantallaCompleta) {
+  <button
+    type="button"
+    class="completa"
+    [attr.aria-pressed]="enPantallaCompleta()"
+    (click)="alternarPantallaCompleta()"
+  >
+    {{ textos.opciones.pantallaCompleta }}
+  </button>
+}
+<button type="button" class="idioma" (click)="alternarIdioma()">{{ textos.opciones.idioma }}</button>
+
+@if (haySala()) {
+  <button type="button" class="compartir" (click)="compartiendo.set(true)">
+    {{ textos.opciones.compartir }}
+  </button>
+  @if (compartiendo()) {
+    <app-compartir [codigo]="codigo()!" (cerrar)="compartiendo.set(false)" />
+  }
+}

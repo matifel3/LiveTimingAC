@@ -6,7 +6,7 @@ este documento antes, explicar el motivo y que lo apruebe el responsable del pro
 ## Stack
 
 1. **Stack cerrado.** Backend: Java 21 y Spring Boot (web, websocket, validation y los starters de test de esos módulos, por ejemplo `spring-boot-starter-webmvc-test`).
-   Frontend: Angular, RxJS y un cliente STOMP. App del juego: Python 3.3 con solo la
+   Frontend: Angular, RxJS, un cliente STOMP y `qrcode-generator` para el QR (aprobado el 2026-12-30, rama 19). App del juego: Python 3.3 con solo la
    librería estándar. Nada más sin aprobación. En el frontend también se permite lo que genera
    `ng new`: sus `devDependencies` y, en `dependencies`, paquetes de soporte como `tslib`.
    *Se verifica:* `pom.xml` y `package.json` solo tienen las dependencias de esta lista.
@@ -26,7 +26,8 @@ este documento antes, explicar el motivo y que lo apruebe el responsable del pro
 
 4. **Todo en memoria.** No hay base de datos, ORM, Redis ni archivos de estado. Si se
    reinicia el backend, se pierden las salas, y eso es lo esperado. El navegador solo
-   guarda la última sala en `localStorage`.
+   guarda en `localStorage` la última sala y las preferencias de
+   presentación: tema, idioma y vista (aprobado el 2026-12-30, rama 19).
    *Se verifica:* buscar `@Entity`, `jakarta.persistence`, `spring-boot-starter-data` y
    `JdbcTemplate` devuelve 0 resultados.
 
@@ -83,8 +84,8 @@ este documento antes, explicar el motivo y que lo apruebe el responsable del pro
 13. **El código está en español.** Clases, métodos, variables, comentarios, logs, commits,
     documentación y textos de la interfaz se escriben en español. Quedan en inglés los
     términos del framework (`Controller`, `Service`, `ack`), las palabras clave del
-    lenguaje y los campos del protocolo tal como están en la spec. Cuando llegue ES/EN
-    (V2), los textos de la interfaz salen de un solo lugar.
+    lenguaje y los campos del protocolo tal como están en la spec. Los textos de la
+    interfaz salen de un solo lugar, con su traducción al inglés (ES/EN, rama 19).
     *Se verifica:* en la revisión no aparecen identificadores propios en inglés.
 
 ## App del juego

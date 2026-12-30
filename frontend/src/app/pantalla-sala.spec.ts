@@ -1,3 +1,4 @@
+import { textoSinBarra } from './pantalla-falsa';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { RouterTestingHarness } from '@angular/router/testing';
@@ -12,7 +13,7 @@ async function abrir(url: string): Promise<string> {
   });
   const harness = await RouterTestingHarness.create(url);
   harness.detectChanges();
-  return harness.routeNativeElement?.textContent?.trim() ?? '';
+  return textoSinBarra(harness.routeNativeElement);
 }
 
 describe('Ruta de la sala', () => {
@@ -36,7 +37,7 @@ describe('Ruta de la sala', () => {
       .flush(null, { status, statusText: 'error' });
     harness.detectChanges();
 
-    expect(harness.routeNativeElement?.textContent?.trim()).toBe(texto);
+    expect(textoSinBarra(harness.routeNativeElement)).toBe(texto);
   });
 
   it.each([

@@ -7,7 +7,7 @@ import { FranjaSeguido } from './franja-seguido';
 import { GraficoRitmo } from './grafico-ritmo';
 import { ServicioSeguimiento } from './servicio-seguimiento';
 import { ServicioVueltas } from './servicio-vueltas';
-import { TEXTOS } from './textos';
+import { textos } from './textos';
 
 /** El detalle de un piloto: su mediana de referencia y sus vueltas, de la más nueva a la más vieja. */
 @Component({
@@ -33,13 +33,15 @@ export class PanelPiloto {
   protected readonly servicio = inject(ServicioVueltas);
   private readonly seguimiento = inject(ServicioSeguimiento);
   protected readonly seguido = computed(() => this.seguimiento.seguido() === this.fila().i);
-  protected readonly textos = TEXTOS;
+  protected get textos() {
+    return textos();
+  }
   protected readonly tiempo = formatearTiempo;
 
   /** La máxima de la sesión y, en carrera, la última parada. */
   protected readonly datos = computed(() => {
     const { velMaxima, tiempoParada, vueltasDesdeParada } = this.fila();
-    const { panel, sinDato } = TEXTOS;
+    const { panel, sinDato } = textos();
     const maxima = [panel.velMaxima, velMaxima === null ? sinDato : panel.kmh(velMaxima)];
     if (this.sala().tipo !== CARRERA) {
       return [maxima];

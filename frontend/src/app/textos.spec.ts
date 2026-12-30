@@ -1,4 +1,4 @@
-import { TEXTOS } from './textos';
+import { TEXTOS, idioma, textos } from './textos';
 
 // Los tests corren en Node: se lee el disco sin sumar @types/node (C1).
 const fs = (globalThis as any).process.getBuiltinModule('node:fs');
@@ -39,6 +39,14 @@ describe('Textos', () => {
     expect(TEXTOS.sinDatos(4)).toBe('sin datos hace 4 s');
     expect(TEXTOS.vueltasDoblado(1)).toBe('+1 vuelta');
     expect(TEXTOS.vueltasDoblado(2)).toBe('+2 vueltas');
+  });
+
+  it('textos() sigue al idioma vigente', () => {
+    expect(textos()).toBe(TEXTOS);
+    idioma.set('en');
+    expect(textos().linkInvalido).toBe('invalid link');
+    expect(textos().seguido.puesto(3)).toBe('P3');
+    idioma.set('es');
   });
 
   it('el detector de texto escrito encuentra lo que se ve y deja pasar lo demás', () => {

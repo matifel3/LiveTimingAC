@@ -2,7 +2,7 @@ import { Component, computed, input, signal } from '@angular/core';
 
 import { formatearTiempo } from './formatos';
 import { Punto, armarSeries, puntoMasCercano } from './grafico';
-import { TEXTOS } from './textos';
+import { textos } from './textos';
 import { Vuelta } from './vueltas-sala';
 
 export interface SerieDelGrafico {
@@ -24,7 +24,9 @@ const y = (p: Punto) => MARGEN + p.y * (100 - 2 * MARGEN);
 export class GraficoRitmo {
   readonly series = input.required<SerieDelGrafico[]>();
 
-  protected readonly textos = TEXTOS;
+  protected get textos() {
+    return textos();
+  }
   protected readonly tiempo = formatearTiempo;
   /** La primera serie con línea continua y puntos redondos; la segunda, de trazos y cuadrados. */
   protected readonly puntas = ['round', 'square'];

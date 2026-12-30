@@ -26,7 +26,7 @@
   top: -0.5rem;
   margin-top: -0.5rem;
   padding: 0.5rem 0;
-  background: #fff;
+  background: var(--fondo);
 }
 
 .situacion p {
@@ -40,7 +40,7 @@
     inset: 0;
     z-index: 1;
     padding: 0.5rem;
-    background: #fff;
+    background: var(--fondo);
   }
 }
 
@@ -100,7 +100,7 @@ ol {
   align-items: baseline;
   gap: 0.75rem;
   padding: 0.2rem 0;
-  border-bottom: 1px solid #ddd;
+  border-bottom: 1px solid var(--borde);
 }
 
 .numero {
@@ -113,5 +113,5 @@ abbr {
 
 /* Gris con contraste 7:1 sobre blanco. */
 .no-cuenta {
-  color: #595959;
+  color: var(--viejo);
 }

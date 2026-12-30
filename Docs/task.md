@@ -39,7 +39,7 @@ La rama 11 se hace última, después de las ramas de V2, aunque conserva su núm
 | 16 | Entrada sin link | `feature/entrada-sin-link` | PIN, sala recordada, coincidencia por IP y pantalla de inicio | app, backend, frontend |
 | 17 | Mapa | `feature/mapa` | Autos sobre la pista con movimiento interpolado | a definir |
 | 18 | Sectores | `feature/sectores` | Sectores violeta y verde | a definir |
-| 19 | Presentación | `feature/presentacion` | Tema oscuro, modo compacto y pantalla completa, QR y ES/EN | frontend |
+| 19 | [Presentación](ramas/19-presentacion/), adelantada a la 15 | `feature/presentacion` | Tema oscuro, modo compacto y pantalla completa, QR y ES/EN | frontend |
 
 Quedan fuera de estas ramas el emisor de respaldo y el filtro por clase. La rama 15 necesita pruebas dentro de AC antes de su spec (cómo se detecta la llegada de cada auto). En la 17 falta resolver de dónde sale el trazado, y en la 18, los tiempos de sector de todos los autos.
 

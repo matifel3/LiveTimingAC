@@ -51,6 +51,13 @@ export function sala(cambios: Partial<EstadoSala> = {}): EstadoSala {
   };
 }
 
+/** Lo que dice la pantalla sin contar la barra de opciones, que está siempre. */
+export function textoSinBarra(dom: Element | null | undefined): string {
+  const copia = dom?.cloneNode(true) as Element | undefined;
+  copia?.querySelector('app-barra-opciones')?.remove();
+  return copia?.textContent?.trim() ?? '';
+}
+
 /** Abre la sala con las rutas reales, contesta el primer pedido REST y devuelve lo dibujado. */
 export async function mostrar(foto: RespuestaSala, consulta = '') {
   const stomp = stompFalso();

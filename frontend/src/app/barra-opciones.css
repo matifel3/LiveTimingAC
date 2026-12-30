@@ -1,0 +1,16 @@
+:host {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+
+button {
+  font-size: 0.8rem;
+}
+
+[aria-pressed='true'] {
+  font-weight: 700;
+  border-color: var(--acento);
+}
