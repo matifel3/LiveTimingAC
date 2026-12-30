@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
-import { ServicioPreferencias } from './preferencias';
+import { CLAVE, ServicioPreferencias } from './preferencias';
 import { auto, mostrar, sala } from './pantalla-falsa';
 import { idioma } from './textos';
 
@@ -42,6 +42,23 @@ describe('idioma', () => {
     const visible = dom.textContent!.replace('Español', '');
     expect(visible).not.toMatch(/Piloto|Última|Cerrar|Eventos|Adelante|Atrás|Descargar|vueltas|Activa/);
     expect(visible).not.toMatch(/Carrera|Desconectado|Seguir|Mediana|Velocidad|parada/i);
+  });
+
+  it('el botón cambia, se recuerda y conserva seguido, panel y feed', async () => {
+    const { dom, texto, actualizar } = await abrir();
+    const boton = () => dom.querySelector<HTMLButtonElement>('button.idioma')!;
+
+    boton().click();
+    actualizar();
+
+    expect(texto('button.idioma')).toEqual(['Español']);
+    expect(localStorage.getItem(CLAVE)).toContain('"idioma":"en"');
+    expect(dom.querySelector('app-panel-piloto')).not.toBeNull();
+    expect(texto('app-feed li').length).toBe(1);
+    expect(texto('app-franja-seguido .quien')[0]).toContain('Lucía Pérez');
+    boton().click();
+    actualizar();
+    expect(texto('button.idioma')).toEqual(['English']);
   });
 
   it('los nombres se muestran tal como llegan', async () => {

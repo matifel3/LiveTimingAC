@@ -15,6 +15,10 @@ export class BarraOpciones {
     return textos();
   }
 
+  protected alternarIdioma(): void {
+    this.preferencias.elegir('idioma', this.preferencias.idioma() === 'es' ? 'en' : 'es');
+  }
+
   protected alternarTema(): void {
     this.preferencias.elegir('tema', this.preferencias.tema() === 'oscuro' ? 'claro' : 'oscuro');
   }

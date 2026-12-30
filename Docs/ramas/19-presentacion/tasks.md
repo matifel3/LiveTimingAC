@@ -25,7 +25,7 @@ Cada tarea es de menos de 30 minutos. Se tilda cuando se cumple su línea «Hech
   *Cubre:* RF-15, RF-17, C13. *Hecho cuando:* compila con `EN: typeof ES`, `textos.spec.ts` prueba `textos()` en los dos idiomas y `exportar.spec.ts` da lo mismo con la interfaz en inglés.
 - [x] **T-166** Todos los componentes y `formatos.ts` leen el idioma vigente.
   *Cubre:* RF-17, RF-18. *Hecho cuando:* `idioma.spec.ts` cambia a inglés con la pantalla, el panel y el feed cargados y no queda ningún texto en español, los nombres de pilotos, autos y pista no cambian, y no queda ningún `TEXTOS.` fuera de `textos.ts`, `exportar.ts` y los tests.
-- [ ] **T-167** Botón de idioma en la barra.
+- [x] **T-167** Botón de idioma en la barra.
   *Cubre:* RF-16, RF-17, RNF-3. *Hecho cuando:* `idioma.spec.ts` prueba que al tocarlo cambia sin recargar, se recuerda y conserva seguido, panel y feed.
 
 ## Vista compacta y pantalla completa
