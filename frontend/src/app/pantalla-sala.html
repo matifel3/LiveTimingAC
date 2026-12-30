@@ -54,7 +54,17 @@
                   [class.desconectado]="fila.estado === 'desconectado'"
                   [class.viejo]="fila.viejo && sala.estado === 'activa'"
                 >
-                  <td class="posicion">{{ fila.posicion }}</td>
+                  <td class="posicion">
+                    {{ fila.posicion }}
+                    @if (enCarrera()) {
+                      <span
+                        class="ganadas"
+                        [class.gano]="(fila.ganadas ?? 0) > 0"
+                        [class.perdio]="(fila.ganadas ?? 0) < 0"
+                        >{{ ganadas(fila.ganadas) }}</span
+                      >
+                    }
+                  </td>
                   <td class="piloto">
                     <!-- Sin manejador propio: el clic sube a la fila, y así anda con el teclado. -->
                     <button type="button">

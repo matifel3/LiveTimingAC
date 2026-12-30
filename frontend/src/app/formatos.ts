@@ -30,3 +30,8 @@ export function formatearHora(fecha: Date): string {
 export function formatearCambio(ms: number): string {
   return (Math.round(Math.abs(ms) / 100) / 10).toFixed(1);
 }
+
+/** `▲2`, `▼1` o `=`; null es sin dato. */
+export function formatearGanadas(ganadas: number | null): string {
+  return ganadas === null ? TEXTOS.sinDato : TEXTOS.ganadas(ganadas);
+}

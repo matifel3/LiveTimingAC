@@ -3,6 +3,8 @@ export const TEXTOS = {
   sinDato: '—',
   /** El piloto que se sigue. */
   marcaSeguido: '★',
+  /** Posiciones ganadas y perdidas desde la largada. */
+  ganadas: (n: number) => (n === 0 ? '=' : `${n > 0 ? '▲' : '▼'}${Math.abs(n)}`),
 
   linkInvalido: 'link inválido',
   cargando: 'cargando',

@@ -1,7 +1,8 @@
 import { Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
 
 import { AutoEstado, EstadoSala } from './estado-sala';
-import { formatearGap, formatearTiempo } from './formatos';
+import { CARRERA } from './eventos';
+import { formatearGanadas, formatearGap, formatearTiempo } from './formatos';
 import { Feed } from './feed';
 import { FranjaSeguido } from './franja-seguido';
 import { MarcaVuelta } from './marcas-vuelta';
@@ -31,12 +32,15 @@ export class PantallaSala {
   protected readonly textos = TEXTOS;
   protected readonly tiempo = formatearTiempo;
   protected readonly gap = formatearGap;
+  protected readonly ganadas = formatearGanadas;
 
   /** La foto de una sala que existe; null mientras carga o con la sala inactiva. */
   protected readonly abierta = computed<EstadoSala | null>(() => {
     const foto = this.servicio.foto();
     return foto && foto.estado !== 'inactiva' ? foto : null;
   });
+
+  protected readonly enCarrera = computed(() => this.abierta()?.tipo === CARRERA);
 
   protected readonly filas = computed(() =>
     [...(this.abierta()?.autos ?? [])].sort((a, b) => a.posicion - b.posicion),

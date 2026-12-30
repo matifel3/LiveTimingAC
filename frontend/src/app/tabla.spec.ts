@@ -11,8 +11,9 @@ describe('pantalla-sala: tabla', () => {
       gapLider: null,
       vueltasDoblado: 1,
       intervalo: null,
+      ganadas: -2,
     }),
-    auto({ i: 0, posicion: 1, piloto: 'Ana' }),
+    auto({ i: 0, posicion: 1, piloto: 'Ana', ganadas: 2 }),
     auto({ i: 1, posicion: 2, piloto: 'Beto', estado: 'boxes', gapLider: 1234, intervalo: 1234 }),
   ];
 
@@ -21,7 +22,7 @@ describe('pantalla-sala: tabla', () => {
 
     expect(texto('thead th')).toEqual(Object.values(TEXTOS.columnas));
     expect(texto('tbody tr:nth-child(1) td')).toEqual([
-      '1',
+      '1 ▲2',
       'Ana',
       'tcr',
       '3',
@@ -33,7 +34,7 @@ describe('pantalla-sala: tabla', () => {
       'En pista',
     ]);
     expect(texto('tbody tr:nth-child(2) td')).toEqual([
-      '2',
+      '2 =',
       'Beto',
       'tcr',
       '3',
@@ -45,7 +46,7 @@ describe('pantalla-sala: tabla', () => {
       'Boxes',
     ]);
     expect(texto('tbody tr:nth-child(3) td')).toEqual([
-      '3',
+      '3 ▼2',
       'Carla',
       '—',
       '3',
@@ -56,6 +57,18 @@ describe('pantalla-sala: tabla', () => {
       '—',
       'En pista',
     ]);
+  });
+
+  it('las posiciones ganadas se ven solo en carrera, y — si no se conocen', async () => {
+    const autos = [auto({ ganadas: null })];
+    const { texto, stomp, actualizar } = await mostrar(sala({ autos }));
+    expect(texto('tbody .posicion')).toEqual(['1 —']);
+
+    stomp.clientes[0].conectar();
+    stomp.clientes[0].mandar(sala({ autos, tipo: 0 }));
+    actualizar();
+
+    expect(texto('tbody .posicion')).toEqual(['1']);
   });
 
   it('sin autos avisa que todavía no hay pilotos', async () => {

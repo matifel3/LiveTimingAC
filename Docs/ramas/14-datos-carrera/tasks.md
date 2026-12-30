@@ -32,7 +32,7 @@ Cada tarea es de menos de 30 minutos. Se tilda cuando se cumple su línea «Hech
 
 ## Frontend
 
-- [ ] **T-150** Tipos nuevos en `estado-sala.ts`, `formatearGanadas` y posiciones ganadas junto a la posición.
+- [x] **T-150** Tipos nuevos en `estado-sala.ts`, `formatearGanadas` y posiciones ganadas junto a la posición.
   *Cubre:* RF-1 a RF-4. *Hecho cuando:* `formatos.spec.ts` prueba `▲2`, `▼1`, `=` y `—`, y `tabla.spec.ts`, que se ven en carrera y no en práctica.
 - [ ] **T-151** Columna «Paradas», última y solo en carrera, también en la disposición de celular.
   *Cubre:* RF-6, RF-8. *Hecho cuando:* `tabla.spec.ts` prueba el número, el 0, `—` y que en práctica no hay columna, y `estilos.spec.ts` sigue en verde.

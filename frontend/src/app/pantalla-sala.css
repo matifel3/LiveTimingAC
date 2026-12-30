@@ -78,6 +78,24 @@ td {
   font-variant-numeric: tabular-nums;
 }
 
+.ganadas {
+  font-size: 0.8em;
+  white-space: nowrap;
+}
+
+/* Verde y rojo con contraste de 5:1 o más; la flecha dice lo mismo sin el color. */
+.gano {
+  color: #1a7a2e;
+}
+
+.perdio {
+  color: #b3261e;
+}
+
+.atenuada .ganadas {
+  color: inherit;
+}
+
 /* Gris con contraste 7:1 sobre blanco. */
 .viejo {
   color: #595959;
@@ -144,7 +162,7 @@ tbody tr {
 
   tr {
     display: grid;
-    grid-template-columns: 1.4rem minmax(0, 1fr) 4.3rem 4.8rem 3.4rem;
+    grid-template-columns: 1.7rem minmax(0, 1fr) 4.3rem 4.8rem 3.4rem;
     grid-template-areas:
       'posicion piloto ultima mejor  gap'
       'posicion coche  ritmo  estado intervalo';
@@ -171,6 +189,11 @@ tbody tr {
   /* El lugar de las vueltas. */
   .auto {
     padding-right: 1.9rem;
+  }
+
+  /* Debajo del número, en la misma celda. */
+  .ganadas {
+    display: block;
   }
 
   tr > :nth-child(1) { grid-area: posicion; }
