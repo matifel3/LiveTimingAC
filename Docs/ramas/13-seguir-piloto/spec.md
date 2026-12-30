@@ -38,7 +38,7 @@ El objetivo es que quien abre el link pueda fijar un piloto, saber si se acerca 
 - RF-2: CUANDO el usuario sigue o deja de seguir, EL SISTEMA actualiza la dirección de la página para que incluya o no `?piloto=N`, con N el número de auto, sin recargar.
 - RF-3: CUANDO se abre una dirección con `?piloto=N`, EL SISTEMA sigue a ese auto. Si el auto todavía no está en la tabla o la sala está inactiva y nunca se mostró, lo sigue cuando aparece.
 - RF-4: SI el valor de `piloto` no es un entero de 0 a 63, ENTONCES EL SISTEMA lo ignora y muestra la página normal.
-- RF-5: CUANDO cambia el piloto del auto seguido, la sala se reinicia o una sala que se estaba mostrando pasa a inactiva, EL SISTEMA deja de seguir. Un nombre vacío no cuenta como cambio.
+- RF-5: CUANDO cambia el piloto del auto seguido, la sala se reinicia o una sala que se estaba mostrando pasa a inactiva, EL SISTEMA deja de seguir. Un nombre vacío no cuenta como cambio. También deja de seguir si la sala pudo pasar 10 minutos sin paquetes sin que la página se entere, sumando el tiempo sin fotos y el silencio que ya tenía.
 - RF-6: MIENTRAS el seguido está desconectado, EL SISTEMA lo sigue igual.
 
 ### Resaltado y tendencia
@@ -47,7 +47,7 @@ El objetivo es que quien abre el link pueda fijar un piloto, saber si se acerca 
 - RF-8: MIENTRAS hay un seguido, EL SISTEMA muestra siempre a la vista su nombre y su posición, también si su fila quedó fuera de la pantalla.
 - RF-9: MIENTRAS hay un seguido y la sesión es de carrera, EL SISTEMA muestra junto a su nombre la tendencia contra el de adelante y contra el de atrás.
 - RF-10: SI la diferencia bajó 0,2 s o más en los últimos 10 s, ENTONCES EL SISTEMA muestra «se acerca» y el cambio en segundos con un decimal; si subió 0,2 s o más, «se aleja»; en otro caso, «estable».
-- RF-11: SI falta la diferencia actual o la de hace 10 s, el vecino no fue el mismo durante esos 10 s, la diferencia no se actualizó en ese lapso, la sala no está activa o no hay conexión, ENTONCES EL SISTEMA muestra `—`. Nunca estima un valor.
+- RF-11: SI falta la diferencia actual o la de hace 10 s, el vecino no fue el mismo durante esos 10 s, la diferencia no se actualizó en ese lapso, la sala no está activa o no hay conexión, ENTONCES EL SISTEMA muestra `—`. La de hace 10 s puede tener hasta 12 s; si es más vieja, falta. Nunca estima un valor.
 - RF-12: SI la sesión no es de carrera, ENTONCES EL SISTEMA no muestra tendencias.
 
 ### Feed de eventos
@@ -61,8 +61,8 @@ El objetivo es que quien abre el link pueda fijar un piloto, saber si se acerca 
 - RF-19: CUANDO un piloto gana una posición en carrera, EL SISTEMA agrega en el momento, sin esperar a que se sostenga, un evento con su nueva posición.
 - RF-20: CUANDO el seguido pierde una posición en carrera, EL SISTEMA agrega un evento con su nueva posición.
 - RF-21: SI una posición cambia solo porque otro piloto se desconectó, entró o salió de la tabla, ENTONCES EL SISTEMA no agrega evento de posición.
-- RF-22: CUANDO llega la primera foto tras abrir la página, recuperar la conexión o reiniciarse la sala, EL SISTEMA la toma como punto de partida y no genera eventos.
-- RF-23: CUANDO la sala se reinicia o una sala mostrada pasa a inactiva, EL SISTEMA vacía el feed.
+- RF-22: CUANDO llega la primera foto tras abrir la página, recuperar la conexión o reiniciarse la sala, EL SISTEMA la toma como punto de partida y no genera eventos. Lo mismo vale para un auto con su primer dato de tiempos.
+- RF-23: CUANDO la sala se reinicia o una sala mostrada pasa a inactiva, o pudo pasar 10 minutos sin paquetes como en RF-5, EL SISTEMA vacía el feed.
 - RF-24: SI no hay eventos, ENTONCES EL SISTEMA muestra «sin eventos todavía».
 
 ## Requisitos no funcionales
@@ -83,6 +83,7 @@ El objetivo es que quien abre el link pueda fijar un piloto, saber si se acerca 
 - **Seguido en boxes:** la tendencia se calcula igual que en pista.
 - **Pelea cerrada:** cada intercambio de posición genera un evento. Se acepta que el feed se llene.
 - **Corte de conexión:** lo que pasó durante el corte no aparece en el feed. Se acepta.
+- **Corte de 10 minutos o más:** se deja de seguir y se vacía el feed aunque la sala siga viva, porque no se distingue de una sala nueva con el mismo código. Se acepta.
 - **Recarga:** el feed arranca vacío; el seguido se mantiene por la dirección.
 - **Link abierto en otra sesión:** sigue al auto que tenga ese número, aunque sea otro piloto. Se acepta.
 - **Sala finalizada:** el seguido y el feed quedan visibles; no hay eventos nuevos.
