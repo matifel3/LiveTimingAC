@@ -1,6 +1,6 @@
 # Spec 19 — Presentación
 
-Estado: borrador
+Estado: aprobada
 
 Rama de la V2 (ver el [índice](../../task.md)), adelantada a las ramas 15 a 18 porque no necesita pruebas dentro de AC (decidido por el usuario el 2026-12-30). La [spec general](../../../Spec%20Live%20timing%20para%20Assetto%20Corsa.md) sigue mandando: lo que esta spec le agrega se vuelca ahí al aprobarla.
 
@@ -104,4 +104,4 @@ El objetivo es que cada quien la vea cómodo en su pantalla y en su idioma, y pu
 
 ## Dudas abiertas
 
-- [NECESITA ACLARACIÓN] Generar el QR requiere sumar una dependencia o escribir el generador a mano. La constitución (C1) exige aprobar cualquier dependencia nueva. Se propone sumar una librería chica; se decide antes del plan.
+Ninguna. El QR se genera con `qrcode-generator` (aprobado el 2026-12-30).
