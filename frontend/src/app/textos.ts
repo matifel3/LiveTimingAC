@@ -9,6 +9,9 @@ const ES = {
   /** Posiciones ganadas y perdidas desde la largada. */
   ganadas: (n: number) => (n === 0 ? '=' : `${n > 0 ? '▲' : '▼'}${Math.abs(n)}`),
 
+  /** En la vista compacta, que no tiene la columna de estado. */
+  marcaDesconectado: '✕\uFE0E',
+
   linkInvalido: 'link inválido',
   cargando: 'cargando',
   sinConexion: 'sin conexión, reintentando',
@@ -119,6 +122,7 @@ const EN: Textos = {
   sinDato: ES.sinDato,
   marcaSeguido: ES.marcaSeguido,
   ganadas: ES.ganadas,
+  marcaDesconectado: ES.marcaDesconectado,
 
   linkInvalido: 'invalid link',
   cargando: 'loading',

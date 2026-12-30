@@ -1,6 +1,7 @@
 import { auto, mostrar, sala } from './pantalla-falsa';
 import { TEXTOS } from './textos';
 import { CLAVE } from './preferencias';
+import { idioma } from './textos';
 
 describe('pantalla-sala: tabla', () => {
   const tres = [
@@ -198,5 +199,57 @@ describe('pantalla-sala: vista compacta', () => {
     boton.click();
     actualizar();
     expect(dom.querySelector('table')!.classList).not.toContain('compacta');
+  });
+});
+
+describe('pantalla-sala: marcas de la vista compacta', () => {
+  const autos = [
+    auto({ i: 0, posicion: 1, incidente: true }),
+    auto({ i: 1, posicion: 2, piloto: 'Beto', estado: 'boxes' }),
+    auto({ i: 2, posicion: 3, piloto: 'Carla', estado: 'desconectado' }),
+  ];
+  const marcas = (dom: Element) =>
+    [...dom.querySelectorAll('td.piloto .marca-estado')].map((m) => [
+      m.textContent!.trim(),
+      m.getAttribute('aria-label'),
+    ]);
+
+  afterEach(() => idioma.set('es'));
+
+  async function compacta() {
+    const pantalla = await mostrar(sala({ autos }));
+    pantalla.dom.querySelector<HTMLButtonElement>('button.vista')!.click();
+    pantalla.actualizar();
+    return pantalla;
+  }
+
+  it('cada estado tiene su marca y su texto, en los dos idiomas', async () => {
+    const { dom, actualizar } = await compacta();
+
+    expect(marcas(dom)).toEqual([
+      ['⚠\uFE0E', 'Posible incidente'],
+      ['B', 'Boxes'],
+      ['✕\uFE0E', 'Desconectado'],
+    ]);
+    dom.querySelector<HTMLButtonElement>('button.idioma')!.click();
+    actualizar();
+    expect(marcas(dom).map((m) => m[1])).toEqual(['Possible incident', 'Pits', 'Disconnected']);
+    expect(marcas(dom)[1][0]).toBe('P');
+  });
+
+  it('sin conexión no se marca el incidente', async () => {
+    const { dom, stomp, actualizar } = await compacta();
+
+    stomp.clientes[0].conectar();
+    stomp.clientes[0].cortar();
+    actualizar();
+
+    expect(marcas(dom).map((m) => m[1])).toEqual(['Boxes', 'Desconectado']);
+  });
+
+  it('en la vista normal no aparecen', async () => {
+    const { dom } = await mostrar(sala({ autos }));
+
+    expect(marcas(dom)).toEqual([]);
   });
 });

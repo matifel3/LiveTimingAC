@@ -83,6 +83,31 @@
                       @if (fila.i === seguimiento.seguido()) {
                         {{ textos.marcaSeguido }}
                       }
+                      <!-- En la compacta no está la columna «Estado»; van antes para que no se corten. -->
+                      @if (compacta()) {
+                        @if (fila.incidente && enVivo()) {
+                          <span
+                            class="marca-estado incidente"
+                            role="img"
+                            [attr.aria-label]="textos.incidente"
+                            >{{ textos.marcaIncidente }}</span
+                          >
+                        } @else if (fila.estado === 'boxes') {
+                          <strong
+                            class="marca-estado boxes"
+                            role="img"
+                            [attr.aria-label]="textos.estadosAuto.boxes"
+                            >{{ textos.panel.marcaBoxes }}</strong
+                          >
+                        } @else if (fila.estado === 'desconectado') {
+                          <span
+                            class="marca-estado fuera"
+                            role="img"
+                            [attr.aria-label]="textos.estadosAuto.desconectado"
+                            >{{ textos.marcaDesconectado }}</span
+                          >
+                        }
+                      }
                       {{ fila.piloto }}
                     </button>
                   </td>
