@@ -44,7 +44,7 @@ Cada tarea es de menos de 30 minutos. Se tilda cuando se cumple su línea «Hech
   *Cubre:* RF-9, RF-11 a RF-14. *Hecho cuando:* `panel-piloto.spec.ts` prueba los tres datos en carrera, solo la velocidad en práctica y `—` en cada uno.
 - [x] **T-155** `barra-pista`: qué autos van, dónde y en qué orden se superponen.
   *Cubre:* RF-21 a RF-25, RF-29. *Hecho cuando:* `barra-pista.spec.ts` prueba el lugar con `spline` 0, 0,5 y 1; que faltan los que están en boxes, desconectados o sin `spline`; el orden con el seguido arriba y su `★`; y la barra vacía.
-- [ ] **T-156** La barra en la pantalla: toque, aviso de incidente y atenuado.
+- [x] **T-156** La barra en la pantalla: toque, aviso de incidente y atenuado.
   *Cubre:* RF-26, RF-27, RF-28, RNF-6. *Hecho cuando:* los tests abren el panel al tocar un auto, ven `⚠` en el incidente y la barra atenuada con la sala sin datos y sin conexión, y pasa `textos.spec.ts`.
 
 ## Simulador

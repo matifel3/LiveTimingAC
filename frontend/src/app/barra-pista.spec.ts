@@ -7,12 +7,13 @@ import { auto } from './pantalla-falsa';
 import { ServicioSeguimiento } from './servicio-seguimiento';
 
 describe('barra-pista', () => {
-  function mostrar(filas: AutoEstado[], seguido: number | null = null) {
+  function mostrar(filas: AutoEstado[], seguido: number | null = null, enVivo = true) {
     TestBed.configureTestingModule({
       providers: [{ provide: ServicioSeguimiento, useValue: { seguido: signal(seguido) } }],
     });
     const fixture = TestBed.createComponent(BarraPista);
     fixture.componentRef.setInput('filas', filas);
+    fixture.componentRef.setInput('enVivo', enVivo);
     fixture.detectChanges();
     const dom = fixture.nativeElement as HTMLElement;
     const botones = [...dom.querySelectorAll('button')];
@@ -52,6 +53,22 @@ describe('barra-pista', () => {
 
     expect(marcas).toEqual(['2', '1', '★ 3']);
     expect(botones.map((b) => b.classList.contains('seguido'))).toEqual([false, false, true]);
+  });
+
+  it('marca el posible incidente, salvo que no sea de ahora', () => {
+    const parado = [auto({ incidente: true })];
+
+    const { marcas, dom } = mostrar(parado);
+
+    expect(marcas).toEqual(['1 ⚠\uFE0E']);
+    expect(dom.querySelector('.apagada')).toBeNull();
+  });
+
+  it('atenuada conserva la última ubicación y no marca incidentes', () => {
+    const { marcas, dom } = mostrar([auto({ incidente: true })], null, false);
+
+    expect(marcas).toEqual(['1']);
+    expect(dom.querySelector('.apagada')).not.toBeNull();
   });
 
   it('sin autos queda la barra vacía', () => {

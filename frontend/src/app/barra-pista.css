@@ -38,3 +38,19 @@ button {
   border: 3px solid #1a4fd8;
   font-weight: 700;
 }
+
+.incidente {
+  --ancho: 2.4rem;
+  border-color: #b3261e;
+  color: #b3261e;
+}
+
+.seguido.incidente {
+  --ancho: 3.4rem;
+}
+
+/* El mismo gris que la tabla sin conexión (4,9:1). */
+.apagada button {
+  border-color: #707070;
+  color: #707070;
+}

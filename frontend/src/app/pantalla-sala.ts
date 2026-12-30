@@ -1,6 +1,7 @@
 import { Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
 
 import { AutoEstado, EstadoSala } from './estado-sala';
+import { BarraPista } from './barra-pista';
 import { CARRERA } from './eventos';
 import { formatearGanadas, formatearGap, formatearTiempo } from './formatos';
 import { Feed } from './feed';
@@ -17,7 +18,7 @@ const CODIGO = /^[0-9a-f]{16}$/;
 /** La única pantalla: la sala de `/s/{código}`. Cualquier otra URL llega sin un código válido. */
 @Component({
   selector: 'app-pantalla-sala',
-  imports: [Descarga, Feed, FranjaSeguido, MarcaVuelta, PanelPiloto],
+  imports: [BarraPista, Descarga, Feed, FranjaSeguido, MarcaVuelta, PanelPiloto],
   providers: [ServicioSala, ServicioSeguimiento],
   templateUrl: './pantalla-sala.html',
   styleUrl: './pantalla-sala.css',

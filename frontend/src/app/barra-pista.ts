@@ -12,6 +12,8 @@ import { TEXTOS } from './textos';
 })
 export class BarraPista {
   readonly filas = input.required<AutoEstado[]>();
+  /** Si no, lo que se ve es lo último que se supo. */
+  readonly enVivo = input.required<boolean>();
   readonly abrir = output<AutoEstado>();
 
   protected readonly seguimiento = inject(ServicioSeguimiento);

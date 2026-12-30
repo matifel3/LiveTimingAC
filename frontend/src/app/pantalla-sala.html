@@ -26,6 +26,7 @@
           [sala]="sala"
           [sinConexion]="servicio.problema() === 'sin_conexion'"
         />
+        <app-barra-pista [filas]="filas()" [enVivo]="enVivo()" (abrir)="abrir($event)" />
 
         @if (!sala.autos.length) {
           <p class="sin-pilotos">{{ textos.sinPilotos }}</p>

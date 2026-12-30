@@ -92,6 +92,18 @@ describe('pantalla-sala: tabla', () => {
     expect(texto('tbody .estado-auto')).toEqual(['En pista']);
   });
 
+  it('la barra de pista está en toda sesión y se atenúa sin conexión', async () => {
+    const { dom, stomp, actualizar } = await mostrar(sala({ tipo: 0 }));
+    expect(dom.querySelectorAll('app-barra-pista button')).toHaveLength(1);
+    expect(dom.querySelector('.apagada')).toBeNull();
+    stomp.clientes[0].conectar();
+
+    stomp.clientes[0].cortar();
+    actualizar();
+
+    expect(dom.querySelectorAll('.apagada button')).toHaveLength(1);
+  });
+
   it('sin conexión o con la sala sin datos no hay posible incidente', async () => {
     const autos = [auto({ incidente: true })];
     const { texto, stomp, actualizar } = await mostrar(

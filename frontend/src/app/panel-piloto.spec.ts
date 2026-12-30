@@ -71,6 +71,13 @@ describe('panel-piloto', () => {
     expect(texto('app-panel-piloto dd')).toEqual(['—', '—', '—']);
   });
 
+  it('tocar un auto de la barra de pista abre su panel', async () => {
+    const { tocar, texto } = await abrir();
+    tocar('app-barra-pista button[title="Beto"]');
+
+    expect(texto('app-panel-piloto h2')).toEqual(['Beto']);
+  });
+
   it('no hay panel ni pedido de vueltas hasta tocar una fila', async () => {
     const { dom, rest } = await abrir();
 
