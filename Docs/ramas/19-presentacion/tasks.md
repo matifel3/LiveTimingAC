@@ -48,7 +48,7 @@ Cada tarea es de menos de 30 minutos. Se tilda cuando se cumple su línea «Hech
 
 - [x] **T-173** Volcar lo nuevo en la spec general, el plan maestro y `CLAUDE.md` si hace falta.
   *Cubre:* C3. *Hecho cuando:* `preferencias`, `barra-opciones`, `compartir` y `qr` tienen su fila en «Frontend Angular» y la spec general ya no lista esto como pendiente.
-- [ ] **T-174** Prueba de punta a punta con el backend, el simulador y un navegador.
+- [x] **T-174** Prueba de punta a punta con el backend, el simulador y un navegador.
   *Cubre:* RNF-1, RNF-2, RNF-3, RNF-6. *Hecho cuando:* queda anotado en `MEMORY.md` que a 360, 600, 1000 y 1280 px no hay scroll horizontal en las dos vistas, temas e idiomas, con y sin panel, y que un cambio se ve en menos de 1 s.
 - [ ] **T-175** Leer el QR con un celular y probar la pantalla completa (la hace el usuario).
   *Cubre:* RF-8, RF-10. *Hecho cuando:* queda anotado en `MEMORY.md` que el celular abre el link del QR, con la página servida en la red local.
