@@ -226,6 +226,7 @@ La página usa REST para la foto inicial y para reintentar mientras la sala no e
 - El nombre del piloto y del auto se muestran siempre como texto, nunca como HTML.
 - `EstadoSala` no incluye la clave de la sala, el PIN ni la IP del emisor.
 - (V2) `EstadoSala` suma `reinicios`, cuántas veces se borró el plantel, y cada auto suma `ritmo` (ms o `null`) y `versionVueltas`, que cambia con cada cambio de su historial.
+- (V2) Para los datos de carrera, cada auto suma `ganadas` (negativo si perdió posiciones), `paradas`, `tiempoParada` (ms de la última), `vueltasDesdeParada`, `velMaxima` (km/h, redondeada), `incidente` (booleano) y `spline` (0 a 1, del último `timing`). Salvo `incidente`, son `null` sin dato; fuera de carrera solo tienen valor `velMaxima` y `spline`.
 - (V2) `/vueltas` responde `{"codigo","pista","layout","tipo","autos":[{"i","piloto","auto","version","mediana","vueltas":[{"numero","tiempo","boxes","cuenta"}]}]}`. `version` es la `versionVueltas` del auto, `mediana` la de referencia (ms redondeados o `null`) y un `tiempo` sin dato va `null`.
 
 **Comportamiento de la página**
