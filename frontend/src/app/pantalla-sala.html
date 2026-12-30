@@ -30,7 +30,7 @@
         @if (!sala.autos.length) {
           <p class="sin-pilotos">{{ textos.sinPilotos }}</p>
         } @else {
-          <table>
+          <table [class.con-paradas]="enCarrera()">
             <thead>
               <tr>
                 <th scope="col">{{ textos.columnas.posicion }}</th>
@@ -43,6 +43,13 @@
                 <th scope="col">{{ textos.columnas.gapLider }}</th>
                 <th scope="col">{{ textos.columnas.intervalo }}</th>
                 <th scope="col">{{ textos.columnas.estado }}</th>
+                @if (enCarrera()) {
+                  <!-- Última: la disposición de celular ubica las celdas por su número. -->
+                  <th scope="col" class="paradas">
+                    <span class="larga">{{ textos.columnas.paradas }}</span
+                    ><span class="corta">{{ textos.marcaParadas }}</span>
+                  </th>
+                }
               </tr>
             </thead>
             <tbody>
@@ -90,6 +97,12 @@
                   <td class="gap">{{ gap(fila.gapLider, fila.vueltasDoblado) }}</td>
                   <td class="intervalo">{{ gap(fila.intervalo) }}</td>
                   <td class="estado-auto">{{ textos.estadosAuto[fila.estado] }}</td>
+                  @if (enCarrera()) {
+                    <td class="paradas">
+                      {{ fila.paradas ?? textos.sinDato
+                      }}<span class="corta">{{ fila.paradas === null ? '' : textos.marcaParadas }}</span>
+                    </td>
+                  }
                 </tr>
               }
             </tbody>

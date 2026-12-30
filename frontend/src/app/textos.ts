@@ -30,7 +30,10 @@ export const TEXTOS = {
     gapLider: 'Gap',
     intervalo: 'Intervalo',
     estado: 'Estado',
+    paradas: 'Paradas',
   },
+  /** Las paradas en celular: el título y, pegada al número, la unidad. */
+  marcaParadas: 'P',
   panel: {
     cerrar: 'Cerrar',
     seguir: 'Seguir',

@@ -55,6 +55,11 @@ describe('pantalla-sala: estilos', () => {
     expect(enCelular).toContain('.piloto, .auto { max-width: none; }');
   });
 
+  it('en celular las paradas comparten la celda del auto', () => {
+    expect(enCelular).toContain('tr > :nth-child(11) { grid-area: coche;');
+    expect(base).toContain('.corta { display: none; }');
+  });
+
   it('entre 600 y 999 px los nombres se cortan antes', () => {
     expect(enIntermedio).toContain('.piloto { max-width: 16cqw; }');
     expect(enIntermedio).toContain('.auto { max-width: 8cqw; }');

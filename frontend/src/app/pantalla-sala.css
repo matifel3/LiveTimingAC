@@ -70,12 +70,17 @@ td {
 
 .posicion,
 .vueltas,
+.paradas,
 .ultima,
 .mejor,
 .ritmo,
 .gap,
 .intervalo {
   font-variant-numeric: tabular-nums;
+}
+
+.corta {
+  display: none;
 }
 
 .ganadas {
@@ -201,6 +206,23 @@ tbody tr {
   tr > :nth-child(3) { grid-area: coche; }
   /* Las vueltas son pocas cifras: comparten la celda del auto, a la derecha. */
   tr > :nth-child(4) { grid-area: coche; justify-self: end; margin-right: 0.4rem; }
+  /* Las paradas también, a la derecha de las vueltas. */
+  tr > :nth-child(11) { grid-area: coche; justify-self: end; margin-right: 0.4rem; }
+
+  .con-paradas .auto {
+    padding-right: 3.6rem;
+  }
+
+  .con-paradas tr > :nth-child(4) { margin-right: 2.2rem; }
+
+  .corta {
+    display: inline;
+  }
+
+  .larga {
+    display: none;
+  }
+
   tr > :nth-child(5) { grid-area: ultima; }
   tr > :nth-child(6) { grid-area: mejor; }
   tr > :nth-child(7) { grid-area: ritmo; }

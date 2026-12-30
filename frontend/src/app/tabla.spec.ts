@@ -12,15 +12,20 @@ describe('pantalla-sala: tabla', () => {
       vueltasDoblado: 1,
       intervalo: null,
       ganadas: -2,
+      paradas: null,
     }),
-    auto({ i: 0, posicion: 1, piloto: 'Ana', ganadas: 2 }),
+    auto({ i: 0, posicion: 1, piloto: 'Ana', ganadas: 2, paradas: 2 }),
     auto({ i: 1, posicion: 2, piloto: 'Beto', estado: 'boxes', gapLider: 1234, intervalo: 1234 }),
   ];
 
   it('tiene las columnas de RF-3 y las filas en el orden de posicion', async () => {
     const { texto } = await mostrar(sala({ autos: tres }));
 
-    expect(texto('thead th')).toEqual(Object.values(TEXTOS.columnas));
+    expect(texto('thead th')).toEqual([
+      ...Object.values(TEXTOS.columnas).slice(0, -1),
+      // En pantalla se ve uno de los dos, según el ancho.
+      TEXTOS.columnas.paradas + TEXTOS.marcaParadas,
+    ]);
     expect(texto('tbody tr:nth-child(1) td')).toEqual([
       '1 ▲2',
       'Ana',
@@ -32,6 +37,7 @@ describe('pantalla-sala: tabla', () => {
       '—',
       '—',
       'En pista',
+      '2P',
     ]);
     expect(texto('tbody tr:nth-child(2) td')).toEqual([
       '2 =',
@@ -44,6 +50,7 @@ describe('pantalla-sala: tabla', () => {
       '+1.2',
       '+1.2',
       'Boxes',
+      '0P',
     ]);
     expect(texto('tbody tr:nth-child(3) td')).toEqual([
       '3 ▼2',
@@ -56,6 +63,7 @@ describe('pantalla-sala: tabla', () => {
       '+1 vuelta',
       '—',
       'En pista',
+      '—',
     ]);
   });
 
@@ -69,6 +77,13 @@ describe('pantalla-sala: tabla', () => {
     actualizar();
 
     expect(texto('tbody .posicion')).toEqual(['1']);
+  });
+
+  it('la columna de paradas existe solo en carrera', async () => {
+    const { texto } = await mostrar(sala({ tipo: 0 }));
+
+    expect(texto('.paradas')).toEqual([]);
+    expect(texto('thead th')).toHaveLength(10);
   });
 
   it('sin autos avisa que todavía no hay pilotos', async () => {
