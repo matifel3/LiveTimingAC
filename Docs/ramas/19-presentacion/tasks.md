@@ -10,7 +10,7 @@ Cada tarea es de menos de 30 minutos. Se tilda cuando se cumple su línea «Hech
 
 ## Preferencias y tema
 
-- [ ] **T-161** `preferencias.ts`: las funciones puras `leerPreferencias`, `temaVigente` e `idiomaVigente`.
+- [x] **T-161** `preferencias.ts`: las funciones puras `leerPreferencias`, `temaVigente` e `idiomaVigente`.
   *Cubre:* RF-1, RF-15, RF-19. *Hecho cuando:* `preferencias.spec.ts` prueba JSON roto, un valor desconocido que no arrastra a los demás, sin elección según dispositivo y navegador, y la elección que manda sobre ambos.
 - [ ] **T-162** El servicio de preferencias: guarda lo elegido, sigue al dispositivo, pone `data-tema` y `lang` en `<html>` y se aplica en `main.ts`.
   *Cubre:* RF-1, RF-3, RF-5, RF-19, RNF-4, C4. *Hecho cuando:* `preferencias.spec.ts` prueba que un cambio del dispositivo cambia `data-tema` solo sin elección, que nada se guarda sin elegir y que un almacenamiento que falla no rompe nada.
