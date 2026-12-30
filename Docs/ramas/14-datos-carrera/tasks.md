@@ -23,7 +23,7 @@ Cada tarea es de menos de 30 minutos. Se tilda cuando se cumple su línea «Hech
   *Cubre:* RF-5, RF-30. *Hecho cuando:* pasan `otraParrillaEsUnaCarreraNueva` y `reiniciarLaSalaBorraLaLargada`, y un cambio de emisor conserva los puestos.
 - [x] **T-146** Pasos por boxes y cantidad de paradas, con el campo `paradas`.
   *Cubre:* RF-6, RF-7, RF-8, RF-31. *Hecho cuando:* pasan `cuentaLaParadaAlSalir`, `unDriveThroughNoCuenta`, `boxesSinDatoNoTerminaElPaso`, `salirDeBoxesEnLaLargadaNoCuenta`, `desconectarseEnBoxesDescartaElPaso`, `sinLargadaNiParadasEsSinDato` y `laBajaDeVueltasBorraParadasYMaxima`.
-- [ ] **T-147** Tiempo de la última parada y vueltas desde entonces, con `tiempoParada` y `vueltasDesdeParada`.
+- [x] **T-147** Tiempo de la última parada y vueltas desde entonces, con `tiempoParada` y `vueltasDesdeParada`.
   *Cubre:* RF-9 a RF-12. *Hecho cuando:* pasan `mideDesdeLaEntradaHastaLaSalida`, `masDe5SegundosSinDatosDejaElTiempoSinDato`, `sinVerLaEntradaNoHayTiempo` y `cuentaVueltasDesdeLaSalida`.
 - [ ] **T-148** Posible incidente, con el campo `incidente`.
   *Cubre:* RF-15 a RF-19. *Hecho cuando:* pasan `avisaALos5SegundosExactos`, `sinLargadaVistaExigeHaberseMovido`, `avisaDelQueNoLargo`, `seQuitaAlMoverseEntrarABoxesODesconectarse`, `masDe1500MsSinDatosEmpiezaDeCero`, `enPracticaNoAvisa` y uno de que un auto `viejo` no lleva aviso.

@@ -305,6 +305,82 @@ class DatosCarreraTest {
 		assertThat(foto(0).paradas()).isNull();
 	}
 
+	@Test
+	void mideDesdeLaEntradaHastaLaSalida() {
+		largar();
+		assertThat(foto(0).tiempoParada()).isNull();
+
+		timing(auto(0).boxes(true).vel(60.0));
+		for (int medios = 0; medios < 50; medios++) {
+			timing(auto(0).boxes(true).vel(0.0));
+		}
+		timing(auto(0));
+
+		assertThat(foto(0).tiempoParada()).isEqualTo(25_500L);
+		pararEnBoxes();
+		assertThat(foto(0).tiempoParada()).as("la última").isEqualTo(1000L);
+	}
+
+	@Test
+	void masDe5SegundosSinDatosDejaElTiempoSinDato() {
+		largar();
+		timing(auto(0).boxes(true).vel(0.0));
+		avanzar(4500);
+		timing(auto(0));
+		assertThat(foto(0).tiempoParada()).as("5 s exactos").isEqualTo(5000L);
+
+		timing(auto(0).boxes(true).vel(0.0));
+		avanzar(4501);
+		timing(auto(0));
+
+		assertThat(foto(0).paradas()).isEqualTo(2);
+		assertThat(foto(0).tiempoParada()).isNull();
+	}
+
+	@Test
+	void sinVerLaEntradaNoHayTiempo() {
+		sesion(CARRERA, "Ana");
+		timing(auto(0).vueltas(3).boxes(true).vel(0.0));
+		timing(auto(0).vueltas(3));
+		assertThat(foto(0).paradas()).isEqualTo(1);
+		assertThat(foto(0).tiempoParada()).as("ya estaba adentro").isNull();
+
+		avanzar(5000);
+		timing(auto(0).vueltas(3).boxes(true).vel(0.0));
+		timing(auto(0).vueltas(3));
+
+		assertThat(foto(0).paradas()).isEqualTo(2);
+		assertThat(foto(0).tiempoParada()).as("entró durante un hueco").isNull();
+	}
+
+	@Test
+	void unCambioDeEmisorEnBoxesDejaElTiempoSinDato() {
+		largar();
+		timing(auto(0).boxes(true).vel(0.0));
+		avanzar(5001);
+		emisor = "bbbbbbbb";
+		ts = 0;
+		timing(auto(0));
+
+		assertThat(foto(0).paradas()).isEqualTo(1);
+		assertThat(foto(0).tiempoParada()).isNull();
+	}
+
+	@Test
+	void cuentaVueltasDesdeLaSalida() {
+		largar();
+		assertThat(foto(0).vueltasDesdeParada()).isNull();
+		timing(auto(0).vueltas(4).boxes(true).vel(0.0));
+		// La línea de meta está dentro de la calle de boxes.
+		timing(auto(0).vueltas(5).boxes(true).vel(60.0));
+		timing(auto(0).vueltas(5));
+		assertThat(foto(0).vueltasDesdeParada()).isZero();
+
+		timing(auto(0).vueltas(7));
+
+		assertThat(foto(0).vueltasDesdeParada()).isEqualTo(2);
+	}
+
 	// ---------- borrado ----------
 
 	@Test

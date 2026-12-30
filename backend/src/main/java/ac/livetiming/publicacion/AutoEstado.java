@@ -9,5 +9,6 @@ import ac.livetiming.salas.EstadoAuto;
  */
 public record AutoEstado(int i, int posicion, String piloto, String auto, Integer vueltas, Integer ultima,
 		Integer mejor, Integer gapLider, Integer intervalo, Integer vueltasDoblado, EstadoAuto estado, boolean viejo,
-		boolean mejorGlobal, boolean mejorPersonal, Integer ritmo, int versionVueltas, Integer velMaxima, Integer ganadas, Integer paradas) {
+		boolean mejorGlobal, boolean mejorPersonal, Integer ritmo, int versionVueltas, Integer velMaxima, Integer ganadas, Integer paradas,
+		Long tiempoParada, Integer vueltasDesdeParada) {
 }

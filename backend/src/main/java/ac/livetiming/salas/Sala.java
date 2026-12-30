@@ -174,7 +174,8 @@ public class Sala {
 				datos == null ? null : datos.vueltas(), ultima, mejor, gap.gapLider(), gap.intervalo(), gap.vueltasDoblado(),
 				fila.estado(), viejo, mejor != null && mejor.equals(mejorGlobal), ultima != null && ultima.equals(mejor),
 				auto.historial().ritmo().promedio(), auto.historial().version(), auto.carrera().velMaxima(),
-				ganadas(fila), paradas(auto));
+				ganadas(fila), paradas(auto),
+				auto.carrera().tiempoParada(), auto.carrera().vueltasDesdeParada(auto.historial().vueltasContadas()));
 	}
 
 	private static Integer mejor(Auto auto) {
@@ -252,7 +253,8 @@ public class Sala {
 				continue;
 			}
 			auto.actualizar(datos, timing.ts(), ahora);
-			auto.carrera().aplicar(datos, tipoConfirmado() == CARRERA);
+			auto.carrera().aplicar(datos, auto.historial().vueltasContadas(), timing.ts(), ahora,
+					tipoConfirmado() == CARRERA);
 			aplicado = true;
 		}
 		if (aplicado && tipoConfirmado() == CARRERA) {
