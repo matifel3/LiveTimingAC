@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 
 import { ServicioPreferencias } from './preferencias';
-import { TEXTOS } from './textos';
+import { textos } from './textos';
 
 /** Cómo se ve la página y cómo pasarla a otro dispositivo. */
 @Component({
@@ -11,7 +11,9 @@ import { TEXTOS } from './textos';
 })
 export class BarraOpciones {
   protected readonly preferencias = inject(ServicioPreferencias);
-  protected readonly textos = TEXTOS;
+  protected get textos() {
+    return textos();
+  }
 
   protected alternarTema(): void {
     this.preferencias.elegir('tema', this.preferencias.tema() === 'oscuro' ? 'claro' : 'oscuro');

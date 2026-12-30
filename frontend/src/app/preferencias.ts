@@ -1,5 +1,7 @@
 import { DestroyRef, Injectable, InjectionToken, computed, inject, signal } from '@angular/core';
 
+import { idioma as idiomaDeTextos } from './textos';
+
 /** Lo que se elige en este navegador para ver la página (RF-1 a RF-19 de la rama 19). */
 export type Tema = 'claro' | 'oscuro';
 export type Idioma = 'es' | 'en';
@@ -69,6 +71,7 @@ function leerGuardado(ventana: Ventana): Preferencias {
 function aplicar({ document }: Ventana, tema: Tema, idioma: Idioma): void {
   document.documentElement.dataset['tema'] = tema;
   document.documentElement.lang = idioma;
+  idiomaDeTextos.set(idioma);
 }
 
 /** Antes de arrancar Angular, para que la página no se dibuje con otro tema. */

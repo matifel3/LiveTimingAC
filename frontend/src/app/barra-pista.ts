@@ -2,7 +2,7 @@ import { Component, computed, inject, input, output } from '@angular/core';
 
 import { AutoEstado } from './estado-sala';
 import { ServicioSeguimiento } from './servicio-seguimiento';
-import { TEXTOS } from './textos';
+import { textos } from './textos';
 
 /** La vuelta en una línea, de meta a meta, con cada auto según la parte que lleva recorrida. */
 @Component({
@@ -17,7 +17,9 @@ export class BarraPista {
   readonly abrir = output<AutoEstado>();
 
   protected readonly seguimiento = inject(ServicioSeguimiento);
-  protected readonly textos = TEXTOS;
+  protected get textos() {
+    return textos();
+  }
 
   /** Lo último se dibuja arriba: el seguido y, antes, los mejor ubicados. */
   protected readonly autos = computed(() => {

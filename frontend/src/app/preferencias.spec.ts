@@ -9,6 +9,7 @@ import {
   leerPreferencias,
   temaVigente,
 } from './preferencias';
+import { idioma } from './textos';
 import { ventanaFalsa } from './ventana-falsa';
 
 describe('Preferencias: reglas', () => {
@@ -45,6 +46,8 @@ describe('Preferencias: reglas', () => {
 });
 
 describe('Preferencias: servicio', () => {
+  afterEach(() => idioma.set('es'));
+
   function abrir(opciones: Parameters<typeof ventanaFalsa>[0] = {}) {
     const falsa = ventanaFalsa(opciones);
     TestBed.configureTestingModule({ providers: [{ provide: VENTANA, useValue: falsa.ventana }] });

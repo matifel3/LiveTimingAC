@@ -3,7 +3,7 @@ import { Component, computed, inject } from '@angular/core';
 import { Evento } from './eventos';
 import { formatearHora, formatearTiempo } from './formatos';
 import { ServicioSeguimiento } from './servicio-seguimiento';
-import { TEXTOS } from './textos';
+import { textos } from './textos';
 
 /** Los eventos de la sala, del más nuevo al más viejo. */
 @Component({
@@ -14,7 +14,9 @@ import { TEXTOS } from './textos';
 export class Feed {
   private readonly seguimiento = inject(ServicioSeguimiento);
 
-  protected readonly textos = TEXTOS;
+  protected get textos() {
+    return textos();
+  }
   protected readonly lineas = computed(() => {
     const seguido = this.seguimiento.seguido();
     const nombre = this.seguimiento.nombre();
@@ -31,12 +33,12 @@ export class Feed {
     switch (tipo) {
       case 'mejor_sala':
       case 'mejor_personal':
-        return TEXTOS.feed[tipo](formatearTiempo(tiempo!));
+        return textos().feed[tipo](formatearTiempo(tiempo!));
       case 'gana':
       case 'pierde':
-        return TEXTOS.feed[tipo](posicion!);
+        return textos().feed[tipo](posicion!);
       default:
-        return TEXTOS.feed[tipo];
+        return textos().feed[tipo];
     }
   }
 }

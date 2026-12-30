@@ -12,7 +12,7 @@ import { Descarga } from './descarga';
 import { PanelPiloto } from './panel-piloto';
 import { ServicioSala } from './servicio-sala';
 import { ServicioSeguimiento } from './servicio-seguimiento';
-import { TEXTOS } from './textos';
+import { textos } from './textos';
 
 const CODIGO = /^[0-9a-f]{16}$/;
 
@@ -31,7 +31,9 @@ export class PantallaSala {
   protected readonly codigoValido = computed(() => CODIGO.test(this.codigo() ?? ''));
   protected readonly servicio = inject(ServicioSala);
   protected readonly seguimiento = inject(ServicioSeguimiento);
-  protected readonly textos = TEXTOS;
+  protected get textos() {
+    return textos();
+  }
   protected readonly tiempo = formatearTiempo;
   protected readonly gap = formatearGap;
   protected readonly ganadas = formatearGanadas;
@@ -96,8 +98,8 @@ export class PantallaSala {
 
   protected estadoDeLaSala(sala: EstadoSala): string {
     if (sala.estado === 'sin_datos') {
-      return TEXTOS.sinDatos(Math.floor((sala.sinDatosMs ?? 0) / 1000));
+      return textos().sinDatos(Math.floor((sala.sinDatosMs ?? 0) / 1000));
     }
-    return sala.estado === 'activa' ? TEXTOS.activa : TEXTOS.finalizada;
+    return sala.estado === 'activa' ? textos().activa : textos().finalizada;
   }
 }

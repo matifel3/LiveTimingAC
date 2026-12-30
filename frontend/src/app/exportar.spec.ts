@@ -38,6 +38,7 @@ describe('exportar', () => {
     idioma.set('en');
 
     expect([armarCsv(sala(), hoy), nombreArchivo(sala(), hoy, 'csv')]).toEqual(enEspanol);
+    idioma.set('es');
   });
 
   it('el CSV empieza con BOM, separa con punto y coma y termina las líneas con CRLF', () => {
