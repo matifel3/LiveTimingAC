@@ -1,0 +1,175 @@
+package ac.livetiming.salas;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import java.net.InetSocketAddress;
+import java.time.Duration;
+import java.time.Instant;
+import java.util.Arrays;
+import java.util.List;
+
+import org.junit.jupiter.api.Test;
+
+import ac.livetiming.publicacion.AutoEstado;
+import ac.livetiming.recepcion.AutoSesion;
+import ac.livetiming.recepcion.AutoTiming;
+import ac.livetiming.recepcion.PaqueteSesion;
+import ac.livetiming.recepcion.PaqueteTiming;
+import ac.livetiming.soporte.ContadoresDiagnostico;
+import ac.livetiming.soporte.RelojFalso;
+
+/** Largada, paradas, velocidad máxima y posible incidente (RB-24 a RB-26), vistos en la foto. */
+class DatosCarreraTest {
+
+	private static final String CLAVE = "0123456789abcdeffedcba9876543210";
+	private static final InetSocketAddress ORIGEN = new InetSocketAddress("203.0.113.7", 50000);
+	private static final int PRACTICA = 0;
+	private static final int CARRERA = 2;
+
+	private final RelojFalso reloj = new RelojFalso(Instant.parse("2026-01-01T00:00:00Z"));
+	private final RegistroSalas registro = new RegistroSalas(new ContadoresDiagnostico(), reloj);
+	private String emisor = "aaaaaaaa";
+	private long seq;
+	/** El {@code ts} de la app avanza junto con el reloj. */
+	private long ts = 1000;
+
+	// ---------- velocidad máxima (RB-25) ----------
+
+	@Test
+	void guardaLaVelocidadMaximaEnCualquierSesion() {
+		for (int tipo : new int[] { PRACTICA, 1, CARRERA }) {
+			sesion(tipo, "Ana");
+			timing(auto(0).vel(180.0));
+			timing(auto(0).vel(247.6));
+			timing(auto(0).vel(90.0));
+
+			assertThat(foto(0).velMaxima()).as("tipo %d", tipo).isEqualTo(248);
+		}
+	}
+
+	@Test
+	void sinVelocidadNoHayMaxima() {
+		sesion(CARRERA, "Ana");
+		assertThat(foto(0).velMaxima()).as("sin timing").isNull();
+
+		timing(auto(0).vel(null));
+		assertThat(foto(0).velMaxima()).isNull();
+
+		timing(auto(0).vel(0.0));
+		timing(auto(0).vel(null));
+		assertThat(foto(0).velMaxima()).as("0 es un dato").isZero();
+	}
+
+	// ---------- borrado ----------
+
+	@Test
+	void elCambioDePilotoBorraSusDatos() {
+		sesion(CARRERA, "Ana", "Beto");
+		timing(auto(0).vel(200.0), auto(1).vel(210.0));
+
+		sesion(CARRERA, "Otro", "Beto");
+
+		assertThat(foto(0).velMaxima()).isNull();
+		assertThat(foto(1).velMaxima()).isEqualTo(210);
+	}
+
+	@Test
+	void elNombreVacioNoBorra() {
+		sesion(CARRERA, "Ana");
+		timing(auto(0).vel(200.0));
+
+		sesion(CARRERA, "");
+		sesion(CARRERA, "Ana");
+
+		assertThat(foto(0).velMaxima()).isEqualTo(200);
+	}
+
+	@Test
+	void laBajaDeVueltasBorraParadasYMaxima() {
+		sesion(CARRERA, "Ana");
+		timing(auto(0).vueltas(5).vel(250.0));
+
+		timing(auto(0).vueltas(0).vel(50.0));
+		assertThat(foto(0).velMaxima()).as("una baja suelta no borra").isEqualTo(250);
+		timing(auto(0).vueltas(0).vel(60.0));
+
+		assertThat(foto(0).velMaxima()).isEqualTo(60);
+	}
+
+	// ---------- ayudas ----------
+
+	private AutoEstado foto(int i) {
+		return registro.porClave(CLAVE).orElseThrow().foto(reloj.instant()).autos().stream()
+				.filter(auto -> auto.i() == i).findFirst().orElseThrow();
+	}
+
+	private void avanzar(long ms) {
+		reloj.avanzar(Duration.ofMillis(ms));
+		ts += ms;
+	}
+
+	/** Cada nombre es un auto, desde el 0. */
+	private void sesion(int tipo, String... pilotos) {
+		AutoSesion[] autos = new AutoSesion[pilotos.length];
+		for (int i = 0; i < pilotos.length; i++) {
+			autos[i] = new AutoSesion(i, pilotos[i], "tcr", "");
+		}
+		registro.aplicar(new PaqueteRecibido(new PaqueteSesion(CLAVE, emisor, ++seq, null, null, "monza", "gp", tipo,
+				"", Arrays.asList(autos)), ORIGEN));
+	}
+
+	/** Llega medio segundo después que el anterior. */
+	private void timing(Datos... autos) {
+		avanzar(500);
+		registro.aplicar(new PaqueteRecibido(new PaqueteTiming(CLAVE, emisor, ++seq, null, null, ts,
+				List.of(autos).stream().map(Datos::armar).toList()), ORIGEN));
+	}
+
+	/** En pista, a 100 km/h, en la vuelta 0 y en el puesto {@code i + 1}. */
+	private static Datos auto(int i) {
+		return new Datos(i);
+	}
+
+	private static final class Datos {
+		private final int i;
+		private Integer puesto;
+		private Integer vueltas = 0;
+		private Double vel = 100.0;
+		private Boolean boxes = false;
+		private Boolean conectado = true;
+
+		Datos(int i) {
+			this.i = i;
+			this.puesto = i + 1;
+		}
+
+		Datos puesto(int valor) {
+			puesto = valor;
+			return this;
+		}
+
+		Datos vueltas(int valor) {
+			vueltas = valor;
+			return this;
+		}
+
+		Datos vel(Double valor) {
+			vel = valor;
+			return this;
+		}
+
+		Datos boxes(Boolean valor) {
+			boxes = valor;
+			return this;
+		}
+
+		Datos desconectado() {
+			conectado = false;
+			return this;
+		}
+
+		AutoTiming armar() {
+			return new AutoTiming(i, puesto, puesto, vueltas, 0.5, 0.0, 0.0, vel, 1000, 0, 0, boxes, conectado);
+		}
+	}
+}

@@ -26,7 +26,7 @@ class EstadoSalaTest {
 				"layout", "tipo", "reinicios", "autos");
 		assertThat(sala.get("autos").get(0).propertyNames()).containsExactlyInAnyOrder("i", "posicion", "piloto",
 				"auto", "vueltas", "ultima", "mejor", "gapLider", "intervalo", "vueltasDoblado", "estado", "viejo",
-				"mejorGlobal", "mejorPersonal", "ritmo", "versionVueltas");
+				"mejorGlobal", "mejorPersonal", "ritmo", "versionVueltas", "velMaxima");
 		assertThat(sala.get("layout").isNull()).as("sin dato va como null, no se omite").isTrue();
 		assertThat(sala.get("autos").get(0).get("gapLider").isNull()).isTrue();
 		assertThat(Stream.of(EstadoSala.Estado.values()).map(e -> json.valueToTree(e).asString()))
@@ -68,6 +68,6 @@ class EstadoSalaTest {
 
 	private static AutoEstado auto() {
 		return new AutoEstado(0, 1, "Ana", "tcr", 3, 90_000, 89_500, null, null, null, EstadoAuto.EN_PISTA, false,
-				true, false, 90_000, 1);
+				true, false, 90_000, 1, 247);
 	}
 }

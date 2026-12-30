@@ -15,7 +15,7 @@ Cada tarea es de menos de 30 minutos. Se tilda cuando se cumple su línea «Hech
 
 ## Backend
 
-- [ ] **T-143** `DatosCarrera` con la velocidad máxima, conectada a `Auto` y `Sala`, y el campo `velMaxima` en la foto.
+- [x] **T-143** `DatosCarrera` con la velocidad máxima, conectada a `Auto` y `Sala`, y el campo `velMaxima` en la foto.
   *Cubre:* RF-13, RF-14, RF-30, RF-31. *Hecho cuando:* pasan `guardaLaVelocidadMaximaEnCualquierSesion`, `sinVelocidadNoHayMaxima`, `elCambioDePilotoBorraSusDatos`, `elNombreVacioNoBorra` y un test de que una baja confirmada de `vueltas` borra la máxima.
 - [ ] **T-144** Parrilla y largada en `Sala`, con el puesto de cada auto y el campo `ganadas`.
   *Cubre:* RF-1, RF-3, RF-4. *Hecho cuando:* pasan `cuentaLasPosicionesGanadasYPerdidas`, `sinLargadaVistaNoHayGanadas`, `antesDeLargarNoHayGanadas`, `elQueEntraDespuesNoTienePuesto`, `unDesconectadoNoTieneGanadas`, `a10KmhExactosHayLargada` y `sinVelocidadNoHayParrilla`.

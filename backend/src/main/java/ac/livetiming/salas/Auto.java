@@ -19,6 +19,7 @@ class Auto {
 	/** Último piloto no vacío, para saber si cambió (RB-09). */
 	private String ultimoNombre;
 	private final HistorialVueltas historial = new HistorialVueltas();
+	private final DatosCarrera carrera = new DatosCarrera();
 	/** Último cruce de cada borde y el de la vuelta anterior (RB-14). */
 	private final Cruce[] cruces = new Cruce[MINI_SECTORES];
 	private final Cruce[] crucesAnteriores = new Cruce[MINI_SECTORES];
@@ -46,6 +47,7 @@ class Auto {
 			if (ultimoNombre != null && !ultimoNombre.equals(piloto)) {
 				historial.reiniciar();
 				borrarCruces();
+				carrera.borrar();
 				ultimoMejor = null;
 				horaDelMejor = null;
 				// Lo que llegó era del piloto anterior.
@@ -64,6 +66,7 @@ class Auto {
 		actualizadoEn = ahora;
 		if (historial.aplicar(datos.vueltas(), datos.ultima(), datos.boxes(), ts, ahora)) {
 			borrarCruces();
+			carrera.borrarParadasYMaxima();
 		}
 		// Una baja sin confirmar puede ser un dato suelto: tampoco cuenta para los cruces (RB-14).
 		Integer contadas = historial.vueltasContadas();
@@ -95,6 +98,10 @@ class Auto {
 
 	HistorialVueltas historial() {
 		return historial;
+	}
+
+	DatosCarrera carrera() {
+		return carrera;
 	}
 
 	Cruce[] cruces() {

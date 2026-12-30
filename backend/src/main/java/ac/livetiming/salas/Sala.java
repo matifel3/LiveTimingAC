@@ -169,7 +169,7 @@ public class Sala {
 		return new AutoEstado(auto.i(), fila.posicion(), fila.piloto(), auto.auto(),
 				datos == null ? null : datos.vueltas(), ultima, mejor, gap.gapLider(), gap.intervalo(), gap.vueltasDoblado(),
 				fila.estado(), viejo, mejor != null && mejor.equals(mejorGlobal), ultima != null && ultima.equals(mejor),
-				auto.historial().ritmo().promedio(), auto.historial().version());
+				auto.historial().ritmo().promedio(), auto.historial().version(), auto.carrera().velMaxima());
 	}
 
 	private static Integer mejor(Auto auto) {
@@ -247,6 +247,7 @@ public class Sala {
 				continue;
 			}
 			auto.actualizar(datos, timing.ts(), ahora);
+			auto.carrera().aplicar(datos);
 			aplicado = true;
 		}
 		return aplicado;
