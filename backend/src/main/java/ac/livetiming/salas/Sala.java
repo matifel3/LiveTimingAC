@@ -176,7 +176,7 @@ public class Sala {
 				auto.historial().ritmo().promedio(), auto.historial().version(), auto.carrera().velMaxima(),
 				ganadas(fila), paradas(auto),
 				auto.carrera().tiempoParada(), auto.carrera().vueltasDesdeParada(auto.historial().vueltasContadas()),
-				!viejo && auto.carrera().incidente());
+				!viejo && auto.carrera().incidente(), datos == null ? null : datos.spline());
 	}
 
 	private static Integer mejor(Auto auto) {
