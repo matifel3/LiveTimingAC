@@ -44,6 +44,8 @@ def main():
     p.add_argument('--tipo', type=int, default=2, help='0 practica, 1 qualy, 2 carrera')
     p.add_argument('--shm-congelada', type=float, default=0,
                    help='segundos iniciales en que packetId no avanza (datos viejos, tipo=-1)')
+    p.add_argument('--carrera', action='store_true',
+                   help='parrilla detenida, una parada, un drive-through y un auto detenido en pista')
     p.add_argument('--host', default=None)
     p.add_argument('--port', type=int, default=None)
     p.add_argument('--diagnostico', type=int, default=None)
@@ -55,7 +57,8 @@ def main():
                    help='donde guardar la clave; por defecto uno temporal, para no tocar el %%APPDATA%% real')
     a = p.parse_args()
 
-    ac.configurar(n_autos=a.autos, desconectados=a.desconectados, silencioso=a.silencioso)
+    ac.configurar(n_autos=a.autos, desconectados=a.desconectados, silencioso=a.silencioso,
+                  carrera=a.carrera)
     memoria = crear_memoria_compartida(a.tipo)
     paquete = 1
 

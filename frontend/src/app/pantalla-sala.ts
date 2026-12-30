@@ -1,7 +1,9 @@
 import { Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
 
 import { AutoEstado, EstadoSala } from './estado-sala';
-import { formatearGap, formatearTiempo } from './formatos';
+import { BarraPista } from './barra-pista';
+import { CARRERA } from './eventos';
+import { formatearGanadas, formatearGap, formatearTiempo } from './formatos';
 import { Feed } from './feed';
 import { FranjaSeguido } from './franja-seguido';
 import { MarcaVuelta } from './marcas-vuelta';
@@ -16,7 +18,7 @@ const CODIGO = /^[0-9a-f]{16}$/;
 /** La única pantalla: la sala de `/s/{código}`. Cualquier otra URL llega sin un código válido. */
 @Component({
   selector: 'app-pantalla-sala',
-  imports: [Descarga, Feed, FranjaSeguido, MarcaVuelta, PanelPiloto],
+  imports: [BarraPista, Descarga, Feed, FranjaSeguido, MarcaVuelta, PanelPiloto],
   providers: [ServicioSala, ServicioSeguimiento],
   templateUrl: './pantalla-sala.html',
   styleUrl: './pantalla-sala.css',
@@ -31,12 +33,20 @@ export class PantallaSala {
   protected readonly textos = TEXTOS;
   protected readonly tiempo = formatearTiempo;
   protected readonly gap = formatearGap;
+  protected readonly ganadas = formatearGanadas;
 
   /** La foto de una sala que existe; null mientras carga o con la sala inactiva. */
   protected readonly abierta = computed<EstadoSala | null>(() => {
     const foto = this.servicio.foto();
     return foto && foto.estado !== 'inactiva' ? foto : null;
   });
+
+  protected readonly enCarrera = computed(() => this.abierta()?.tipo === CARRERA);
+
+  /** Lo que se ve está pasando ahora. */
+  protected readonly enVivo = computed(
+    () => this.abierta()?.estado === 'activa' && this.servicio.problema() !== 'sin_conexion',
+  );
 
   protected readonly filas = computed(() =>
     [...(this.abierta()?.autos ?? [])].sort((a, b) => a.posicion - b.posicion),

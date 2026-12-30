@@ -26,6 +26,13 @@ export function auto(cambios: Partial<AutoEstado> = {}): AutoEstado {
     mejorPersonal: false,
     ritmo: 83000,
     versionVueltas: 1,
+    velMaxima: 247,
+    ganadas: 0,
+    paradas: 0,
+    tiempoParada: null,
+    vueltasDesdeParada: null,
+    incidente: false,
+    spline: 0.5,
     ...cambios,
   };
 }

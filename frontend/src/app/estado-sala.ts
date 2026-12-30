@@ -33,6 +33,18 @@ export interface AutoEstado {
   ritmo: number | null;
   /** Cambia cuando cambian las vueltas guardadas del auto. */
   versionVueltas: number;
+  /** La mayor velocidad que informó, en km/h. */
+  velMaxima: number | null;
+  /** Posiciones ganadas desde la largada; negativo si perdió. null si no se conoce su puesto. */
+  ganadas: number | null;
+  paradas: number | null;
+  /** De la última parada, en ms: el paso completo por boxes. */
+  tiempoParada: number | null;
+  vueltasDesdeParada: number | null;
+  /** Detenido en pista desde hace 5 s o más, en carrera. */
+  incidente: boolean;
+  /** Parte de la vuelta recorrida, de 0 a 1. */
+  spline: number | null;
 }
 
 /** De una sala que no existe solo llega el estado. */

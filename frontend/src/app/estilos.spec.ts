@@ -19,6 +19,7 @@ describe('pantalla-sala: estilos', () => {
   it('los rangos de ancho no dejan huecos para anchos fraccionarios', () => {
     expect(css.match(/@(media|container)[^{]*/g)!.map((m) => m.trim())).toEqual([
       '@media (width < 1000px)',
+      '@container (width < 1000px)',
       celular,
       intermedio,
     ]);
@@ -53,6 +54,11 @@ describe('pantalla-sala: estilos', () => {
 
   it('en celular los nombres usan todo el lugar de su celda', () => {
     expect(enCelular).toContain('.piloto, .auto { max-width: none; }');
+  });
+
+  it('en celular las paradas comparten la celda del auto', () => {
+    expect(enCelular).toContain('tr > :nth-child(11) { grid-area: coche;');
+    expect(base).toContain('.corta { display: none; }');
   });
 
   it('entre 600 y 999 px los nombres se cortan antes', () => {

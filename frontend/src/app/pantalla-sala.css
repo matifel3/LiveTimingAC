@@ -70,12 +70,36 @@ td {
 
 .posicion,
 .vueltas,
+.paradas,
 .ultima,
 .mejor,
 .ritmo,
 .gap,
 .intervalo {
   font-variant-numeric: tabular-nums;
+}
+
+.corta {
+  display: none;
+}
+
+.ganadas {
+  font-size: 0.8em;
+  white-space: nowrap;
+}
+
+/* Verde y rojo con contraste de 5:1 o más; la flecha dice lo mismo sin el color. */
+.gano {
+  color: #1a7a2e;
+}
+
+.perdio,
+.incidente {
+  color: #b3261e;
+}
+
+.atenuada .ganadas {
+  color: inherit;
 }
 
 /* Gris con contraste 7:1 sobre blanco. */
@@ -134,6 +158,17 @@ tbody tr {
   white-space: nowrap;
 }
 
+/* Con poco lugar, títulos de una letra. */
+@container (width < 1000px) {
+  .corta {
+    display: inline;
+  }
+
+  .larga {
+    display: none;
+  }
+}
+
 /* Celular: cada auto ocupa dos líneas, y el encabezado usa la misma disposición (RF-9). */
 @container (width < 600px) {
   table,
@@ -144,7 +179,7 @@ tbody tr {
 
   tr {
     display: grid;
-    grid-template-columns: 1.4rem minmax(0, 1fr) 4.3rem 4.8rem 3.4rem;
+    grid-template-columns: 1.7rem minmax(0, 1fr) 4.3rem 4.8rem 3.4rem;
     grid-template-areas:
       'posicion piloto ultima mejor  gap'
       'posicion coche  ritmo  estado intervalo';
@@ -173,11 +208,25 @@ tbody tr {
     padding-right: 1.9rem;
   }
 
+  /* Debajo del número, en la misma celda. */
+  .ganadas {
+    display: block;
+  }
+
   tr > :nth-child(1) { grid-area: posicion; }
   tr > :nth-child(2) { grid-area: piloto; }
   tr > :nth-child(3) { grid-area: coche; }
   /* Las vueltas son pocas cifras: comparten la celda del auto, a la derecha. */
   tr > :nth-child(4) { grid-area: coche; justify-self: end; margin-right: 0.4rem; }
+  /* Las paradas también, a la derecha de las vueltas. */
+  tr > :nth-child(11) { grid-area: coche; justify-self: end; margin-right: 0.4rem; }
+
+  .con-paradas .auto {
+    padding-right: 3.6rem;
+  }
+
+  .con-paradas tr > :nth-child(4) { margin-right: 2.2rem; }
+
   tr > :nth-child(5) { grid-area: ultima; }
   tr > :nth-child(6) { grid-area: mejor; }
   tr > :nth-child(7) { grid-area: ritmo; }
@@ -208,5 +257,12 @@ tbody tr {
 
   .auto {
     max-width: 8cqw;
+  }
+
+  /* Once columnas al costado del panel, a 1000 px. */
+  .con-paradas th,
+  .con-paradas td {
+    padding-inline: 0.15rem;
+    font-size: 0.8rem;
   }
 }

@@ -36,6 +36,7 @@ python tests/correr_app.py                 # terminal 2: corre el LiveTiming.py 
 python tests/correr_app.py --autos 20 --segundos 0 --velocidad 4 --silencioso   # simulador continuo
 python tests/correr_app.py --cambio 6      # simula un cambio de sesión a los 6 s
 python tests/correr_app.py --tipo 0        # 0 práctica, 1 qualy, 2 carrera (memoria compartida simulada, solo Windows)
+python tests/correr_app.py --carrera     # parrilla detenida, una parada, un drive-through y un auto detenido en pista
 python tests/listener.py --sin-ack         # prueba el estado "Sin conexion"
 python tests/listener.py --completo        # imprime el JSON completo
 ```

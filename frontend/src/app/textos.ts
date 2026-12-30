@@ -3,6 +3,8 @@ export const TEXTOS = {
   sinDato: '—',
   /** El piloto que se sigue. */
   marcaSeguido: '★',
+  /** Posiciones ganadas y perdidas desde la largada. */
+  ganadas: (n: number) => (n === 0 ? '=' : `${n > 0 ? '▲' : '▼'}${Math.abs(n)}`),
 
   linkInvalido: 'link inválido',
   cargando: 'cargando',
@@ -28,7 +30,11 @@ export const TEXTOS = {
     gapLider: 'Gap',
     intervalo: 'Intervalo',
     estado: 'Estado',
+    paradas: 'Paradas',
   },
+  /** Con poco lugar: los títulos y, pegada al número de paradas, la unidad. */
+  marcaVueltas: 'V',
+  marcaParadas: 'P',
   panel: {
     cerrar: 'Cerrar',
     seguir: 'Seguir',
@@ -40,6 +46,11 @@ export const TEXTOS = {
     sinVueltas: 'sin vueltas todavía',
     comparar: 'Comparar con',
     nadie: 'nadie',
+    velMaxima: 'Velocidad máxima',
+    kmh: (velocidad: number) => `${velocidad} km/h`,
+    ultimaParada: 'Última parada',
+    segundos: (segundos: string) => `${segundos} s`,
+    vueltasDesdeParada: 'Vueltas desde la parada',
   },
   seguido: {
     puesto: (posicion: number) => `${posicion}.º`,
@@ -56,6 +67,7 @@ export const TEXTOS = {
     mejor_personal: (tiempo: string) => `mejoró su vuelta ${tiempo}`,
     boxes: 'entra a boxes',
     desconexion: 'se desconectó',
+    incidente: 'posible incidente',
     gana: (posicion: number) => `pasa al ${posicion}.º`,
     pierde: (posicion: number) => `cae al ${posicion}.º`,
   },
@@ -83,6 +95,9 @@ export const TEXTOS = {
     sinPista: 'sala',
     sinTipo: 'sesion',
   },
+  /** Detenido en pista, en carrera. El selector evita que se dibuje como emoji. */
+  marcaIncidente: '⚠\uFE0E',
+  incidente: 'Posible incidente',
   estadosAuto: { en_pista: 'En pista', boxes: 'Boxes', desconectado: 'Desconectado' },
   vueltasDoblado: (vueltas: number) => `+${vueltas} ${vueltas === 1 ? 'vuelta' : 'vueltas'}`,
 };
