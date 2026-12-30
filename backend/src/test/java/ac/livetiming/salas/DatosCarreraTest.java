@@ -7,6 +7,7 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.Arrays;
 import java.util.List;
+import java.util.stream.IntStream;
 
 import org.junit.jupiter.api.Test;
 
@@ -60,6 +61,104 @@ class DatosCarreraTest {
 		assertThat(foto(0).velMaxima()).as("0 es un dato").isZero();
 	}
 
+	// ---------- largada (RB-24) ----------
+
+	@Test
+	void cuentaLasPosicionesGanadasYPerdidas() {
+		sesion(CARRERA, "Ana", "Beto", "Ciro");
+		parrilla(3);
+		timing(auto(0), auto(1), auto(2));
+		assertThat(ganadas(3)).containsExactly(0, 0, 0);
+
+		timing(auto(0).puesto(2), auto(1).puesto(3), auto(2).puesto(1));
+
+		assertThat(ganadas(3)).containsExactly(-1, -1, 2);
+	}
+
+	@Test
+	void sinLargadaVistaNoHayGanadas() {
+		sesion(CARRERA, "Ana", "Beto");
+		timing(auto(0).vueltas(4), auto(1).vueltas(4));
+		timing(auto(0).vueltas(4).puesto(2), auto(1).vueltas(4).puesto(1));
+
+		assertThat(ganadas(2)).containsOnlyNulls();
+	}
+
+	@Test
+	void antesDeLargarNoHayGanadas() {
+		sesion(CARRERA, "Ana", "Beto");
+		parrilla(2);
+
+		assertThat(ganadas(2)).containsOnlyNulls();
+	}
+
+	@Test
+	void enPracticaNoHayGanadas() {
+		sesion(PRACTICA, "Ana", "Beto");
+		parrilla(2);
+		timing(auto(0), auto(1));
+
+		assertThat(ganadas(2)).containsOnlyNulls();
+	}
+
+	@Test
+	void elQueEntraDespuesNoTienePuesto() {
+		sesion(CARRERA, "Ana", "Beto");
+		parrilla(2);
+		timing(auto(0), auto(1));
+
+		sesion(CARRERA, "Ana", "Beto", "Ciro");
+		timing(auto(0), auto(1), auto(2));
+
+		assertThat(ganadas(3)).containsExactly(0, 0, null);
+	}
+
+	@Test
+	void unDesconectadoNoTieneGanadasYElDeAtrasGanaUna() {
+		sesion(CARRERA, "Ana", "Beto");
+		parrilla(2);
+
+		timing(auto(0).desconectado(), auto(1));
+
+		assertThat(ganadas(2)).containsExactly(null, 1);
+	}
+
+	@Test
+	void a10KmhExactosHayLargada() {
+		sesion(CARRERA, "Ana", "Beto");
+		parrilla(2);
+		timing(auto(0).vel(9.9), auto(1).vel(0.0));
+		assertThat(ganadas(2)).as("a menos de 10 sigue la parrilla").containsOnlyNulls();
+
+		timing(auto(0).vel(10.0), auto(1).vel(0.0));
+
+		assertThat(ganadas(2)).containsExactly(0, 0);
+	}
+
+	@Test
+	void sinVelocidadNoHayParrilla() {
+		sesion(CARRERA, "Ana", "Beto");
+		timing(auto(0).vel(0.0), auto(1).vel(null));
+		timing(auto(0), auto(1));
+
+		assertThat(ganadas(2)).containsOnlyNulls();
+	}
+
+	@Test
+	void sinDatosDeUnoNoHayParrillaPeroSeConservaLaAnterior() {
+		sesion(CARRERA, "Ana", "Beto");
+		timing(auto(0).vel(0.0));
+		timing(auto(0));
+		assertThat(ganadas(2)).as("de Beto no llegó nada").containsOnlyNulls();
+
+		timing(auto(0).vel(0.0), auto(1).vel(0.0));
+		sesion(CARRERA, "Ana", "Beto", "Ciro");
+		timing(auto(0).vel(0.0), auto(1).vel(0.0));
+		timing(auto(0), auto(1), auto(2));
+
+		assertThat(ganadas(3)).containsExactly(0, 0, null);
+	}
+
 	// ---------- borrado ----------
 
 	@Test
@@ -101,6 +200,16 @@ class DatosCarreraTest {
 	private AutoEstado foto(int i) {
 		return registro.porClave(CLAVE).orElseThrow().foto(reloj.instant()).autos().stream()
 				.filter(auto -> auto.i() == i).findFirst().orElseThrow();
+	}
+
+	/** De los autos 0 a n - 1, en ese orden. */
+	private List<Integer> ganadas(int n) {
+		return IntStream.range(0, n).mapToObj(i -> foto(i).ganadas()).toList();
+	}
+
+	/** Todos detenidos, cada uno en el puesto de su número. */
+	private void parrilla(int n) {
+		timing(IntStream.range(0, n).mapToObj(i -> auto(i).vel(0.0)).toArray(Datos[]::new));
 	}
 
 	private void avanzar(long ms) {

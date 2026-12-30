@@ -34,6 +34,7 @@ public class Sala {
 	private static final Duration FINALIZADA_DESDE = Duration.ofMinutes(2);
 	/** Un auto sin actualizar hace más que esto es dato viejo (RB-15). */
 	private static final Duration DATO_VIEJO = Duration.ofMillis(1500);
+	private static final int CARRERA = 2;
 
 	private final String clave;
 	private final String codigo;
@@ -59,6 +60,9 @@ public class Sala {
 	private boolean pausada;
 	/** Cuántas veces se borró el plantel, para que la página sepa que las vueltas ya no son las mismas. */
 	private int reinicios;
+	/** Hubo una parrilla formada y todavía nadie se movió (RB-24). */
+	private boolean hayParrilla;
+	private boolean largadaVista;
 	/** Emisor del último paquete aceptado. */
 	private String emisorActivo;
 	private Instant ultimoPaqueteEmisorEn;
@@ -159,7 +163,7 @@ public class Sala {
 	}
 
 	/** Las vueltas y los tiempos son los del juego; un tiempo 0 es «sin tiempo». */
-	private static AutoEstado enLaFoto(Fila fila, Gap gap, Integer mejorGlobal, Instant ahora) {
+	private AutoEstado enLaFoto(Fila fila, Gap gap, Integer mejorGlobal, Instant ahora) {
 		Auto auto = fila.auto();
 		AutoTiming datos = auto.ultimoTiming();
 		boolean viejo = auto.actualizadoEn() == null
@@ -169,7 +173,8 @@ public class Sala {
 		return new AutoEstado(auto.i(), fila.posicion(), fila.piloto(), auto.auto(),
 				datos == null ? null : datos.vueltas(), ultima, mejor, gap.gapLider(), gap.intervalo(), gap.vueltasDoblado(),
 				fila.estado(), viejo, mejor != null && mejor.equals(mejorGlobal), ultima != null && ultima.equals(mejor),
-				auto.historial().ritmo().promedio(), auto.historial().version(), auto.carrera().velMaxima());
+				auto.historial().ritmo().promedio(), auto.historial().version(), auto.carrera().velMaxima(),
+				ganadas(fila));
 	}
 
 	private static Integer mejor(Auto auto) {
@@ -250,7 +255,37 @@ public class Sala {
 			auto.carrera().aplicar(datos);
 			aplicado = true;
 		}
+		if (aplicado && tipoConfirmado() == CARRERA) {
+			evaluarLargada();
+		}
 		return aplicado;
+	}
+
+	/**
+	 * Guarda los puestos mientras la parrilla está formada: todos los conectados con datos, sin vueltas y
+	 * detenidos. Larga cuando uno se mueve (RB-24).
+	 */
+	private void evaluarLargada() {
+		List<Fila> conectados = Clasificador.clasificar(this).stream()
+				.filter(fila -> fila.estado() != EstadoAuto.DESCONECTADO).toList();
+		boolean formada = !conectados.isEmpty() && conectados.stream().map(fila -> fila.auto().ultimoTiming())
+				.allMatch(datos -> datos != null && Integer.valueOf(0).equals(datos.vueltas()) && DatosCarrera.detenido(datos));
+		if (formada && !largadaVista) {
+			plantel.values().forEach(auto -> auto.carrera().enParrilla(null));
+			conectados.forEach(fila -> fila.auto().carrera().enParrilla(fila.posicion()));
+			hayParrilla = true;
+		} else if (hayParrilla && conectados.stream().map(fila -> fila.auto().ultimoTiming())
+				.anyMatch(datos -> datos != null && DatosCarrera.enMovimiento(datos))) {
+			largadaVista = true;
+			hayParrilla = false;
+		}
+	}
+
+	/** Puesto de largada menos posición actual; null si no se conoce o está desconectado (RB-24). */
+	private Integer ganadas(Fila fila) {
+		Integer puesto = fila.auto().carrera().puesto();
+		return !largadaVista || puesto == null || fila.estado() == EstadoAuto.DESCONECTADO ? null
+				: (Integer) (puesto - fila.posicion());
 	}
 
 	/** Borra plantel, historial y cruces; conserva código y clave (RB-10). */
