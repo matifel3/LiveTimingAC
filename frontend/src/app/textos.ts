@@ -45,6 +45,11 @@ export const TEXTOS = {
     sinVueltas: 'sin vueltas todavía',
     comparar: 'Comparar con',
     nadie: 'nadie',
+    velMaxima: 'Velocidad máxima',
+    kmh: (velocidad: number) => `${velocidad} km/h`,
+    ultimaParada: 'Última parada',
+    segundos: (segundos: string) => `${segundos} s`,
+    vueltasDesdeParada: 'Vueltas desde la parada',
   },
   seguido: {
     puesto: (posicion: number) => `${posicion}.º`,

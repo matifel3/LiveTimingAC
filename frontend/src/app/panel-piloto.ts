@@ -1,7 +1,8 @@
 import { Component, computed, effect, inject, input, output, signal, untracked } from '@angular/core';
 
 import { AutoEstado, EstadoSala } from './estado-sala';
-import { formatearTiempo } from './formatos';
+import { CARRERA } from './eventos';
+import { formatearCambio, formatearTiempo } from './formatos';
 import { FranjaSeguido } from './franja-seguido';
 import { GraficoRitmo } from './grafico-ritmo';
 import { ServicioSeguimiento } from './servicio-seguimiento';
@@ -34,6 +35,22 @@ export class PanelPiloto {
   protected readonly seguido = computed(() => this.seguimiento.seguido() === this.fila().i);
   protected readonly textos = TEXTOS;
   protected readonly tiempo = formatearTiempo;
+
+  /** La máxima de la sesión y, en carrera, la última parada. */
+  protected readonly datos = computed(() => {
+    const { velMaxima, tiempoParada, vueltasDesdeParada } = this.fila();
+    const { panel, sinDato } = TEXTOS;
+    const maxima = [panel.velMaxima, velMaxima === null ? sinDato : panel.kmh(velMaxima)];
+    if (this.sala().tipo !== CARRERA) {
+      return [maxima];
+    }
+    const parada = tiempoParada === null ? sinDato : panel.segundos(formatearCambio(tiempoParada));
+    return [
+      maxima,
+      [panel.ultimaParada, parada],
+      [panel.vueltasDesdeParada, vueltasDesdeParada ?? sinDato],
+    ];
+  });
 
   /** Sin entrada en la respuesta, el auto no tiene vueltas guardadas. */
   private readonly historial = computed(() =>

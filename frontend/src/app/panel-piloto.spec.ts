@@ -52,6 +52,25 @@ describe('panel-piloto', () => {
     return { ...pantalla, rest, tocar, responder };
   }
 
+  it.each([
+    [2, ['Velocidad máxima 248 km/h', 'Última parada 32.4 s', 'Vueltas desde la parada 0']],
+    [0, ['Velocidad máxima 248 km/h']],
+  ])('con tipo %i muestra %j', async (tipo, esperado) => {
+    const autos = [auto({ velMaxima: 248, tiempoParada: 32400, vueltasDesdeParada: 0 })];
+    const { dom, texto, actualizar } = await mostrar(sala({ tipo, autos }));
+    dom.querySelector<HTMLElement>('tbody tr')!.click();
+    actualizar();
+
+    expect(texto('app-panel-piloto .datos div')).toEqual(esperado);
+  });
+
+  it('la velocidad y la parada sin dato son —', async () => {
+    const { tocar, texto } = await abrir([auto({ velMaxima: null })]);
+    tocar('tbody tr');
+
+    expect(texto('app-panel-piloto dd')).toEqual(['—', '—', '—']);
+  });
+
   it('no hay panel ni pedido de vueltas hasta tocar una fila', async () => {
     const { dom, rest } = await abrir();
 

@@ -40,7 +40,7 @@ Cada tarea es de menos de 30 minutos. Se tilda cuando se cumple su línea «Hech
   *Cubre:* RF-15, RF-17, RF-19. *Hecho cuando:* `tabla.spec.ts` prueba la marca con el texto, que se quita con la foto siguiente y que sin conexión no se muestra.
 - [x] **T-153** Evento de posible incidente en el feed.
   *Cubre:* RF-20. *Hecho cuando:* `eventos.spec.ts` prueba que sale una sola vez al empezar y nunca en la primera foto, y `feed.spec.ts`, su texto y el resaltado del seguido.
-- [ ] **T-154** Velocidad máxima, última parada y vueltas desde entonces en el panel.
+- [x] **T-154** Velocidad máxima, última parada y vueltas desde entonces en el panel.
   *Cubre:* RF-9, RF-11 a RF-14. *Hecho cuando:* `panel-piloto.spec.ts` prueba los tres datos en carrera, solo la velocidad en práctica y `—` en cada uno.
 - [ ] **T-155** `barra-pista`: qué autos van, dónde y en qué orden se superponen.
   *Cubre:* RF-21 a RF-25, RF-29. *Hecho cuando:* `barra-pista.spec.ts` prueba el lugar con `spline` 0, 0,5 y 1; que faltan los que están en boxes, desconectados o sin `spline`; el orden con el seguido arriba y su `★`; y la barra vacía.

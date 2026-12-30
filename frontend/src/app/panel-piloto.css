@@ -62,6 +62,20 @@ h2 {
   font-size: 1.1rem;
 }
 
+.datos {
+  margin: 0.5rem 0;
+}
+
+.datos div {
+  display: flex;
+  gap: 0.5rem;
+}
+
+dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
 .comparar {
   display: flex;
   align-items: center;
