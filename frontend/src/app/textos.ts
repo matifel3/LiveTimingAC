@@ -17,6 +17,10 @@ export const TEXTOS = {
   finalizada: 'Finalizada',
   sinDatos: (segundos: number) => `sin datos hace ${segundos} s`,
 
+  opciones: {
+    oscuro: 'Oscuro',
+  },
+
   tipos: { [-1]: '—', 0: 'Práctica', 1: 'Qualy', 2: 'Carrera' } as Record<number, string>,
 
   columnas: {

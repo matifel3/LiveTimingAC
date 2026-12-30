@@ -31,7 +31,8 @@ describe('pantalla-sala: estilos', () => {
 
   it('a pantalla completa, la tabla tapada no recibe el teclado', () => {
     expect(base).toContain(
-      '@media (width < 1000px) { .sala:has(+ app-panel-piloto) { visibility: hidden; } }',
+      '@media (width < 1000px) { .sala:has(+ app-panel-piloto) { visibility: hidden; } ' +
+        'app-barra-opciones:has(~ .disposicion > app-panel-piloto) { visibility: hidden; } }',
     );
   });
 

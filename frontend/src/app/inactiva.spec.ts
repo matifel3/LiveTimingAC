@@ -1,11 +1,11 @@
-import { mostrar, sala } from './pantalla-falsa';
+import { mostrar, sala, textoSinBarra } from './pantalla-falsa';
 import { TEXTOS } from './textos';
 
 describe('pantalla-sala: sala inactiva', () => {
   it('muestra el aviso y no la tabla', async () => {
     const { dom } = await mostrar({ estado: 'inactiva' });
 
-    expect(dom.textContent!.trim()).toBe(TEXTOS.salaInactiva);
+    expect(textoSinBarra(dom)).toBe(TEXTOS.salaInactiva);
     expect(dom.querySelector('table')).toBeNull();
   });
 
@@ -27,6 +27,6 @@ describe('pantalla-sala: sala inactiva', () => {
     stomp.clientes[0].rechazar('sala_llena');
     actualizar();
 
-    expect(dom.textContent!.trim()).toBe(TEXTOS.salaLlena);
+    expect(textoSinBarra(dom)).toBe(TEXTOS.salaLlena);
   });
 });

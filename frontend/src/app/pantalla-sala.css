@@ -54,6 +54,10 @@ h1,
   .sala:has(+ app-panel-piloto) {
     visibility: hidden;
   }
+
+  app-barra-opciones:has(~ .disposicion > app-panel-piloto) {
+    visibility: hidden;
+  }
 }
 
 table {

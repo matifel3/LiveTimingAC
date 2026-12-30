@@ -1,0 +1,8 @@
+<button
+  type="button"
+  class="tema"
+  [attr.aria-pressed]="preferencias.tema() === 'oscuro'"
+  (click)="alternarTema()"
+>
+  {{ textos.opciones.oscuro }}
+</button>
