@@ -40,7 +40,7 @@ El objetivo es que cada quien la vea cómodo en su pantalla y en su idioma, y pu
 
 - RF-4: EL SISTEMA ofrece un botón para pasar de la vista normal a la compacta y volver, en celular y en PC, y arranca en la normal.
 - RF-5: CUANDO el usuario cambia de vista, EL SISTEMA la aplica sin recargar y la recuerda en ese navegador.
-- RF-6: MIENTRAS la vista es compacta, EL SISTEMA conserva en cada fila las marcas de estado que tiene la normal (mejor vuelta, desconectado, dato viejo, seguido e incidente) y permite abrir el panel del piloto.
+- RF-6: MIENTRAS la vista es compacta, EL SISTEMA conserva en cada fila las marcas de estado que tiene la normal (mejor vuelta, boxes, desconectado, dato viejo, seguido e incidente) y permite abrir el panel del piloto.
 - RF-7: MIENTRAS la vista es compacta, EL SISTEMA no cambia las demás partes de la página.
 - RF-8: DONDE el navegador permite poner la página en pantalla completa, EL SISTEMA ofrece un botón para entrar y salir. Donde no lo permite, no muestra el botón.
 - RF-9: CUANDO se sale de la pantalla completa por cualquier medio, EL SISTEMA muestra el botón en su estado correcto.

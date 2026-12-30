@@ -104,7 +104,7 @@ copiar(): navigator.clipboard.writeText(link)
 
 - **Barra** (arriba de todo, a la derecha): «Oscuro», «Compacta», «Pantalla completa» (con `aria-pressed`), «English» o «Español», y «Compartir». Pasa a dos líneas si no entra. Con link inválido quedan solo tema, idioma y pantalla completa.
 - **Vista compacta:** se ocultan auto, vueltas, ritmo, intervalo, estado, paradas y las posiciones ganadas. Filas de menos alto. En celular, una línea por auto: posición, piloto, última, mejor y gap.
-- **Marcas en compacta** (RF-6): las de mejor vuelta, seguido, dato viejo y fila atenuada ya están en celdas o filas que quedan. Junto al nombre se suman `⚠` para incidente y `✕` para desconectado, cada una con su texto para lectores de pantalla. Boxes no se marca: no está en RF-6.
+- **Marcas en compacta** (RF-6): las de mejor vuelta, seguido, dato viejo y fila atenuada ya están en celdas o filas que quedan. Junto al nombre se suman `⚠` para incidente, `B` para boxes y `✕` para desconectado, cada una con su texto para lectores de pantalla.
 - **Compartir:** diálogo nativo con el QR (siempre negro sobre blanco), el link, «Copiar» y «Cerrar».
 - **Tema oscuro:** fondo casi negro y los colores de marcas, seguido, incidente y gráfico aclarados hasta 4,5:1.
 
