@@ -1,0 +1,40 @@
+:host {
+  display: block;
+  margin: 0.5rem 0;
+}
+
+/* Lo que se superpone acá adentro no tapa la franja del seguido. */
+.pista {
+  position: relative;
+  isolation: isolate;
+  height: 1.6rem;
+  border-inline: 2px solid #111;
+  background: linear-gradient(#999, #999) center / 100% 2px no-repeat;
+}
+
+/* Con todo el ancho de la marca adentro: en 0 y en 1 no se sale de la pantalla. */
+button {
+  --ancho: 1.6rem;
+  position: absolute;
+  top: 0;
+  left: calc(var(--recorrido) * (100% - var(--ancho)));
+  box-sizing: border-box;
+  width: var(--ancho);
+  height: 1.6rem;
+  padding: 0;
+  border: 1px solid #111;
+  border-radius: 0.3rem;
+  background: #fff;
+  color: #111;
+  font: inherit;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.seguido {
+  --ancho: 2.4rem;
+  border: 3px solid #1a4fd8;
+  font-weight: 700;
+}

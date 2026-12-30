@@ -1,0 +1,18 @@
+<div class="pista">
+  @for (fila of autos(); track fila.i) {
+    <!-- Fuera del orden del teclado: con él se llega a cada piloto por la tabla. -->
+    <button
+      type="button"
+      tabindex="-1"
+      [title]="fila.piloto"
+      [class.seguido]="fila.i === seguimiento.seguido()"
+      [style.--recorrido]="fila.spline"
+      (click)="abrir.emit(fila)"
+    >
+      @if (fila.i === seguimiento.seguido()) {
+        {{ textos.marcaSeguido }}
+      }
+      {{ fila.posicion }}
+    </button>
+  }
+</div>
