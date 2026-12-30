@@ -21,7 +21,7 @@ Cada tarea es de menos de 30 minutos. Se tilda cuando se cumple su línea «Hech
   *Cubre:* RF-1, RF-3, RF-4. *Hecho cuando:* pasan `cuentaLasPosicionesGanadasYPerdidas`, `sinLargadaVistaNoHayGanadas`, `antesDeLargarNoHayGanadas`, `elQueEntraDespuesNoTienePuesto`, `unDesconectadoNoTieneGanadas`, `a10KmhExactosHayLargada` y `sinVelocidadNoHayParrilla`.
 - [x] **T-145** Carrera nueva al volver a formarse la parrilla, y borrado al reiniciar la sala.
   *Cubre:* RF-5, RF-30. *Hecho cuando:* pasan `otraParrillaEsUnaCarreraNueva` y `reiniciarLaSalaBorraLaLargada`, y un cambio de emisor conserva los puestos.
-- [ ] **T-146** Pasos por boxes y cantidad de paradas, con el campo `paradas`.
+- [x] **T-146** Pasos por boxes y cantidad de paradas, con el campo `paradas`.
   *Cubre:* RF-6, RF-7, RF-8, RF-31. *Hecho cuando:* pasan `cuentaLaParadaAlSalir`, `unDriveThroughNoCuenta`, `boxesSinDatoNoTerminaElPaso`, `salirDeBoxesEnLaLargadaNoCuenta`, `desconectarseEnBoxesDescartaElPaso`, `sinLargadaNiParadasEsSinDato` y `laBajaDeVueltasBorraParadasYMaxima`.
 - [ ] **T-147** Tiempo de la última parada y vueltas desde entonces, con `tiempoParada` y `vueltasDesdeParada`.
   *Cubre:* RF-9 a RF-12. *Hecho cuando:* pasan `mideDesdeLaEntradaHastaLaSalida`, `masDe5SegundosSinDatosDejaElTiempoSinDato`, `sinVerLaEntradaNoHayTiempo` y `cuentaVueltasDesdeLaSalida`.

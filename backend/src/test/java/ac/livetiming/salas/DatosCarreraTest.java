@@ -222,6 +222,89 @@ class DatosCarreraTest {
 		assertThat(ganadas(2)).containsExactly(-1, 1);
 	}
 
+	// ---------- paradas (RB-25) ----------
+
+	@Test
+	void cuentaLaParadaAlSalir() {
+		largar();
+		assertThat(foto(0).paradas()).isZero();
+
+		timing(auto(0).boxes(true).vel(60.0));
+		timing(auto(0).boxes(true).vel(0.0));
+		timing(auto(0).boxes(true).vel(60.0));
+		assertThat(foto(0).paradas()).as("todavía adentro").isZero();
+		timing(auto(0));
+
+		assertThat(foto(0).paradas()).isEqualTo(1);
+		pararEnBoxes();
+		assertThat(foto(0).paradas()).isEqualTo(2);
+	}
+
+	@Test
+	void unDriveThroughNoCuenta() {
+		largar();
+
+		timing(auto(0).boxes(true).vel(60.0));
+		timing(auto(0).boxes(true).vel(10.0));
+		timing(auto(0));
+
+		assertThat(foto(0).paradas()).isZero();
+	}
+
+	@Test
+	void boxesSinDatoNoTerminaElPaso() {
+		largar();
+
+		timing(auto(0).boxes(true).vel(0.0));
+		timing(auto(0).boxes(null).vel(60.0));
+		assertThat(foto(0).paradas()).isZero();
+		timing(auto(0).boxes(true).vel(60.0));
+		timing(auto(0));
+
+		assertThat(foto(0).paradas()).isEqualTo(1);
+	}
+
+	@Test
+	void salirDeBoxesEnLaLargadaNoCuenta() {
+		sesion(CARRERA, "Ana", "Beto");
+		timing(auto(0).vel(0.0), auto(1).vel(0.0).boxes(true));
+		timing(auto(0), auto(1).vel(0.0).boxes(true));
+		timing(auto(0), auto(1).boxes(true));
+		timing(auto(0), auto(1));
+
+		assertThat(foto(1).paradas()).isZero();
+	}
+
+	@Test
+	void desconectarseEnBoxesDescartaElPaso() {
+		largar();
+
+		timing(auto(0).boxes(true).vel(0.0));
+		timing(auto(0).boxes(true).vel(0.0).desconectado());
+		timing(auto(0));
+
+		assertThat(foto(0).paradas()).isZero();
+	}
+
+	@Test
+	void sinLargadaNiParadasEsSinDato() {
+		sesion(CARRERA, "Ana");
+		timing(auto(0).vueltas(3));
+		assertThat(foto(0).paradas()).isNull();
+
+		pararEnBoxes();
+
+		assertThat(foto(0).paradas()).as("la que se vio").isEqualTo(1);
+	}
+
+	@Test
+	void enPracticaNoHayParadas() {
+		sesion(PRACTICA, "Ana");
+		pararEnBoxes();
+
+		assertThat(foto(0).paradas()).isNull();
+	}
+
 	// ---------- borrado ----------
 
 	@Test
@@ -252,13 +335,16 @@ class DatosCarreraTest {
 	@Test
 	void laBajaDeVueltasBorraParadasYMaxima() {
 		sesion(CARRERA, "Ana");
+		timing(auto(0).vueltas(5).boxes(true).vel(0.0));
 		timing(auto(0).vueltas(5).vel(250.0));
+		assertThat(foto(0).paradas()).isEqualTo(1);
 
 		timing(auto(0).vueltas(0).vel(50.0));
 		assertThat(foto(0).velMaxima()).as("una baja suelta no borra").isEqualTo(250);
 		timing(auto(0).vueltas(0).vel(60.0));
 
 		assertThat(foto(0).velMaxima()).isEqualTo(60);
+		assertThat(foto(0).paradas()).isNull();
 	}
 
 	// ---------- ayudas ----------
@@ -266,6 +352,20 @@ class DatosCarreraTest {
 	private AutoEstado foto(int i) {
 		return registro.porClave(CLAVE).orElseThrow().foto(reloj.instant()).autos().stream()
 				.filter(auto -> auto.i() == i).findFirst().orElseThrow();
+	}
+
+	/** Recién largada. Beto queda en movimiento: si no, con Ana detenida habría otra parrilla. */
+	private void largar() {
+		sesion(CARRERA, "Ana", "Beto");
+		parrilla(2);
+		timing(auto(0), auto(1));
+	}
+
+	/** Entra, se detiene y sale: un segundo y medio. */
+	private void pararEnBoxes() {
+		timing(auto(0).boxes(true).vel(60.0));
+		timing(auto(0).boxes(true).vel(0.0));
+		timing(auto(0));
 	}
 
 	/** De los autos 0 a n - 1, en ese orden. */

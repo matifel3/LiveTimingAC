@@ -174,7 +174,7 @@ public class Sala {
 				datos == null ? null : datos.vueltas(), ultima, mejor, gap.gapLider(), gap.intervalo(), gap.vueltasDoblado(),
 				fila.estado(), viejo, mejor != null && mejor.equals(mejorGlobal), ultima != null && ultima.equals(mejor),
 				auto.historial().ritmo().promedio(), auto.historial().version(), auto.carrera().velMaxima(),
-				ganadas(fila));
+				ganadas(fila), paradas(auto));
 	}
 
 	private static Integer mejor(Auto auto) {
@@ -252,7 +252,7 @@ public class Sala {
 				continue;
 			}
 			auto.actualizar(datos, timing.ts(), ahora);
-			auto.carrera().aplicar(datos);
+			auto.carrera().aplicar(datos, tipoConfirmado() == CARRERA);
 			aplicado = true;
 		}
 		if (aplicado && tipoConfirmado() == CARRERA) {
@@ -285,7 +285,14 @@ public class Sala {
 				.anyMatch(datos -> datos != null && DatosCarrera.enMovimiento(datos))) {
 			largadaVista = true;
 			hayParrilla = false;
+			plantel.values().forEach(auto -> auto.carrera().largar());
 		}
+	}
+
+	/** Sin haber visto la largada, 0 no se sabe si es cierto (RB-25). */
+	private Integer paradas(Auto auto) {
+		int paradas = auto.carrera().paradas();
+		return tipoConfirmado() != CARRERA || paradas == 0 && !largadaVista ? null : (Integer) paradas;
 	}
 
 	/** Puesto de largada menos posición actual; null si no se conoce o está desconectado (RB-24). */
