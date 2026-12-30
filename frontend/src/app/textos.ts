@@ -88,6 +88,9 @@ export const TEXTOS = {
     sinPista: 'sala',
     sinTipo: 'sesion',
   },
+  /** Detenido en pista, en carrera. El selector evita que se dibuje como emoji. */
+  marcaIncidente: '⚠\uFE0E',
+  incidente: 'Posible incidente',
   estadosAuto: { en_pista: 'En pista', boxes: 'Boxes', desconectado: 'Desconectado' },
   vueltasDoblado: (vueltas: number) => `+${vueltas} ${vueltas === 1 ? 'vuelta' : 'vueltas'}`,
 };

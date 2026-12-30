@@ -42,6 +42,11 @@ export class PantallaSala {
 
   protected readonly enCarrera = computed(() => this.abierta()?.tipo === CARRERA);
 
+  /** Lo que se ve está pasando ahora. */
+  protected readonly enVivo = computed(
+    () => this.abierta()?.estado === 'activa' && this.servicio.problema() !== 'sin_conexion',
+  );
+
   protected readonly filas = computed(() =>
     [...(this.abierta()?.autos ?? [])].sort((a, b) => a.posicion - b.posicion),
   );

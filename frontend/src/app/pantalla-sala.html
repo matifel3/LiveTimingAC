@@ -96,7 +96,15 @@
                   <td class="ritmo">{{ tiempo(fila.ritmo) }}</td>
                   <td class="gap">{{ gap(fila.gapLider, fila.vueltasDoblado) }}</td>
                   <td class="intervalo">{{ gap(fila.intervalo) }}</td>
-                  <td class="estado-auto">{{ textos.estadosAuto[fila.estado] }}</td>
+                  <td class="estado-auto">
+                    @if (fila.incidente && enVivo()) {
+                      <strong class="incidente"
+                        >{{ textos.marcaIncidente }} {{ textos.incidente }}</strong
+                      >
+                    } @else {
+                      {{ textos.estadosAuto[fila.estado] }}
+                    }
+                  </td>
                   @if (enCarrera()) {
                     <td class="paradas">
                       {{ fila.paradas ?? textos.sinDato

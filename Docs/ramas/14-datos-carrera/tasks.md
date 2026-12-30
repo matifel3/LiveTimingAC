@@ -36,7 +36,7 @@ Cada tarea es de menos de 30 minutos. Se tilda cuando se cumple su línea «Hech
   *Cubre:* RF-1 a RF-4. *Hecho cuando:* `formatos.spec.ts` prueba `▲2`, `▼1`, `=` y `—`, y `tabla.spec.ts`, que se ven en carrera y no en práctica.
 - [x] **T-151** Columna «Paradas», última y solo en carrera, también en la disposición de celular.
   *Cubre:* RF-6, RF-8. *Hecho cuando:* `tabla.spec.ts` prueba el número, el 0, `—` y que en práctica no hay columna, y `estilos.spec.ts` sigue en verde.
-- [ ] **T-152** «Posible incidente» en el estado del auto.
+- [x] **T-152** «Posible incidente» en el estado del auto.
   *Cubre:* RF-15, RF-17, RF-19. *Hecho cuando:* `tabla.spec.ts` prueba la marca con el texto, que se quita con la foto siguiente y que sin conexión no se muestra.
 - [ ] **T-153** Evento de posible incidente en el feed.
   *Cubre:* RF-20. *Hecho cuando:* `eventos.spec.ts` prueba que sale una sola vez al empezar y nunca en la primera foto, y `feed.spec.ts`, su texto y el resaltado del seguido.

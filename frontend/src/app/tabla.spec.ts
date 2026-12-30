@@ -79,6 +79,36 @@ describe('pantalla-sala: tabla', () => {
     expect(texto('tbody .posicion')).toEqual(['1']);
   });
 
+  it('un posible incidente reemplaza al estado y se va con la foto siguiente', async () => {
+    const { texto, stomp, actualizar } = await mostrar(
+      sala({ autos: [auto({ incidente: true }), auto({ i: 1, posicion: 2, piloto: 'Beto' })] }),
+    );
+    expect(texto('tbody .estado-auto')).toEqual(['⚠\uFE0E Posible incidente', 'En pista']);
+
+    stomp.clientes[0].conectar();
+    stomp.clientes[0].mandar(sala());
+    actualizar();
+
+    expect(texto('tbody .estado-auto')).toEqual(['En pista']);
+  });
+
+  it('sin conexión o con la sala sin datos no hay posible incidente', async () => {
+    const autos = [auto({ incidente: true })];
+    const { texto, stomp, actualizar } = await mostrar(
+      sala({ autos, estado: 'sin_datos', sinDatosMs: 3000 }),
+    );
+    expect(texto('tbody .estado-auto')).toEqual(['En pista']);
+    stomp.clientes[0].conectar();
+    stomp.clientes[0].mandar(sala({ autos }));
+    actualizar();
+    expect(texto('tbody .incidente')).toHaveLength(1);
+
+    stomp.clientes[0].cortar();
+    actualizar();
+
+    expect(texto('tbody .estado-auto')).toEqual(['En pista']);
+  });
+
   it('la columna de paradas existe solo en carrera', async () => {
     const { texto } = await mostrar(sala({ tipo: 0 }));
 
