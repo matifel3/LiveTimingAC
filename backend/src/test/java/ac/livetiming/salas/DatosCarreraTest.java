@@ -159,17 +159,83 @@ class DatosCarreraTest {
 		assertThat(ganadas(3)).containsExactly(0, 0, null);
 	}
 
+	@Test
+	void otraParrillaEsUnaCarreraNueva() {
+		sesion(CARRERA, "Ana", "Beto");
+		parrilla(2);
+		timing(auto(0).vel(200.0).puesto(2), auto(1).vel(210.0).puesto(1));
+		assertThat(ganadas(2)).containsExactly(-1, 1);
+
+		timing(auto(0).vel(0.0).puesto(2), auto(1).vel(0.0).puesto(1));
+		assertThat(ganadas(2)).as("todavía no largó").containsOnlyNulls();
+		assertThat(foto(0).velMaxima()).isNull();
+		timing(auto(0).puesto(2), auto(1).puesto(1));
+
+		assertThat(ganadas(2)).as("contra la parrilla nueva").containsExactly(0, 0);
+	}
+
+	@Test
+	void todosDetenidosConVueltasNoEsUnaParrilla() {
+		sesion(CARRERA, "Ana", "Beto");
+		parrilla(2);
+		timing(auto(0), auto(1));
+
+		timing(auto(0).vueltas(1).vel(0.0).puesto(2), auto(1).vueltas(1).vel(0.0).puesto(1));
+
+		assertThat(ganadas(2)).containsExactly(-1, 1);
+	}
+
+	@Test
+	void reiniciarLaSalaBorraLaLargada() {
+		sesion(CARRERA, "Ana", "Beto");
+		parrilla(2);
+		timing(auto(0), auto(1));
+
+		sesion(PRACTICA, "Ana", "Beto");
+		sesion(CARRERA, "Ana", "Beto");
+		timing(auto(0), auto(1));
+
+		assertThat(ganadas(2)).containsOnlyNulls();
+	}
+
+	@Test
+	void unaParrillaDeAntesDelReinicioNoSirve() {
+		sesion(CARRERA, "Ana");
+		parrilla(1);
+		sesion(PRACTICA, "Ana");
+		sesion(CARRERA, "Ana");
+		timing(auto(0));
+
+		assertThat(ganadas(1)).containsOnlyNulls();
+	}
+
+	@Test
+	void elCambioDeEmisorConservaLosPuestos() {
+		sesion(CARRERA, "Ana", "Beto");
+		parrilla(2);
+		timing(auto(0), auto(1));
+
+		avanzar(5001);
+		emisor = "bbbbbbbb";
+		timing(auto(0).puesto(2), auto(1).puesto(1));
+
+		assertThat(ganadas(2)).containsExactly(-1, 1);
+	}
+
 	// ---------- borrado ----------
 
 	@Test
 	void elCambioDePilotoBorraSusDatos() {
 		sesion(CARRERA, "Ana", "Beto");
+		parrilla(2);
 		timing(auto(0).vel(200.0), auto(1).vel(210.0));
 
 		sesion(CARRERA, "Otro", "Beto");
 
 		assertThat(foto(0).velMaxima()).isNull();
 		assertThat(foto(1).velMaxima()).isEqualTo(210);
+		timing(auto(0), auto(1));
+		assertThat(ganadas(2)).containsExactly(null, 0);
 	}
 
 	@Test

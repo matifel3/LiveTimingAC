@@ -270,8 +270,15 @@ public class Sala {
 				.filter(fila -> fila.estado() != EstadoAuto.DESCONECTADO).toList();
 		boolean formada = !conectados.isEmpty() && conectados.stream().map(fila -> fila.auto().ultimoTiming())
 				.allMatch(datos -> datos != null && Integer.valueOf(0).equals(datos.vueltas()) && DatosCarrera.detenido(datos));
-		if (formada && !largadaVista) {
-			plantel.values().forEach(auto -> auto.carrera().enParrilla(null));
+		if (formada) {
+			// Después de una largada es una carrera nueva: no queda nada de la anterior.
+			plantel.values().forEach(auto -> {
+				if (largadaVista) {
+					auto.carrera().borrar();
+				}
+				auto.carrera().enParrilla(null);
+			});
+			largadaVista = false;
 			conectados.forEach(fila -> fila.auto().carrera().enParrilla(fila.posicion()));
 			hayParrilla = true;
 		} else if (hayParrilla && conectados.stream().map(fila -> fila.auto().ultimoTiming())
@@ -296,6 +303,8 @@ public class Sala {
 		if (cambio(referenciaTipo, nuevoTipo) || cambio(referenciaPista, sesion.pista()) || cambio(referenciaLayout, sesion.layout())
 				|| cambio(referenciaServidor, nuevoServidor)) {
 			plantel.clear();
+			hayParrilla = false;
+			largadaVista = false;
 			reinicios++;
 		}
 		referenciaPista = sesion.pista() != null ? sesion.pista() : referenciaPista;
