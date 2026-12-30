@@ -75,9 +75,12 @@ Notas de la tabla:
 | `franja-seguido` (V2) | Nombre, posición y tendencias del seguido, siempre a la vista. | Rama 13: RF-8 a RF-12 |
 | `feed` (V2) | Lista de eventos, con los del seguido resaltados. | Rama 13: RF-13, RF-14, RF-24 |
 | `barra-pista` (V2) | La vuelta en una línea, con cada auto según su `spline`; tocar uno abre su panel. | Rama 14: RF-21 a RF-29 |
+| `preferencias` (V2) | Tema, idioma y vista vigentes, y lo que el navegador guarda de ellos. | Rama 19: RF-1, RF-3, RF-5, RF-15, RF-19 |
+| `barra-opciones` (V2) | Botones de tema, vista, pantalla completa, idioma y compartir. | Rama 19: RF-2, RF-4, RF-8, RF-9, RF-16 |
+| `compartir` y `qr` (V2) | Diálogo con el QR y el link, y las funciones puras que los arman. | Rama 19: RF-10 a RF-14 |
 | `formatos` | Funciones puras: tiempo `m:ss.mmm`, gap con un decimal, hora y cambio de una diferencia, `—` para `null`, `+N vueltas`. | RF-9 |
 | `marcas-vuelta` | Violeta (`mejorGlobal`) y verde (`mejorPersonal`) con un marcador además del color. | RF-7 |
-| `textos` | Todos los textos de la interfaz en un solo archivo, en español. | RF-9, C13 |
+| `textos` | Todos los textos de la interfaz en un solo archivo, en español e inglés. | RF-9, C13 |
 
 El nombre de piloto y de auto se muestra siempre con interpolación de texto, nunca como HTML (RC).
 
