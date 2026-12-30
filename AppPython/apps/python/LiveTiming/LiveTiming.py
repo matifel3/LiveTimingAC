@@ -184,7 +184,10 @@ def _actualizar_ventana():
 
 def _quizas_diagnostico(ahora):
     global _diag_hechos, _diag_proximo
-    if not _cfg.diagnostico or _diag_hechos >= VOLCADOS_DIAG or ahora < _diag_proximo:
+    if not _cfg.diagnostico:
+        return
+    _lector.diagnostico_llegada(ahora)
+    if _diag_hechos >= VOLCADOS_DIAG or ahora < _diag_proximo:
         return
     _diag_hechos += 1
     _diag_proximo = ahora + INTERVALO_DIAG

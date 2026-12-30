@@ -34,6 +34,17 @@ CAMPOS_CS = ('LapCount', 'NormalizedSplinePosition', 'WorldPosition', 'SpeedKMH'
 EXTRAS_DIAG_POR_AUTO = ('isCarInPitlane', 'isAIControlled')
 EXTRAS_DIAG_GENERALES = (('getFocusedCar', ()), ('getTrackLength', (0,)))
 
+# Diagnostico de llegada (fin de sesion). Todavia no se sabe que informa AC cuando un auto llega:
+# se registra lo que haya y se decide mirando el log de una carrera real.
+CS_LLEGADA = ('RaceFinished',)  # candidato sin verificar: si no existe queda como FALTA en el log
+FOTO_LLEGADA = 10.0             # s entre fotos completas; entre fotos solo se anotan los cambios
+# SPageFileGraphic: (nombre, offset, formato). Offsets sin verificar dentro de AC.
+GRAFICOS_LLEGADA = (
+    ('status', 4, '<i'), ('session', 8, '<i'), ('completedLaps', 132, '<i'), ('position', 136, '<i'),
+    ('sessionTimeLeft', 152, '<f'), ('numberOfLaps', 172, '<i'), ('flag', 268, '<i'),
+)
+BYTES_GRAFICOS = 272
+
 
 def log(msg):
     try:
@@ -134,6 +145,11 @@ class Lector(object):
         self._shm_intentado = False
         self._shm_packet_visto = None
         self._shm_vivo = False
+
+        self._llegada_shm = None
+        self._llegada_cs = None
+        self._llegada_antes = {}
+        self._llegada_foto = None
 
     # -------------------------------------------------- llamadas protegidas
 
@@ -274,12 +290,14 @@ class Lector(object):
         return g[2]
 
     def cerrar(self):
-        if self._shm is not None:
-            try:
-                self._shm.close()
-            except Exception:
-                pass
-            self._shm = None
+        for m in (self._shm, self._llegada_shm):
+            if m is not None:
+                try:
+                    m.close()
+                except Exception:
+                    pass
+        self._shm = None
+        self._llegada_shm = None
 
     # -------------------------------------------------- diagnostico
 
@@ -338,6 +356,64 @@ class Lector(object):
                 if campo in self.cs:
                     log('DIAG   getCarState({0}, CS.{1}) = {2!r}'.format(i, campo, self._estado(i, campo)))
             log('DIAG   normalizado = {0!r}'.format(self.leer_auto(i)))
+
+    # -------------------------------------------------- diagnostico de llegada
+
+    def _preparar_llegada(self):
+        self._llegada_cs = []
+        cs = getattr(acsys, 'CS', None)
+        for n in CS_LLEGADA:
+            v = getattr(cs, n, None)
+            if v is None:
+                log('LLEGADA FALTA acsys.CS.' + n)
+            else:
+                self._llegada_cs.append((n, v))
+        try:
+            import mmap
+            self._llegada_shm = mmap.mmap(0, BYTES_GRAFICOS, 'acpmf_graphics')
+        except Exception as e:
+            log('LLEGADA memoria compartida no disponible: {0!r}'.format(e))
+
+    def _graficos_llegada(self):
+        if self._llegada_shm is None:
+            return {}
+        import struct
+        b = self._llegada_shm[0:BYTES_GRAFICOS]
+        return dict((n, struct.unpack(f, b[o:o + 4])[0]) for n, o, f in GRAFICOS_LLEGADA)
+
+    def diagnostico_llegada(self, ahora):
+        """Anota los cambios de vueltas, puesto, bandera, etc. y cada tanto una foto de todos."""
+        if self._llegada_cs is None:
+            self._preparar_llegada()
+        foto = self._llegada_foto is None or ahora - self._llegada_foto >= FOTO_LLEGADA
+        if foto:
+            self._llegada_foto = ahora
+        marca = 'FOTO' if foto else 'CAMBIO'
+
+        g = self._graficos_llegada()
+        # sessionTimeLeft cambia siempre: se muestra pero no cuenta como cambio
+        clave = tuple(g.get(n) for n, _, _ in GRAFICOS_LLEGADA if n != 'sessionTimeLeft')
+        if foto or clave != self._llegada_antes.get('graficos'):
+            self._llegada_antes['graficos'] = clave
+            log('LLEGADA {0} t={1:.1f} sesion {2}'.format(
+                marca, ahora, ' '.join('{0}={1!r}'.format(n, g.get(n)) for n, _, _ in GRAFICOS_LLEGADA)))
+
+        for i in range(self.cantidad_autos()):
+            a = self.leer_auto(i)
+            extras = []
+            for n, c in self._llegada_cs:
+                try:
+                    extras.append((n, ac.getCarState(i, c)))
+                except Exception as e:
+                    self._error('CS.' + n, e)
+            clave = (a['vueltas'], a['pos'], a['boxes'], a['conectado'], tuple(extras))
+            if foto or clave != self._llegada_antes.get(i):
+                self._llegada_antes[i] = clave
+                campos = [(k, a[k]) for k in ('vueltas', 'pos', 'posVivo', 'spline', 'vel', 'ultima',
+                                              'actual', 'boxes', 'conectado')] + extras
+                log('LLEGADA {0} t={1:.1f} auto={2} {3!r} {4}'.format(
+                    marca, ahora, i, _texto(self._llamar('piloto', i)),
+                    ' '.join('{0}={1!r}'.format(k, v) for k, v in campos)))
 
     # -------------------------------------------------- interfaz (ventana)
 
