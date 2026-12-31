@@ -2,8 +2,8 @@ import { Component, computed, input } from '@angular/core';
 
 /** Cada marca tiene color y símbolo, para no depender solo del color (RF-7). Contraste 4,5:1 o más. */
 const MARCAS = {
-  global: { color: '#7b1fa2', simbolo: '◆' },
-  personal: { color: '#1b5e20', simbolo: '▲' },
+  global: { color: 'var(--global)', simbolo: '◆' },
+  personal: { color: 'var(--personal)', simbolo: '▲' },
 };
 
 @Component({

@@ -8,8 +8,8 @@
   position: relative;
   isolation: isolate;
   height: 1.6rem;
-  border-inline: 2px solid #111;
-  background: linear-gradient(#999, #999) center / 100% 2px no-repeat;
+  border-inline: 2px solid var(--texto);
+  background: linear-gradient(var(--eje), var(--eje)) center / 100% 2px no-repeat;
 }
 
 /* Con todo el ancho de la marca adentro: en 0 y en 1 no se sale de la pantalla. */
@@ -22,10 +22,10 @@ button {
   width: var(--ancho);
   height: 1.6rem;
   padding: 0;
-  border: 1px solid #111;
+  border: 1px solid var(--texto);
   border-radius: 0.3rem;
-  background: #fff;
-  color: #111;
+  background: var(--fondo);
+  color: var(--texto);
   font: inherit;
   font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
@@ -35,14 +35,14 @@ button {
 
 .seguido {
   --ancho: 2.4rem;
-  border: 3px solid #1a4fd8;
+  border: 3px solid var(--acento);
   font-weight: 700;
 }
 
 .incidente {
   --ancho: 2.4rem;
-  border-color: #b3261e;
-  color: #b3261e;
+  border-color: var(--mal);
+  color: var(--mal);
 }
 
 .seguido.incidente {
@@ -51,6 +51,6 @@ button {
 
 /* El mismo gris que la tabla sin conexión (4,9:1). */
 .apagada button {
-  border-color: #707070;
-  color: #707070;
+  border-color: var(--apagado);
+  color: var(--apagado);
 }

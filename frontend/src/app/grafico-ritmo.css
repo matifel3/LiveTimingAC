@@ -19,8 +19,8 @@
 svg {
   flex: 1;
   min-width: 0;
-  border-left: 1px solid #999;
-  border-bottom: 1px solid #999;
+  border-left: 1px solid var(--eje);
+  border-bottom: 1px solid var(--eje);
   touch-action: manipulation;
 }
 
@@ -42,13 +42,13 @@ path {
 }
 
 .serie-0 {
-  stroke: #1a4fd8;
-  color: #1a4fd8;
+  stroke: var(--acento);
+  color: var(--acento);
 }
 
 .serie-1 {
-  stroke: #a14a06;
-  color: #a14a06;
+  stroke: var(--serie-2);
+  color: var(--serie-2);
 }
 
 .eje-vuelta {

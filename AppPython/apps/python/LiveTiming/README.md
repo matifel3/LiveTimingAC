@@ -124,6 +124,10 @@ Con `diagnostico=1` la app escribe en el log la versión de Python, el contenido
 (`DIAG FALTA`), y a los 3, 18 y 33 s los valores crudos de los autos 0, 1 y el
 enfocado. Una vez que todo anda, conviene `diagnostico=0`.
 
+Además, mientras está en 1, escribe líneas `[LiveTiming] LLEGADA` para estudiar el fin de sesión: un
+`CAMBIO` cuando cambian las vueltas, el puesto, los boxes, la conexión o la bandera, y una `FOTO` de
+todos los autos cada 10 s. En una carrera larga el log crece bastante.
+
 ## Pruebas fuera del juego
 
 ```

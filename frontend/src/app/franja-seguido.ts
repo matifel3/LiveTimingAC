@@ -5,7 +5,7 @@ import { CARRERA } from './eventos';
 import { formatearCambio } from './formatos';
 import { ServicioSeguimiento } from './servicio-seguimiento';
 import { Lado, tendencia, vecinos } from './tendencia';
-import { TEXTOS } from './textos';
+import { textos } from './textos';
 
 const LADOS: Lado[] = ['adelante', 'atras'];
 
@@ -20,7 +20,9 @@ export class FranjaSeguido {
   readonly sinConexion = input.required<boolean>();
 
   protected readonly seguimiento = inject(ServicioSeguimiento);
-  protected readonly textos = TEXTOS;
+  protected get textos() {
+    return textos();
+  }
   /** Avanza cada segundo, para que la tendencia venza aunque no llegue ninguna foto (RF-11). */
   private readonly reloj = signal(0);
 
@@ -31,10 +33,10 @@ export class FranjaSeguido {
       return null;
     }
     if (!nombre) {
-      return TEXTOS.seguido.esperando(i);
+      return textos().seguido.esperando(i);
     }
     const fila = this.sala().autos.find((auto) => auto.i === i);
-    return `${nombre} · ${fila ? TEXTOS.seguido.puesto(fila.posicion) : TEXTOS.sinDato}`;
+    return `${nombre} · ${fila ? textos().seguido.puesto(fila.posicion) : textos().sinDato}`;
   });
 
   /** Solo en carrera y de los lados donde hay alguien (RF-12). */
@@ -47,7 +49,7 @@ export class FranjaSeguido {
     }
     const hay = vecinos(autos, i);
     return LADOS.filter((lado) => hay[lado]).map(
-      (lado) => `${TEXTOS.seguido.lados[lado]}: ${this.textoDe(lado)}`,
+      (lado) => `${textos().seguido.lados[lado]}: ${this.textoDe(lado)}`,
     );
   });
 
@@ -59,6 +61,6 @@ export class FranjaSeguido {
   private textoDe(lado: Lado): string {
     const enVivo = this.sala().estado === 'activa' && !this.sinConexion();
     const actual = enVivo ? tendencia(this.seguimiento.muestras(), lado, Date.now()) : null;
-    return actual ? TEXTOS.seguido[actual.sentido](formatearCambio(actual.cambio)) : TEXTOS.sinDato;
+    return actual ? textos().seguido[actual.sentido](formatearCambio(actual.cambio)) : textos().sinDato;
   }
 }

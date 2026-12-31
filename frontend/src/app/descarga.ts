@@ -4,7 +4,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { timeout } from 'rxjs';
 
 import { armarCsv, armarJson, nombreArchivo } from './exportar';
-import { TEXTOS } from './textos';
+import { textos } from './textos';
 import { RespuestaVueltas } from './vueltas-sala';
 
 /** Si el archivo completo no está en este tiempo, la descarga falló (RF-26). */
@@ -41,7 +41,9 @@ export class Descarga {
 
   readonly codigo = input.required<string>();
 
-  protected readonly textos = TEXTOS;
+  protected get textos() {
+    return textos();
+  }
   protected readonly bajando = signal(false);
   protected readonly fallo = signal(false);
 

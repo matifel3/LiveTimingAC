@@ -1,6 +1,7 @@
 import { Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
 
 import { AutoEstado, EstadoSala } from './estado-sala';
+import { BarraOpciones } from './barra-opciones';
 import { BarraPista } from './barra-pista';
 import { CARRERA } from './eventos';
 import { formatearGanadas, formatearGap, formatearTiempo } from './formatos';
@@ -9,19 +10,20 @@ import { FranjaSeguido } from './franja-seguido';
 import { MarcaVuelta } from './marcas-vuelta';
 import { Descarga } from './descarga';
 import { PanelPiloto } from './panel-piloto';
+import { ServicioPreferencias } from './preferencias';
 import { ServicioSala } from './servicio-sala';
 import { ServicioSeguimiento } from './servicio-seguimiento';
-import { TEXTOS } from './textos';
+import { textos } from './textos';
 
 const CODIGO = /^[0-9a-f]{16}$/;
 
 /** La única pantalla: la sala de `/s/{código}`. Cualquier otra URL llega sin un código válido. */
 @Component({
   selector: 'app-pantalla-sala',
-  imports: [BarraPista, Descarga, Feed, FranjaSeguido, MarcaVuelta, PanelPiloto],
+  imports: [BarraOpciones, BarraPista, Descarga, Feed, FranjaSeguido, MarcaVuelta, PanelPiloto],
   providers: [ServicioSala, ServicioSeguimiento],
   templateUrl: './pantalla-sala.html',
-  styleUrl: './pantalla-sala.css',
+  styleUrls: ['./pantalla-sala.css', './pantalla-compacta.css'],
 })
 export class PantallaSala {
   readonly codigo = input<string>();
@@ -30,12 +32,22 @@ export class PantallaSala {
   protected readonly codigoValido = computed(() => CODIGO.test(this.codigo() ?? ''));
   protected readonly servicio = inject(ServicioSala);
   protected readonly seguimiento = inject(ServicioSeguimiento);
-  protected readonly textos = TEXTOS;
+  protected get textos() {
+    return textos();
+  }
+  private readonly preferencias = inject(ServicioPreferencias);
   protected readonly tiempo = formatearTiempo;
   protected readonly gap = formatearGap;
   protected readonly ganadas = formatearGanadas;
 
   /** La foto de una sala que existe; null mientras carga o con la sala inactiva. */
+  /** El link tiene un código que puede ser de una sala. */
+  protected readonly haySala = computed(
+    () => this.codigoValido() && this.servicio.problema() !== 'link_invalido',
+  );
+
+  protected readonly compacta = computed(() => this.preferencias.vista() === 'compacta');
+
   protected readonly abierta = computed<EstadoSala | null>(() => {
     const foto = this.servicio.foto();
     return foto && foto.estado !== 'inactiva' ? foto : null;
@@ -95,8 +107,8 @@ export class PantallaSala {
 
   protected estadoDeLaSala(sala: EstadoSala): string {
     if (sala.estado === 'sin_datos') {
-      return TEXTOS.sinDatos(Math.floor((sala.sinDatosMs ?? 0) / 1000));
+      return textos().sinDatos(Math.floor((sala.sinDatosMs ?? 0) / 1000));
     }
-    return sala.estado === 'activa' ? TEXTOS.activa : TEXTOS.finalizada;
+    return sala.estado === 'activa' ? textos().activa : textos().finalizada;
   }
 }
